@@ -1,0 +1,56 @@
+{
+  "_nota": "DATO DE EJEMPLO. Compras inventadas con la forma del detalle de la API de Mercado Público.",
+  "Listado": [
+    {
+      "CodigoExterno": "DEMO-L-3120-60-L126",
+      "Nombre": "Útiles escolares para escuelas municipales, primer semestre",
+      "Comprador": { "NombreOrganismo": "I. Municipalidad de La Serena", "ComunaUnidad": "La Serena", "RegionUnidad": "Región de Coquimbo" },
+      "Tipo": "L1", "MontoEstimado": 2200000, "cierra_en_dias": 5, "publicada_hace_dias": 3,
+      "frase": "300 resmas y útiles escolares",
+      "Items": { "Listado": [
+        { "Correlativo": 1, "CodigoProducto": 14111507, "NombreProducto": "Resmas de papel", "Descripcion": "Resma carta 75 g", "UnidadMedida": "Resma", "Cantidad": 300 },
+        { "Correlativo": 2, "CodigoProducto": 44121706, "NombreProducto": "Lápices grafito", "Descripcion": "Caja 12 lápices N°2", "UnidadMedida": "Caja", "Cantidad": 120 },
+        { "Correlativo": 3, "CodigoProducto": 44121804, "NombreProducto": "Gomas de borrar", "Descripcion": "Caja 20 gomas", "UnidadMedida": "Caja", "Cantidad": 40 },
+        { "Correlativo": 4, "CodigoProducto": 44121618, "NombreProducto": "Tijeras escolares", "Descripcion": "Tijera punta roma", "UnidadMedida": "Unidad", "Cantidad": 200 },
+        { "Correlativo": 5, "CodigoProducto": 14111514, "NombreProducto": "Cuadernos", "Descripcion": "Cuaderno universitario 100 hojas", "UnidadMedida": "Unidad", "Cantidad": 250 }
+      ] }
+    },
+    {
+      "CodigoExterno": "DEMO-L-2790-51-L126",
+      "Nombre": "Insumos de impresión y papelería para oficinas municipales",
+      "Comprador": { "NombreOrganismo": "I. Municipalidad de Coquimbo", "ComunaUnidad": "Coquimbo", "RegionUnidad": "Región de Coquimbo" },
+      "Tipo": "L1", "MontoEstimado": 1500000, "cierra_en_dias": 7, "publicada_hace_dias": 2,
+      "frase": "40 tóner y 200 resmas",
+      "Items": { "Listado": [
+        { "Correlativo": 1, "CodigoProducto": 44103103, "NombreProducto": "Tóner", "Descripcion": "Tóner láser negro", "UnidadMedida": "Unidad", "Cantidad": 40 },
+        { "Correlativo": 2, "CodigoProducto": 14111507, "NombreProducto": "Resmas de papel", "Descripcion": "Resma carta", "UnidadMedida": "Resma", "Cantidad": 200 },
+        { "Correlativo": 3, "CodigoProducto": 44122011, "NombreProducto": "Carpetas", "Descripcion": "Carpeta con acoclip", "UnidadMedida": "Unidad", "Cantidad": 300 }
+      ] }
+    },
+    {
+      "CodigoExterno": "DEMO-L-9903-12-L126",
+      "Nombre": "Material de oficina para Dirección de Desarrollo Comunitario",
+      "Comprador": { "NombreOrganismo": "I. Municipalidad de Illapel", "ComunaUnidad": "Illapel", "RegionUnidad": "Región de Coquimbo" },
+      "Tipo": "L1", "MontoEstimado": 600000, "cierra_en_dias": 9, "publicada_hace_dias": 1,
+      "frase": "material de oficina",
+      "Items": { "Listado": [
+        { "Correlativo": 1, "CodigoProducto": 44121701, "NombreProducto": "Lápices pasta", "Descripcion": "Caja 50", "UnidadMedida": "Caja", "Cantidad": 10 },
+        { "Correlativo": 2, "CodigoProducto": 44121615, "NombreProducto": "Corcheteras", "Descripcion": "Corchetera escritorio", "UnidadMedida": "Unidad", "Cantidad": 8 },
+        { "Correlativo": 3, "CodigoProducto": 44111503, "NombreProducto": "Organizadores", "Descripcion": "Organizador de escritorio", "UnidadMedida": "Unidad", "Cantidad": 15 },
+        { "Correlativo": 4, "CodigoProducto": 56101703, "NombreProducto": "Sillas", "Descripcion": "Silla de oficina", "UnidadMedida": "Unidad", "Cantidad": 6 }
+      ] }
+    },
+    {
+      "CodigoExterno": "DEMO-L-4410-22-L126",
+      "Nombre": "Útiles para jardines infantiles municipales",
+      "Comprador": { "NombreOrganismo": "I. Municipalidad de Vicuña", "ComunaUnidad": "Vicuña", "RegionUnidad": "Región de Coquimbo" },
+      "Tipo": "L1", "MontoEstimado": 400000, "cierra_en_dias": 1, "publicada_hace_dias": 6,
+      "frase": "útiles para jardines infantiles",
+      "Items": { "Listado": [
+        { "Correlativo": 1, "CodigoProducto": 44121618, "NombreProducto": "Tijeras escolares", "Descripcion": "Punta roma", "UnidadMedida": "Unidad", "Cantidad": 80 },
+        { "Correlativo": 2, "CodigoProducto": 44121706, "NombreProducto": "Lápices grafito", "Descripcion": "Caja 12", "UnidadMedida": "Caja", "Cantidad": 30 },
+        { "Correlativo": 3, "CodigoProducto": 14111514, "NombreProducto": "Cuadernos", "Descripcion": "Cuaderno 100 hojas", "UnidadMedida": "Unidad", "Cantidad": 60 }
+      ] }
+    }
+  ]
+}

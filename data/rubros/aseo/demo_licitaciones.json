@@ -1,0 +1,55 @@
+{
+  "_nota": "DATO DE EJEMPLO. Compras inventadas con la forma del detalle de la API de Mercado Público.",
+  "Listado": [
+    {
+      "CodigoExterno": "DEMO-A-2451-70-L126",
+      "Nombre": "Artículos de aseo para establecimientos educacionales",
+      "Comprador": { "NombreOrganismo": "I. Municipalidad de Ovalle", "ComunaUnidad": "Ovalle", "RegionUnidad": "Región de Coquimbo" },
+      "Tipo": "L1", "MontoEstimado": 2500000, "cierra_en_dias": 6, "publicada_hace_dias": 3,
+      "frase": "150 bidones de cloro y papel higiénico",
+      "Items": { "Listado": [
+        { "Correlativo": 1, "CodigoProducto": 47131807, "NombreProducto": "Cloro", "Descripcion": "Cloro 5 L", "UnidadMedida": "Bidón", "Cantidad": 150 },
+        { "Correlativo": 2, "CodigoProducto": 14111704, "NombreProducto": "Papel higiénico", "Descripcion": "Pack 48 rollos", "UnidadMedida": "Pack", "Cantidad": 60 },
+        { "Correlativo": 3, "CodigoProducto": 47131811, "NombreProducto": "Detergente", "Descripcion": "Detergente 5 L", "UnidadMedida": "Bidón", "Cantidad": 50 },
+        { "Correlativo": 4, "CodigoProducto": 47121701, "NombreProducto": "Bolsas de basura", "Descripcion": "Paquete 10", "UnidadMedida": "Paquete", "Cantidad": 400 }
+      ] }
+    },
+    {
+      "CodigoExterno": "DEMO-A-3120-44-L126",
+      "Nombre": "Insumos de limpieza para parques y plazas",
+      "Comprador": { "NombreOrganismo": "I. Municipalidad de La Serena", "ComunaUnidad": "La Serena", "RegionUnidad": "Región de Coquimbo" },
+      "Tipo": "L1", "MontoEstimado": 900000, "cierra_en_dias": 8, "publicada_hace_dias": 2,
+      "frase": "600 paquetes de bolsas de basura",
+      "Items": { "Listado": [
+        { "Correlativo": 1, "CodigoProducto": 47121701, "NombreProducto": "Bolsas de basura", "Descripcion": "80x110", "UnidadMedida": "Paquete", "Cantidad": 600 },
+        { "Correlativo": 2, "CodigoProducto": 47131604, "NombreProducto": "Escobas", "Descripcion": "Escoba plástica", "UnidadMedida": "Unidad", "Cantidad": 40 },
+        { "Correlativo": 3, "CodigoProducto": 46181504, "NombreProducto": "Guantes", "Descripcion": "Guante de trabajo", "UnidadMedida": "Par", "Cantidad": 100 }
+      ] }
+    },
+    {
+      "CodigoExterno": "DEMO-A-3377-18-L126",
+      "Nombre": "Higiene y desinfección para CESFAM",
+      "Comprador": { "NombreOrganismo": "I. Municipalidad de Monte Patria", "ComunaUnidad": "Monte Patria", "RegionUnidad": "Región de Coquimbo" },
+      "Tipo": "L1", "MontoEstimado": 800000, "cierra_en_dias": 4, "publicada_hace_dias": 5,
+      "frase": "jabón y desinfectante",
+      "Items": { "Listado": [
+        { "Correlativo": 1, "CodigoProducto": 53131608, "NombreProducto": "Jabón líquido", "Descripcion": "Jabón manos 5 L", "UnidadMedida": "Bidón", "Cantidad": 40 },
+        { "Correlativo": 2, "CodigoProducto": 47131803, "NombreProducto": "Desinfectante", "Descripcion": "Desinfectante 5 L", "UnidadMedida": "Bidón", "Cantidad": 40 },
+        { "Correlativo": 3, "CodigoProducto": 42132203, "NombreProducto": "Guantes de nitrilo", "Descripcion": "Caja 100", "UnidadMedida": "Caja", "Cantidad": 50 },
+        { "Correlativo": 4, "CodigoProducto": 14111703, "NombreProducto": "Toalla de papel", "Descripcion": "Interfoliada caja", "UnidadMedida": "Caja", "Cantidad": 30 }
+      ] }
+    },
+    {
+      "CodigoExterno": "DEMO-A-5021-09-L126",
+      "Nombre": "Kit de aseo para sedes sociales",
+      "Comprador": { "NombreOrganismo": "I. Municipalidad de Salamanca", "ComunaUnidad": "Salamanca", "RegionUnidad": "Región de Coquimbo" },
+      "Tipo": "L1", "MontoEstimado": 350000, "cierra_en_dias": 0, "publicada_hace_dias": 8,
+      "frase": "kit de aseo para sedes",
+      "Items": { "Listado": [
+        { "Correlativo": 1, "CodigoProducto": 47131618, "NombreProducto": "Mopas", "Descripcion": "Mopa algodón", "UnidadMedida": "Unidad", "Cantidad": 20 },
+        { "Correlativo": 2, "CodigoProducto": 47131810, "NombreProducto": "Lavaloza", "Descripcion": "Lavaloza 5 L", "UnidadMedida": "Bidón", "Cantidad": 20 },
+        { "Correlativo": 3, "CodigoProducto": 47131807, "NombreProducto": "Cloro", "Descripcion": "Cloro 5 L", "UnidadMedida": "Bidón", "Cantidad": 30 }
+      ] }
+    }
+  ]
+}

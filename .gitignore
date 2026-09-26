@@ -1,0 +1,26 @@
+# Secretos: NUNCA subir
+.env
+.env.local
+.env*.local
+
+# Dependencias y build
+node_modules/
+.next/
+out/
+build/
+
+# Caché local de consultas a Mercado Público
+data/cache/
+
+# Sistema
+.DS_Store
+Thumbs.db
+*.log
+
+# Next / Vercel
+*.tsbuildinfo
+next-env.d.ts
+.vercel
+
+# impeccable: capturas de revisión
+.impeccable/review/

@@ -1,0 +1,15 @@
+{
+  "_nota": "DATO DE EJEMPLO. Precio neto promedio adjudicado, inventado para la demo.",
+  "precios": {
+    "14111507": { "nombre": "Resma carta", "precio_promedio": 4190, "compras_consideradas": 64 },
+    "44121701": { "nombre": "Lápiz pasta caja 50", "precio_promedio": 6990, "compras_consideradas": 31 },
+    "44121706": { "nombre": "Lápiz grafito caja 12", "precio_promedio": 1990, "compras_consideradas": 27 },
+    "44121804": { "nombre": "Goma caja 20", "precio_promedio": 3190, "compras_consideradas": 14 },
+    "44121618": { "nombre": "Tijera escolar", "precio_promedio": 750, "compras_consideradas": 22 },
+    "44121615": { "nombre": "Corchetera", "precio_promedio": 5290, "compras_consideradas": 12 },
+    "44122104": { "nombre": "Clips caja 100", "precio_promedio": 650, "compras_consideradas": 19 },
+    "44122011": { "nombre": "Carpeta acoclip", "precio_promedio": 420, "compras_consideradas": 25 },
+    "44103103": { "nombre": "Tóner láser negro", "precio_promedio": 22990, "compras_consideradas": 18 },
+    "14111514": { "nombre": "Cuaderno universitario", "precio_promedio": 1590, "compras_consideradas": 29 }
+  }
+}

@@ -1,0 +1,41 @@
+{
+  "_nota": "DATO DE EJEMPLO. Las fechas se calculan desde hoy con 'vence_en_dias' para que la demo nunca quede desactualizada.",
+  "proveedor": {
+    "razon_social": "Ferretería Don Tito SpA",
+    "rut": "76.000.000-0"
+  },
+  "documentos": [
+    {
+      "id": "vigencia",
+      "nombre": "Certificado de vigencia de la sociedad",
+      "nombre_corto": "certificado de vigencia",
+      "para_que_sirve": "Demuestra que tu empresa existe y está activa.",
+      "donde_se_renueva": "Registro de Empresas y Sociedades (registrodeempresasysociedades.cl) o Conservador de Bienes Raíces",
+      "vence_en_dias": 142
+    },
+    {
+      "id": "tgr",
+      "nombre": "Certificado de deuda fiscal",
+      "nombre_corto": "certificado de deuda fiscal",
+      "para_que_sirve": "Demuestra que no le debes impuestos al Estado.",
+      "donde_se_renueva": "Tesorería General de la República (tgr.cl)",
+      "vence_en_dias": 9
+    },
+    {
+      "id": "f30",
+      "nombre": "Certificado de antecedentes laborales (F30)",
+      "nombre_corto": "certificado F30",
+      "para_que_sirve": "Demuestra que tienes al día los sueldos e imposiciones de tus trabajadores.",
+      "donde_se_renueva": "Dirección del Trabajo (dt.gob.cl), trámite en línea",
+      "vence_en_dias": -6
+    },
+    {
+      "id": "dj",
+      "nombre": "Declaración jurada para ofertar",
+      "nombre_corto": "declaración jurada",
+      "para_que_sirve": "Declaras que no tienes impedimentos para venderle al Estado.",
+      "donde_se_renueva": "Registro de Proveedores (Mercado Público), se firma en línea",
+      "vence_en_dias": 61
+    }
+  ]
+}

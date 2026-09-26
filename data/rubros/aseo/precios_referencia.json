@@ -1,0 +1,15 @@
+{
+  "_nota": "DATO DE EJEMPLO. Precio neto promedio adjudicado, inventado para la demo.",
+  "precios": {
+    "47131807": { "nombre": "Cloro 5 L", "precio_promedio": 3190, "compras_consideradas": 58 },
+    "47131811": { "nombre": "Detergente 5 L", "precio_promedio": 6990, "compras_consideradas": 33 },
+    "47131803": { "nombre": "Desinfectante 5 L", "precio_promedio": 5590, "compras_consideradas": 41 },
+    "47131810": { "nombre": "Lavaloza 5 L", "precio_promedio": 4790, "compras_consideradas": 22 },
+    "14111704": { "nombre": "Papel higiénico pack 48", "precio_promedio": 16990, "compras_consideradas": 47 },
+    "14111703": { "nombre": "Toalla interfoliada caja", "precio_promedio": 13490, "compras_consideradas": 26 },
+    "47121701": { "nombre": "Bolsas de basura paquete 10", "precio_promedio": 1390, "compras_consideradas": 52 },
+    "47131604": { "nombre": "Escoba", "precio_promedio": 2690, "compras_consideradas": 18 },
+    "47131618": { "nombre": "Mopa", "precio_promedio": 4490, "compras_consideradas": 15 },
+    "53131608": { "nombre": "Jabón líquido 5 L", "precio_promedio": 6290, "compras_consideradas": 30 }
+  }
+}

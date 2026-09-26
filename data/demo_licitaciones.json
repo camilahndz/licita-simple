@@ -1,0 +1,192 @@
+{
+  "_nota": "DATO DE EJEMPLO. Compras inventadas con la misma forma que el detalle de la API de Mercado Público. Las fechas se calculan desde hoy: 'cierra_en_dias' y 'publicada_hace_dias'. 'frase' es el texto corto para la tarjeta.",
+  "Listado": [
+    {
+      "CodigoExterno": "DEMO-2451-38-LE26",
+      "Nombre": "Adquisición de cemento y materiales para reparación de veredas sector Limarí",
+      "Comprador": { "NombreOrganismo": "I. Municipalidad de Ovalle", "ComunaUnidad": "Ovalle", "RegionUnidad": "Región de Coquimbo" },
+      "Tipo": "LE", "MontoEstimado": 2600000,
+      "cierra_en_dias": 6, "publicada_hace_dias": 4,
+      "frase": "200 sacos de cemento",
+      "Items": { "Listado": [
+        { "Correlativo": 1, "CodigoProducto": 30111601, "NombreProducto": "Cemento", "Descripcion": "Cemento especial en saco de 25 kg", "UnidadMedida": "Saco", "Cantidad": 200 },
+        { "Correlativo": 2, "CodigoProducto": 30111504, "NombreProducto": "Mortero", "Descripcion": "Mortero de pega predosificado 25 kg", "UnidadMedida": "Saco", "Cantidad": 80 },
+        { "Correlativo": 3, "CodigoProducto": 30102403, "NombreProducto": "Barras de acero", "Descripcion": "Fierro estriado 10 mm, largo 6 m", "UnidadMedida": "Unidad", "Cantidad": 60 },
+        { "Correlativo": 4, "CodigoProducto": 31151703, "NombreProducto": "Alambre", "Descripcion": "Alambre galvanizado N°14", "UnidadMedida": "Rollo", "Cantidad": 10 },
+        { "Correlativo": 5, "CodigoProducto": 24101509, "NombreProducto": "Carretillas", "Descripcion": "Carretilla 90 litros rueda neumática", "UnidadMedida": "Unidad", "Cantidad": 4 }
+      ] }
+    },
+    {
+      "CodigoExterno": "DEMO-3120-51-L126",
+      "Nombre": "Pintatón escuelas municipales: pinturas y accesorios",
+      "Comprador": { "NombreOrganismo": "I. Municipalidad de La Serena", "ComunaUnidad": "La Serena", "RegionUnidad": "Región de Coquimbo" },
+      "Tipo": "L1", "MontoEstimado": 2400000,
+      "cierra_en_dias": 3, "publicada_hace_dias": 5,
+      "frase": "120 galones de pintura",
+      "Items": { "Listado": [
+        { "Correlativo": 1, "CodigoProducto": 31211508, "NombreProducto": "Pintura látex", "Descripcion": "Látex blanco interior/exterior, galón", "UnidadMedida": "Galón", "Cantidad": 120 },
+        { "Correlativo": 2, "CodigoProducto": 31211501, "NombreProducto": "Esmalte sintético", "Descripcion": "Esmalte sintético colores institucionales, galón", "UnidadMedida": "Galón", "Cantidad": 30 },
+        { "Correlativo": 3, "CodigoProducto": 31211906, "NombreProducto": "Rodillos", "Descripcion": "Rodillo 23 cm con mango", "UnidadMedida": "Unidad", "Cantidad": 60 },
+        { "Correlativo": 4, "CodigoProducto": 31211904, "NombreProducto": "Brochas", "Descripcion": "Brocha 3 pulgadas", "UnidadMedida": "Unidad", "Cantidad": 80 },
+        { "Correlativo": 5, "CodigoProducto": 31211903, "NombreProducto": "Diluyente", "Descripcion": "Diluyente sintético, litro", "UnidadMedida": "Litro", "Cantidad": 30 }
+      ] }
+    },
+    {
+      "CodigoExterno": "DEMO-1188-22-LE26",
+      "Nombre": "Reparación techumbre sede social Villa El Parque",
+      "Comprador": { "NombreOrganismo": "I. Municipalidad de Los Vilos", "ComunaUnidad": "Los Vilos", "RegionUnidad": "Región de Coquimbo" },
+      "Tipo": "LE", "MontoEstimado": 1500000,
+      "cierra_en_dias": 8, "publicada_hace_dias": 2,
+      "frase": "80 planchas de zinc",
+      "Items": { "Listado": [
+        { "Correlativo": 1, "CodigoProducto": 30151507, "NombreProducto": "Planchas de techo", "Descripcion": "Plancha zinc acanalada 0,35 mm x 3,66 m", "UnidadMedida": "Plancha", "Cantidad": 80 },
+        { "Correlativo": 2, "CodigoProducto": 31161505, "NombreProducto": "Tornillos", "Descripcion": "Tornillo autoperforante techo 12x2, caja 100", "UnidadMedida": "Caja", "Cantidad": 12 },
+        { "Correlativo": 3, "CodigoProducto": 30151601, "NombreProducto": "Fieltro", "Descripcion": "Fieltro asfáltico rollo 40 m2", "UnidadMedida": "Rollo", "Cantidad": 6 },
+        { "Correlativo": 4, "CodigoProducto": 30103601, "NombreProducto": "Madera", "Descripcion": "Pino dimensionado 2x4 x 3,2 m", "UnidadMedida": "Unidad", "Cantidad": 40 }
+      ] }
+    },
+    {
+      "CodigoExterno": "DEMO-4410-17-L126",
+      "Nombre": "Materiales para mejoramiento sede junta de vecinos Diaguitas",
+      "Comprador": { "NombreOrganismo": "I. Municipalidad de Vicuña", "ComunaUnidad": "Vicuña", "RegionUnidad": "Región de Coquimbo" },
+      "Tipo": "L1", "MontoEstimado": 900000,
+      "cierra_en_dias": 1, "publicada_hace_dias": 7,
+      "frase": "30 tableros OSB y madera",
+      "Items": { "Listado": [
+        { "Correlativo": 1, "CodigoProducto": 30103608, "NombreProducto": "Tableros", "Descripcion": "Tablero OSB 9,5 mm", "UnidadMedida": "Plancha", "Cantidad": 30 },
+        { "Correlativo": 2, "CodigoProducto": 30103601, "NombreProducto": "Madera", "Descripcion": "Pino dimensionado 2x4", "UnidadMedida": "Unidad", "Cantidad": 60 },
+        { "Correlativo": 3, "CodigoProducto": 31162001, "NombreProducto": "Clavos", "Descripcion": "Clavo corriente 3 pulgadas", "UnidadMedida": "Kilo", "Cantidad": 15 },
+        { "Correlativo": 4, "CodigoProducto": 31161504, "NombreProducto": "Tornillos", "Descripcion": "Tornillo madera 8x1 1/2, caja 100", "UnidadMedida": "Caja", "Cantidad": 10 }
+      ] }
+    },
+    {
+      "CodigoExterno": "DEMO-2790-44-LE26",
+      "Nombre": "Herramientas para cuadrillas de áreas verdes y aseo",
+      "Comprador": { "NombreOrganismo": "I. Municipalidad de Coquimbo", "ComunaUnidad": "Coquimbo", "RegionUnidad": "Región de Coquimbo" },
+      "Tipo": "LE", "MontoEstimado": 1800000,
+      "cierra_en_dias": 9, "publicada_hace_dias": 1,
+      "frase": "40 palas y rastrillos",
+      "Items": { "Listado": [
+        { "Correlativo": 1, "CodigoProducto": 27112004, "NombreProducto": "Palas", "Descripcion": "Pala punta huevo mango madera", "UnidadMedida": "Unidad", "Cantidad": 40 },
+        { "Correlativo": 2, "CodigoProducto": 27112005, "NombreProducto": "Rastrillos", "Descripcion": "Rastrillo metálico", "UnidadMedida": "Unidad", "Cantidad": 30 },
+        { "Correlativo": 3, "CodigoProducto": 24101509, "NombreProducto": "Carretillas", "Descripcion": "Carretilla 90 litros", "UnidadMedida": "Unidad", "Cantidad": 12 },
+        { "Correlativo": 4, "CodigoProducto": 46181504, "NombreProducto": "Guantes", "Descripcion": "Guante cabritilla, par", "UnidadMedida": "Par", "Cantidad": 100 },
+        { "Correlativo": 5, "CodigoProducto": 27111602, "NombreProducto": "Martillos", "Descripcion": "Martillo carpintero 16 oz", "UnidadMedida": "Unidad", "Cantidad": 10 }
+      ] }
+    },
+    {
+      "CodigoExterno": "DEMO-5021-09-L126",
+      "Nombre": "Cerámica y adhesivo para baños Escuela Básica de Salamanca",
+      "Comprador": { "NombreOrganismo": "I. Municipalidad de Salamanca", "ComunaUnidad": "Salamanca", "RegionUnidad": "Región de Coquimbo" },
+      "Tipo": "L1", "MontoEstimado": 1100000,
+      "cierra_en_dias": 5, "publicada_hace_dias": 3,
+      "frase": "90 cajas de cerámica",
+      "Items": { "Listado": [
+        { "Correlativo": 1, "CodigoProducto": 30161705, "NombreProducto": "Cerámica de piso", "Descripcion": "Cerámica 45x45, caja", "UnidadMedida": "Caja", "Cantidad": 90 },
+        { "Correlativo": 2, "CodigoProducto": 31201610, "NombreProducto": "Adhesivo", "Descripcion": "Adhesivo cerámico 25 kg", "UnidadMedida": "Saco", "Cantidad": 40 },
+        { "Correlativo": 3, "CodigoProducto": 31201519, "NombreProducto": "Silicona", "Descripcion": "Silicona neutra 280 ml", "UnidadMedida": "Unidad", "Cantidad": 24 }
+      ] }
+    },
+    {
+      "CodigoExterno": "DEMO-3377-30-LE26",
+      "Nombre": "Materiales de gasfitería para APR El Palqui",
+      "Comprador": { "NombreOrganismo": "I. Municipalidad de Monte Patria", "ComunaUnidad": "Monte Patria", "RegionUnidad": "Región de Coquimbo" },
+      "Tipo": "LE", "MontoEstimado": 1300000,
+      "cierra_en_dias": 4, "publicada_hace_dias": 6,
+      "frase": "150 tubos de PVC",
+      "Items": { "Listado": [
+        { "Correlativo": 1, "CodigoProducto": 40142008, "NombreProducto": "Tubos PVC", "Descripcion": "Tubo PVC hidráulico 20 mm x 6 m", "UnidadMedida": "Tira", "Cantidad": 150 },
+        { "Correlativo": 2, "CodigoProducto": 40142009, "NombreProducto": "Tubos PVC sanitarios", "Descripcion": "Tubo PVC 110 mm x 6 m", "UnidadMedida": "Tira", "Cantidad": 20 },
+        { "Correlativo": 3, "CodigoProducto": 31201520, "NombreProducto": "Adhesivo PVC", "Descripcion": "Pegamento PVC 240 cc", "UnidadMedida": "Unidad", "Cantidad": 20 },
+        { "Correlativo": 4, "CodigoProducto": 40141609, "NombreProducto": "Llaves de paso", "Descripcion": "Llave de paso 1/2 bronce", "UnidadMedida": "Unidad", "Cantidad": 25 },
+        { "Correlativo": 5, "CodigoProducto": 40142406, "NombreProducto": "Fittings", "Descripcion": "Codos y tees PVC 20 mm surtidos", "UnidadMedida": "Unidad", "Cantidad": 200 },
+        { "Correlativo": 6, "CodigoProducto": 40151510, "NombreProducto": "Bomba", "Descripcion": "Bomba periférica 1 HP", "UnidadMedida": "Unidad", "Cantidad": 1 }
+      ] }
+    },
+    {
+      "CodigoExterno": "DEMO-6012-12-L126",
+      "Nombre": "Ladrillos y cemento para cierre perimetral cementerio",
+      "Comprador": { "NombreOrganismo": "I. Municipalidad de Punitaqui", "ComunaUnidad": "Punitaqui", "RegionUnidad": "Región de Coquimbo" },
+      "Tipo": "L1", "MontoEstimado": 1600000,
+      "cierra_en_dias": 11, "publicada_hace_dias": 1,
+      "frase": "2.500 ladrillos",
+      "Items": { "Listado": [
+        { "Correlativo": 1, "CodigoProducto": 30131502, "NombreProducto": "Ladrillos", "Descripcion": "Ladrillo fiscal", "UnidadMedida": "Unidad", "Cantidad": 2500 },
+        { "Correlativo": 2, "CodigoProducto": 30111601, "NombreProducto": "Cemento", "Descripcion": "Cemento saco 25 kg", "UnidadMedida": "Saco", "Cantidad": 90 },
+        { "Correlativo": 3, "CodigoProducto": 11111501, "NombreProducto": "Arena", "Descripcion": "Arena gruesa, m3", "UnidadMedida": "Metro cúbico", "Cantidad": 12 },
+        { "Correlativo": 4, "CodigoProducto": 30102403, "NombreProducto": "Barras de acero", "Descripcion": "Fierro estriado 10 mm", "UnidadMedida": "Unidad", "Cantidad": 40 }
+      ] }
+    },
+    {
+      "CodigoExterno": "DEMO-7730-05-L126",
+      "Nombre": "Herramientas eléctricas y escaleras para taller municipal",
+      "Comprador": { "NombreOrganismo": "I. Municipalidad de Combarbalá", "ComunaUnidad": "Combarbalá", "RegionUnidad": "Región de Coquimbo" },
+      "Tipo": "L1", "MontoEstimado": 700000,
+      "cierra_en_dias": 2, "publicada_hace_dias": 8,
+      "frase": "4 taladros y 3 escaleras",
+      "Items": { "Listado": [
+        { "Correlativo": 1, "CodigoProducto": 27112703, "NombreProducto": "Taladros", "Descripcion": "Taladro percutor 13 mm", "UnidadMedida": "Unidad", "Cantidad": 4 },
+        { "Correlativo": 2, "CodigoProducto": 27112710, "NombreProducto": "Esmeriles", "Descripcion": "Esmeril angular 4 1/2", "UnidadMedida": "Unidad", "Cantidad": 3 },
+        { "Correlativo": 3, "CodigoProducto": 30191501, "NombreProducto": "Escaleras", "Descripcion": "Escalera tijera aluminio 5 peldaños", "UnidadMedida": "Unidad", "Cantidad": 3 },
+        { "Correlativo": 4, "CodigoProducto": 27111701, "NombreProducto": "Destornilladores", "Descripcion": "Set destornilladores", "UnidadMedida": "Set", "Cantidad": 6 }
+      ] }
+    },
+    {
+      "CodigoExterno": "DEMO-8841-19-L126",
+      "Nombre": "Pintura anticorrosiva para juegos infantiles plazas",
+      "Comprador": { "NombreOrganismo": "I. Municipalidad de La Higuera", "ComunaUnidad": "La Higuera", "RegionUnidad": "Región de Coquimbo" },
+      "Tipo": "L1", "MontoEstimado": 600000,
+      "cierra_en_dias": 0, "publicada_hace_dias": 9,
+      "frase": "25 galones de anticorrosivo",
+      "Items": { "Listado": [
+        { "Correlativo": 1, "CodigoProducto": 31211510, "NombreProducto": "Anticorrosivo", "Descripcion": "Anticorrosivo rojo óxido, galón", "UnidadMedida": "Galón", "Cantidad": 25 },
+        { "Correlativo": 2, "CodigoProducto": 31211501, "NombreProducto": "Esmalte", "Descripcion": "Esmalte sintético colores, galón", "UnidadMedida": "Galón", "Cantidad": 15 },
+        { "Correlativo": 3, "CodigoProducto": 31211904, "NombreProducto": "Brochas", "Descripcion": "Brocha 3 pulgadas", "UnidadMedida": "Unidad", "Cantidad": 30 }
+      ] }
+    },
+    {
+      "CodigoExterno": "DEMO-2215-27-L126",
+      "Nombre": "Kit de mantención para establecimientos DAEM",
+      "Comprador": { "NombreOrganismo": "I. Municipalidad de Paihuano", "ComunaUnidad": "Paihuano", "RegionUnidad": "Región de Coquimbo" },
+      "Tipo": "L1", "MontoEstimado": 450000,
+      "cierra_en_dias": 7, "publicada_hace_dias": 2,
+      "frase": "materiales de mantención",
+      "Items": { "Listado": [
+        { "Correlativo": 1, "CodigoProducto": 31201519, "NombreProducto": "Silicona", "Descripcion": "Silicona neutra", "UnidadMedida": "Unidad", "Cantidad": 30 },
+        { "Correlativo": 2, "CodigoProducto": 46171501, "NombreProducto": "Candados", "Descripcion": "Candado bronce 40 mm", "UnidadMedida": "Unidad", "Cantidad": 40 },
+        { "Correlativo": 3, "CodigoProducto": 31162401, "NombreProducto": "Tarugos", "Descripcion": "Tarugo plástico 8 mm, bolsa", "UnidadMedida": "Bolsa", "Cantidad": 10 },
+        { "Correlativo": 4, "CodigoProducto": 39111610, "NombreProducto": "Ampolletas", "Descripcion": "Ampolleta LED 12 W", "UnidadMedida": "Unidad", "Cantidad": 120 },
+        { "Correlativo": 5, "CodigoProducto": 39121521, "NombreProducto": "Enchufes", "Descripcion": "Enchufe doble embutido", "UnidadMedida": "Unidad", "Cantidad": 40 }
+      ] }
+    },
+    {
+      "CodigoExterno": "DEMO-9903-41-LE26",
+      "Nombre": "Materiales eléctricos para alumbrado público sector rural",
+      "Comprador": { "NombreOrganismo": "I. Municipalidad de Illapel", "ComunaUnidad": "Illapel", "RegionUnidad": "Región de Coquimbo" },
+      "Tipo": "LE", "MontoEstimado": 3200000,
+      "cierra_en_dias": 10, "publicada_hace_dias": 3,
+      "frase": "materiales eléctricos",
+      "Items": { "Listado": [
+        { "Correlativo": 1, "CodigoProducto": 26121634, "NombreProducto": "Cable", "Descripcion": "Cable 2,5 mm rollo 100 m", "UnidadMedida": "Rollo", "Cantidad": 8 },
+        { "Correlativo": 2, "CodigoProducto": 31201502, "NombreProducto": "Cinta aisladora", "Descripcion": "Cinta aisladora 20 m", "UnidadMedida": "Unidad", "Cantidad": 50 },
+        { "Correlativo": 3, "CodigoProducto": 39111606, "NombreProducto": "Luminarias", "Descripcion": "Luminaria LED vial 60 W", "UnidadMedida": "Unidad", "Cantidad": 40 },
+        { "Correlativo": 4, "CodigoProducto": 39121452, "NombreProducto": "Fotoceldas", "Descripcion": "Fotocelda 220 V", "UnidadMedida": "Unidad", "Cantidad": 40 },
+        { "Correlativo": 5, "CodigoProducto": 39131709, "NombreProducto": "Brazos", "Descripcion": "Brazo galvanizado para luminaria", "UnidadMedida": "Unidad", "Cantidad": 40 }
+      ] }
+    },
+    {
+      "CodigoExterno": "DEMO-1542-08-L126",
+      "Nombre": "Elementos de seguridad y herramientas menores Dirección de Obras",
+      "Comprador": { "NombreOrganismo": "I. Municipalidad de Andacollo", "ComunaUnidad": "Andacollo", "RegionUnidad": "Región de Coquimbo" },
+      "Tipo": "L1", "MontoEstimado": 500000,
+      "cierra_en_dias": 5, "publicada_hace_dias": 4,
+      "frase": "elementos de seguridad",
+      "Items": { "Listado": [
+        { "Correlativo": 1, "CodigoProducto": 46181504, "NombreProducto": "Guantes", "Descripcion": "Guante de seguridad, par", "UnidadMedida": "Par", "Cantidad": 60 },
+        { "Correlativo": 2, "CodigoProducto": 46181701, "NombreProducto": "Cascos", "Descripcion": "Casco de seguridad", "UnidadMedida": "Unidad", "Cantidad": 20 },
+        { "Correlativo": 3, "CodigoProducto": 46181801, "NombreProducto": "Lentes", "Descripcion": "Lente de seguridad claro", "UnidadMedida": "Unidad", "Cantidad": 30 },
+        { "Correlativo": 4, "CodigoProducto": 27111801, "NombreProducto": "Huinchas", "Descripcion": "Huincha de medir 5 m", "UnidadMedida": "Unidad", "Cantidad": 10 }
+      ] }
+    }
+  ]
+}

@@ -1,0 +1,41 @@
+sku,nombre,codigo_onu,unidad,precio_neto,stock
+DT-001,Cemento especial saco 25 kg,30111601,saco,4290,480
+DT-002,Mortero de pega predosificado 25 kg,30111504,saco,3690,160
+DT-003,Hormigón predosificado 25 kg,30111505,saco,3990,120
+DT-004,Fierro estriado 10 mm x 6 m,30102403,barra,5890,300
+DT-005,Alambre galvanizado N°14 rollo 5 kg,31151703,rollo,8990,45
+DT-006,Ladrillo fiscal 29x14x7,30131502,unidad,390,4000
+DT-007,Pintura látex blanca galón,31211508,galón,9990,150
+DT-008,Esmalte sintético colores galón,31211501,galón,15990,70
+DT-009,Anticorrosivo rojo óxido galón,31211510,galón,13490,55
+DT-010,Diluyente sintético litro,31211903,litro,2490,90
+DT-011,Rodillo chiporro 23 cm con mango,31211906,unidad,3290,110
+DT-012,Brocha 3 pulgadas,31211904,unidad,1590,200
+DT-013,Martillo carpintero 16 oz,27111602,unidad,6990,40
+DT-014,Destornillador paleta y cruz set 6 pzas,27111701,set,7490,35
+DT-015,Alicate universal 8 pulgadas,27112106,unidad,5990,30
+DT-016,Huincha de medir 5 m,27111801,unidad,3490,60
+DT-017,Pala punta huevo mango madera,27112004,unidad,11990,25
+DT-018,Rastrillo metálico 14 dientes,27112005,unidad,7990,18
+DT-019,Taladro percutor 13 mm 650 W,27112703,unidad,39990,8
+DT-020,Esmeril angular 4 1/2 pulgadas 850 W,27112710,unidad,34990,6
+DT-021,Escalera tijera aluminio 5 peldaños,30191501,unidad,49990,5
+DT-022,Tornillo para madera 8x1 1/2 caja 100,31161504,caja,2990,140
+DT-023,Tornillo techo autoperforante 12x2 caja 100,31161505,caja,8990,60
+DT-024,Clavo corriente 3 pulgadas kg,31162001,kg,1890,250
+DT-025,Perno hexagonal 3/8 x 2 con tuerca,31161620,unidad,290,900
+DT-026,Tarugo plástico 8 mm bolsa 100,31162401,bolsa,2190,80
+DT-027,Madera pino dimensionada 2x4 x 3.2 m,30103601,unidad,3990,260
+DT-028,Tablero OSB 9.5 mm 1.22 x 2.44,30103608,plancha,12990,70
+DT-029,Plancha yeso cartón 10 mm 1.2 x 2.4,30161510,plancha,6490,90
+DT-030,Plancha zinc acanalada 0.35 x 3.66 m,30151507,plancha,11490,120
+DT-031,Fieltro asfáltico rollo 40 m2,30151601,rollo,19990,20
+DT-032,Cerámica piso 45x45 caja 2.03 m2,30161705,caja,8990,110
+DT-033,Adhesivo cerámico saco 25 kg,31201610,saco,5490,95
+DT-034,Silicona neutra transparente 280 ml,31201519,unidad,3590,70
+DT-035,Cinta aisladora 20 m,31201502,unidad,890,300
+DT-036,Pegamento PVC 240 cc,31201520,unidad,3990,50
+DT-037,Tubo PVC hidráulico 20 mm x 6 m,40142008,tira,2990,180
+DT-038,Tubo PVC sanitario 110 mm x 6 m,40142009,tira,12990,40
+DT-039,Cable eléctrico 2.5 mm rollo 100 m,26121634,rollo,54990,12
+DT-040,Llave de paso 1/2 pulgada bronce,40141609,unidad,6490,30
