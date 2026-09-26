@@ -1,4 +1,9 @@
-import { buscarComprasCoquimbo, ErrorMercadoPublico, hayTicket } from "@/lib/mercadopublico";
+import { buscarComprasCoquimbo, ErrorMercadoPublico, estadoBusqueda, hayTicket } from "@/lib/mercadopublico";
+
+// GET /api/licitaciones/buscar → { enCurso, actualizado } (para retomar la espera si cambiaste de pantalla)
+export async function GET() {
+  return Response.json(await estadoBusqueda());
+}
 
 // POST /api/licitaciones/buscar
 // Consulta el listado real, pide detalles en fila (con pausa) y guarda en caché

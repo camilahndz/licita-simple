@@ -4,7 +4,7 @@ import { connection } from "next/server";
 import { Comunas, IconoPlanilla, SubirLista } from "@/components/ajustes-negocio";
 import { Foto } from "@/components/foto";
 import { DatoEjemplo } from "@/components/marcas";
-import { Segmentado } from "@/components/segmentado";
+import { SelectorVista } from "@/components/selector-vista";
 import { TituloGrande } from "@/components/titulo-grande";
 import { vistaGuardada } from "@/lib/compras";
 import { cargarListaPrecios } from "@/lib/datos";
@@ -69,13 +69,7 @@ export default async function MiNegocio() {
             <h2 id="modo" className="mb-3 px-1 text-title-3 font-semibold">
               Qué muestra la app
             </h2>
-            <Segmentado
-              activa={vista}
-              opciones={[
-                { valor: "ejemplo", texto: "Ejemplo", href: "/api/vista?ver=ejemplo&volver=/mi-negocio" },
-                { valor: "vivo", texto: "En vivo", href: "/api/vista?ver=vivo&volver=/mi-negocio" },
-              ]}
-            />
+            <SelectorVista activa={vista} volver="/mi-negocio" />
           </section>
 
           <a

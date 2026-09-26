@@ -72,9 +72,13 @@ export default async function Hoy({ searchParams }: PageProps<"/hoy">) {
             </div>
           )}
           {datos.vista === "vivo" && !datos.analisis.length && (
-            <Link href="/api/vista?ver=ejemplo&volver=/hoy" className="flex min-h-11 items-center justify-center text-callout font-semibold text-tint">
-              Mientras tanto, ver compras de ejemplo
-            </Link>
+            <form action="/api/vista" method="post" className="flex justify-center">
+              <input type="hidden" name="ver" value="ejemplo" />
+              <input type="hidden" name="volver" value="/hoy" />
+              <button type="submit" className="min-h-11 text-callout font-semibold text-tint">
+                Mientras tanto, ver compras de ejemplo
+              </button>
+            </form>
           )}
         </div>
 

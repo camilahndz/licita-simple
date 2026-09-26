@@ -5,6 +5,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import type { Vista } from "@/lib/compras";
 import { cn } from "@/lib/utils";
+import { SelectorVista } from "./selector-vista";
 
 const SECCIONES = [
   { href: "/hoy", label: "Lo de hoy", Icono: Sun },
@@ -61,22 +62,7 @@ export function BarraLateral({ vista, habil, negocio }: { vista: Vista; habil: b
 
       <div className="mt-auto space-y-3 px-1">
         <p className="px-1 text-footnote font-medium text-label-2">Qué muestra la app</p>
-        <div className="grid grid-cols-2 rounded-full bg-[rgb(120_120_128/0.14)] p-[3px]" role="tablist">
-          {(["ejemplo", "vivo"] as const).map((v) => (
-            <a
-              key={v}
-              href={`/api/vista?ver=${v}&volver=${encodeURIComponent(path)}`}
-              role="tab"
-              aria-selected={vista === v}
-              className={cn(
-                "flex min-h-9 items-center justify-center rounded-full text-subhead font-semibold transition-all duration-200",
-                vista === v ? "bg-card text-label shadow-[inset_0_1px_0_rgb(255_255_255/0.9),0_2px_8px_rgb(0_0_0/0.12)]" : "text-label-2 hover:text-label",
-              )}
-            >
-              {v === "ejemplo" ? "Ejemplo" : "En vivo"}
-            </a>
-          ))}
-        </div>
+        <SelectorVista activa={vista} volver={path} compacto />
         <div className="flex items-center justify-between gap-2 px-1">
           <p className="flex items-center gap-1.5 text-footnote text-label-2">
             <FlaskConical className="size-3.5 shrink-0" aria-hidden />

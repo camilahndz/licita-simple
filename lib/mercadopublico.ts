@@ -157,6 +157,12 @@ export interface ResultadoBusqueda {
 
 let busquedaEnCurso: Promise<ResultadoBusqueda> | null = null;
 
+/** Estado para la pantalla: si hay una búsqueda corriendo y cuándo terminó la última. */
+export async function estadoBusqueda() {
+  const r = await leer<ResultadoBusqueda>(ARCHIVO_RESULTADO);
+  return { enCurso: busquedaEnCurso !== null, actualizado: r?.actualizado ?? null };
+}
+
 /** Solo una búsqueda a la vez (la API no permite consultas simultáneas). */
 export function buscarComprasCoquimbo(): Promise<ResultadoBusqueda> {
   busquedaEnCurso ??= ejecutarBusqueda().finally(() => (busquedaEnCurso = null));
