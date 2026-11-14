@@ -32,6 +32,9 @@ export default async function Hoy({ searchParams }: PageProps<"/hoy">) {
   const buenas = lista.filter((a) => a.etiqueta === "buena");
   const calma = lista.filter((a) => a.etiqueta === "con_calma");
   const bloqueo = vencido ? `Primero renueva tu ${vencido.nombre_corto}: sin eso no puedes postular.` : null;
+  const enVivo = datos.vista === "vivo";
+  // En vivo y sin compras de tu rubro: la explicación va al centro (no en la columna lateral).
+  const vivoSinCompras = enVivo && !datos.analisis.length && datos.fueraDeComunas === 0;
 
   return (
     <main>
@@ -54,7 +57,8 @@ export default async function Hoy({ searchParams }: PageProps<"/hoy">) {
         <div className="min-w-0 space-y-5 lg:space-y-6">
           {vencido && <FranjaDocumento doc={vencido} className="lg:hidden" />}
           <Resumen analisis={datos.analisis} urgentes={urgentes} destacada={destacada} />
-          {datos.vista === "vivo" && <PanelEnVivo datos={datos} className="lg:hidden" />}
+          {enVivo && !vivoSinCompras && <PanelEnVivo datos={datos} className="lg:hidden" />}
+          {vivoSinCompras && <EstadoEnVivo datos={datos} rubro={perfil.datosRubro.nombre} />}
           <Urgentes lista={urgentes} />
           {destacada && <TarjetaDestacada a={destacada} bloqueo={bloqueo} />}
           <Seccion titulo="Otras muy buenas" lista={muyBuenas} />
@@ -72,20 +76,12 @@ export default async function Hoy({ searchParams }: PageProps<"/hoy">) {
               </Link>
             </div>
           )}
-          {datos.vista === "vivo" && !datos.analisis.length && (
-            <form action="/api/vista" method="post" className="flex justify-center">
-              <input type="hidden" name="ver" value="ejemplo" />
-              <input type="hidden" name="volver" value="/hoy" />
-              <button type="submit" className="min-h-11 text-callout font-semibold text-tint">
-                Mientras tanto, ver compras de ejemplo
-              </button>
-            </form>
-          )}
+          {enVivo && datos.fueraDeComunas > 0 && !datos.analisis.length && <VerEjemplo />}
         </div>
 
         <aside className="hidden space-y-6 lg:sticky lg:top-8 lg:block">
           <EstadoDocumentos habil={habil} vencido={vencido} />
-          {datos.vista === "vivo" && <PanelEnVivo datos={datos} />}
+          {enVivo && !vivoSinCompras && <PanelEnVivo datos={datos} />}
         </aside>
       </div>
     </main>
@@ -223,12 +219,7 @@ function EstadoDocumentos({ habil, vencido }: { habil: boolean; vencido: Documen
 
 function PanelEnVivo({ datos, className }: { datos: ComprasDelDia; className?: string }) {
   const r = datos.resumenBusqueda;
-  const cuando = datos.actualizado
-    ? new Intl.DateTimeFormat("es-CL", { timeZone: "America/Santiago", weekday: "long", hour: "2-digit", minute: "2-digit" }).format(
-        new Date(datos.actualizado),
-      )
-    : null;
-  const n = (x: number) => x.toLocaleString("es-CL");
+  const cuando = datos.actualizado ? fechaBusqueda(datos.actualizado) : null;
   return (
     <section className={cn("rounded-card bg-card p-5", className)}>
       <div className="flex items-center gap-3">
@@ -260,9 +251,63 @@ function PanelEnVivo({ datos, className }: { datos: ComprasDelDia; className?: s
       {datos.aviso && <p className="mt-3 text-subhead font-medium text-warn-ink">{datos.aviso}</p>}
       {datos.hayTicket && (
         <div className="mt-4">
-          <BuscarAhora texto={r ? "Buscar compras nuevas" : "Buscar compras ahora"} />
+          <BuscarAhora texto={textoBoton(r)} />
         </div>
       )}
+    </section>
+  );
+}
+
+const n = (x: number) => x.toLocaleString("es-CL");
+
+const fechaBusqueda = (iso: string) =>
+  new Intl.DateTimeFormat("es-CL", { timeZone: "America/Santiago", weekday: "long", hour: "2-digit", minute: "2-digit" }).format(new Date(iso));
+
+const textoBoton = (r: ComprasDelDia["resumenBusqueda"]) => (!r ? "Buscar compras ahora" : r.pendientes > 0 ? "Seguir buscando" : "Buscar compras nuevas");
+
+function VerEjemplo() {
+  return (
+    <form action="/api/vista" method="post" className="flex justify-center">
+      <input type="hidden" name="ver" value="ejemplo" />
+      <input type="hidden" name="volver" value="/hoy" />
+      <button type="submit" className="min-h-11 text-callout font-semibold text-tint">
+        Mientras tanto, ver compras de ejemplo
+      </button>
+    </form>
+  );
+}
+
+/** En vivo y sin compras de tu rubro: dice qué se revisó, qué falta y qué hacer. */
+function EstadoEnVivo({ datos, rubro }: { datos: ComprasDelDia; rubro: string }) {
+  const r = datos.resumenBusqueda;
+  const titulo = !r
+    ? "Todavía no buscamos compras reales"
+    : r.pendientes > 0
+      ? `Llevamos ${n(r.detallesRevisados)} de ${n(r.activasEnMunicipios)} compras revisadas`
+      : `Revisamos las ${n(r.activasEnMunicipios)} compras abiertas`;
+  const texto = !r
+    ? "Revisamos las compras abiertas de las 15 municipalidades de la Región de Coquimbo y te mostramos las de tu rubro. La primera vez tarda unos 10 minutos."
+    : `Ninguna es de ${rubro.toLowerCase()} por ahora.` +
+      (r.pendientes > 0 ? ` Faltan ${n(r.pendientes)}: sigue buscando para revisarlas.` : " Cada mañana volvemos a buscar solos.");
+  return (
+    <section className="rounded-card bg-card p-6 shadow-[var(--card-shadow)] lg:p-8">
+      <div className="flex items-center gap-3">
+        <span className="grid size-10 shrink-0 place-items-center rounded-[11px] bg-tint text-white">
+          <Radar className="size-[22px]" aria-hidden />
+        </span>
+        <h2 className="text-title-3 font-semibold">{titulo}</h2>
+      </div>
+      <p className="mt-3 text-body text-label-2">{texto}</p>
+      {datos.actualizado && <p className="mt-2 text-subhead text-label-2">Última búsqueda: {fechaBusqueda(datos.actualizado)}.</p>}
+      {datos.aviso && <p className="mt-3 text-subhead font-medium text-warn-ink">{datos.aviso}</p>}
+      {datos.hayTicket && (
+        <div className="mt-5 max-w-sm">
+          <BuscarAhora texto={textoBoton(r)} />
+        </div>
+      )}
+      <div className="mt-3 flex max-w-sm justify-center">
+        <VerEjemplo />
+      </div>
     </section>
   );
 }

@@ -11,7 +11,9 @@ import type { Compra } from "./tipos";
 
 const BASE = "https://api.mercadopublico.cl/servicios/v1/publico/licitaciones.json";
 const PAUSA_MS = 2500; // la API rechaza pausas más cortas con "peticiones simultáneas"
-const MAX_DETALLES_POR_BUSQUEDA = 30;
+// Cada búsqueda (una "tanda") pide detalles nuevos hasta gastar este tiempo y deja el resto para la siguiente.
+// Vercel corta la función a los 300 s; cada consulta tarda ~4 s (pausa de 2,5 s + respuesta).
+const PRESUPUESTO_TANDA_MS = 200_000;
 const REINTENTOS = 3;
 const EDAD_MAX_LISTADO_MIN = 60;
 
@@ -144,7 +146,13 @@ let busquedaEnCurso: Promise<ResultadoBusqueda> | null = null;
 /** Estado para la pantalla: si hay una búsqueda corriendo y cuándo terminó la última. */
 export async function estadoBusqueda() {
   const r = await leer<ResultadoBusqueda>(CLAVE_RESULTADO);
-  return { enCurso: busquedaEnCurso !== null, actualizado: r?.actualizado ?? null };
+  return {
+    enCurso: busquedaEnCurso !== null,
+    actualizado: r?.actualizado ?? null,
+    pendientes: r?.pendientes ?? null,
+    revisadas: r?.detallesRevisados ?? null,
+    total: r?.activasEnMunicipios ?? null,
+  };
 }
 
 /** Solo una búsqueda a la vez (la API no permite consultas simultáneas). */
@@ -157,6 +165,7 @@ export function buscarComprasCoquimbo(): Promise<ResultadoBusqueda> {
 }
 
 async function ejecutarBusqueda(): Promise<ResultadoBusqueda> {
+  const inicio = Date.now();
   await refrescar();
   const { listado } = await activasMunicipios();
   // Primero las que cierran antes (son las más urgentes de revisar).
@@ -173,7 +182,7 @@ async function ejecutarBusqueda(): Promise<ResultadoBusqueda> {
   for (const c of abiertas) {
     let d = await leer<DetalleApi>(claveDetalle(c.CodigoExterno));
     if (!d) {
-      if (nuevos >= MAX_DETALLES_POR_BUSQUEDA) {
+      if (Date.now() - inicio > PRESUPUESTO_TANDA_MS) {
         pendientes++;
         continue;
       }

@@ -18,6 +18,8 @@ let memoria: { datos: Datos; leido: number } | null = null;
 let cambios = false;
 
 async function cargarNube(forzar = false): Promise<Datos> {
+  // Con cambios sin subir (búsqueda en curso) NUNCA se vuelve a leer la nube: se perdería lo avanzado.
+  if (memoria && cambios) return memoria.datos;
   if (!forzar && memoria && Date.now() - memoria.leido < VIGENCIA_MEMORIA_MS) return memoria.datos;
   let datos: Datos = {};
   try {

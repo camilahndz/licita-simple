@@ -39,11 +39,11 @@ Sin ticket la app funciona igual con los **datos de ejemplo**.
 
 ## Cómo funciona la conexión real
 1. Consulta las compras activas de las **15 municipalidades** de la región (una consulta por muni).
-2. Pide el detalle de cada compra (los productos solo vienen en el detalle), **de a una y con 2,5 s de pausa**, porque la API rechaza consultas simultáneas. Máximo 30 detalles nuevos por búsqueda; el resto queda para la siguiente.
+2. Pide el detalle de cada compra (los productos solo vienen en el detalle), **de a una y con 2,5 s de pausa**, porque la API rechaza consultas simultáneas. Cada búsqueda es una **tanda** de ~3 minutos (Vercel corta a los 300 s); lo que no alcanza queda pendiente y la pantalla lanza la tanda siguiente sola hasta revisar todo (`components/buscar-ahora.tsx`).
 3. Al mostrar, se queda con las compras que tienen al menos un producto del rubro elegido (códigos ONU definidos en `lib/rubros.ts`; ferretería = 27, 30 o 31).
 4. Todo queda en caché en `data/cache/` (ignorado por git), así no se gastan consultas dos veces.
 
-Se activa con el botón **"Buscar compras nuevas"** en la vista "En vivo" (tarda 1–2 minutos).
+Se activa con el botón **"Buscar compras nuevas"** en la vista "En vivo" (la primera vez tarda unos 10 minutos; después solo revisa las compras nuevas). Además, **Vercel Cron** (`vercel.json`) corre 3 tandas cada mañana (5, 6 y 7 h de Chile) en `/api/cron/buscar`, protegido con la variable `CRON_SECRET`.
 
 **Regla de conveniencia** (`lib/analisis.ts`):
 - **Muy buena:** cubres el 80 % o más de los productos, tu precio no supera la referencia y quedan 3 días o más.
