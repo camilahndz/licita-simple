@@ -362,63 +362,27 @@
 .entrada {
   animation: entrada 320ms cubic-bezier(0.16, 1, 0.3, 1) backwards;
 }
-/* Landing: el título de la portada sube línea a línea (momento de autor, una sola vez) */
-@keyframes revela {
-  from {
-    opacity: 0;
-    transform: translateY(0.35em);
-    filter: blur(6px);
+/* Portada pública (estilo apple.com): texto #1D1D1F en modo claro y una escala propia de títulos.
+   Medido en apple.com/cl (ver notas-estilo-apple.md). Solo afecta a la portada, no a la app. */
+.portada {
+  color: var(--label);
+}
+@media (prefers-color-scheme: light) {
+  .portada {
+    --label: #1d1d1f;
   }
 }
-.revela {
-  animation: revela 700ms cubic-bezier(0.16, 1, 0.3, 1) backwards;
+.titulo-portada {
+  font-size: clamp(2.75rem, 5.4vw, 4rem); /* título de 6 palabras: máx. 64 px para quedar en 3 líneas */
+  font-weight: 600;
+  line-height: 1.05;
+  letter-spacing: -0.02em;
 }
-/* Landing: mapa radar de fondo */
-.radar-barrido {
-  background: conic-gradient(from 0deg, transparent 0deg, color-mix(in srgb, var(--tint) 16%, transparent) 50deg, transparent 52deg);
-  transform: translate(-50%, -50%) rotate(-50deg);
-  animation: radar-girar linear infinite;
-  mask-image: radial-gradient(circle, #000 55%, transparent 71%);
-}
-@keyframes radar-girar {
-  to {
-    transform: translate(-50%, -50%) rotate(310deg);
-  }
-}
-.radar-punto {
-  fill: var(--label-3);
-  animation: radar-encender ease-out infinite;
-}
-.radar-eco {
-  opacity: 0;
-  animation: radar-eco ease-out infinite;
-}
-.radar-texto {
-  fill: var(--label-3);
-  font-family: var(--font-sans);
-}
-@keyframes radar-encender {
-  0%,
-  3% {
-    fill: var(--tint);
-  }
-  20%,
-  100% {
-    fill: var(--label-3);
-  }
-}
-@keyframes radar-eco {
-  0% {
-    opacity: 0.45;
-    transform: scale(0.3);
-  }
-  18% {
-    opacity: 0;
-    transform: scale(1.6);
-  }
-  100% {
-    opacity: 0;
-  }
+.titulo-seccion {
+  font-size: clamp(2rem, 4.4vw, 3.5rem);
+  font-weight: 600;
+  line-height: 1.07;
+  letter-spacing: -0.012em;
 }
 
 /* Landing: demostración animada */
@@ -482,21 +446,14 @@
     transform: none;
   }
   .entrada,
-  .marcar,
-  .revela {
+  .marcar {
     animation-name: aparecer;
   }
   .crecer,
-  .radar-barrido,
-  .radar-punto,
-  .radar-eco,
   .demo-llega,
   .demo-descarta,
   .demo-elegida {
     animation: none;
-  }
-  .radar-barrido {
-    display: none;
   }
   .animate-pulse {
     animation: none;

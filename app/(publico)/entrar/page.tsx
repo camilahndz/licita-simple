@@ -18,8 +18,8 @@ export default async function Entrar() {
           </span>
           Licita Simple
         </p>
-        <p className="absolute bottom-12 left-12 max-w-[14ch] text-[3rem] font-semibold leading-[1.02] tracking-[-0.04em] text-white">
-          Del aviso a la cotización lista.
+        <p className="absolute bottom-12 left-12 max-w-[16ch] text-[3rem] font-semibold leading-[1.05] tracking-[-0.02em] text-white">
+          Busca compras municipales y arma tu cotización.
         </p>
       </div>
 

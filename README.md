@@ -78,7 +78,8 @@ GitHub Pages solo sirve páginas estáticas y esta app necesita un servidor para
 1. Sube el proyecto a un repositorio de GitHub (el `.gitignore` ya excluye `.env.local`).
 2. En vercel.com → *Add New Project* → importa el repositorio.
 3. En *Environment Variables* agrega `MP_TICKET` con tu ticket.
-4. *Deploy*. En Vercel el caché va a `/tmp` y se borra cada tanto, así que la primera búsqueda del día puede tardar más.
+4. *Deploy*.
+5. Caché en la nube: en Vercel → *Storage* → *Create* → **Blob** (privado) → conéctalo al proyecto marcando "Add a read-write token env var". Eso crea `BLOB_READ_WRITE_TOKEN` y la app guarda las compras consultadas en un solo archivo privado (`lib/almacen.ts`). Sin Blob, en Vercel el caché va a `/tmp` y se pierde cada tanto. En tu computador siempre usa `data/cache/`.
 
 ## Estructura
 ```

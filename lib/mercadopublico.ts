@@ -1,6 +1,5 @@
 import "server-only";
-import { mkdir, readdir, readFile, writeFile } from "node:fs/promises";
-import path from "node:path";
+import { claves, confirmar, guardar, leer, refrescar } from "./almacen";
 import { diasHasta } from "./fechas";
 import { esRegionCoquimbo, mapearDetalle, type DetalleApi } from "./mapeo";
 import { esCompraDelRubro, type Rubro } from "./rubros";
@@ -16,11 +15,10 @@ const MAX_DETALLES_POR_BUSQUEDA = 30;
 const REINTENTOS = 3;
 const EDAD_MAX_LISTADO_MIN = 60;
 
-// En Vercel solo se puede escribir en /tmp (y se borra cada tanto); en tu computador, en data/cache.
-const CACHE = process.env.VERCEL ? "/tmp/radar-cache" : path.join(process.cwd(), "data", "cache");
-const CACHE_DETALLES = path.join(CACHE, "detalles");
-const ARCHIVO_LISTADO = path.join(CACHE, "activas_municipios.json");
-const ARCHIVO_RESULTADO = path.join(CACHE, "coquimbo_ferreteras.json");
+// Claves del caché (ver lib/almacen.ts: archivos locales o un solo archivo en Vercel Blob).
+const CLAVE_LISTADO = "activas_municipios";
+const CLAVE_RESULTADO = "coquimbo_ferreteras";
+const claveDetalle = (codigo: string) => `detalles/${codigo.replace(/[^\w-]/g, "_")}`;
 
 export function hayTicket() {
   return !!process.env.MP_TICKET?.trim();
@@ -76,20 +74,6 @@ async function consultarUnaVez(params: Record<string, string>): Promise<{ Cantid
   });
 }
 
-// ---------- Caché en archivos JSON ----------
-async function leer<T>(archivo: string): Promise<T | null> {
-  try {
-    return JSON.parse(await readFile(archivo, "utf8")) as T;
-  } catch {
-    return null;
-  }
-}
-async function guardar(archivo: string, data: unknown) {
-  await mkdir(path.dirname(archivo), { recursive: true });
-  await writeFile(archivo, JSON.stringify(data), "utf8");
-}
-const nombreDetalle = (codigo: string) => path.join(CACHE_DETALLES, `${codigo.replace(/[^\w-]/g, "_")}.json`);
-
 // ---------- Municipalidades de la Región de Coquimbo ----------
 // Códigos de organismo comprador en Mercado Público (obtenidos con el servicio
 // Empresas/BuscarComprador de la API el 25-09-2026).
@@ -122,7 +106,7 @@ export interface ResumenListado {
 
 /** 15 consultas (una por muni), en fila. Se guarda en caché por 60 minutos. */
 export async function activasMunicipios(): Promise<{ guardado: string; listado: ResumenListado[] }> {
-  const cache = await leer<{ guardado: string; listado: ResumenListado[] }>(ARCHIVO_LISTADO);
+  const cache = await leer<{ guardado: string; listado: ResumenListado[] }>(CLAVE_LISTADO);
   if (cache && Date.now() - new Date(cache.guardado).getTime() < EDAD_MAX_LISTADO_MIN * 60_000) return cache;
   const listado: ResumenListado[] = [];
   for (const m of MUNICIPIOS_COQUIMBO) {
@@ -130,17 +114,17 @@ export async function activasMunicipios(): Promise<{ guardado: string; listado: 
     for (const l of (r.Listado ?? []) as unknown as Omit<ResumenListado, "comuna">[]) listado.push({ ...l, comuna: m.comuna });
   }
   const data = { guardado: new Date().toISOString(), listado };
-  await guardar(ARCHIVO_LISTADO, data);
+  await guardar(CLAVE_LISTADO, data);
   return data;
 }
 
 // ---------- Detalle ----------
 export async function detalle(codigo: string): Promise<DetalleApi | null> {
-  const cache = await leer<DetalleApi>(nombreDetalle(codigo));
+  const cache = await leer<DetalleApi>(claveDetalle(codigo));
   if (cache) return cache;
   const r = await consultar({ codigo });
   const d = r.Listado?.[0] ?? null;
-  if (d) await guardar(nombreDetalle(codigo), d);
+  if (d) await guardar(claveDetalle(codigo), d);
   return d;
 }
 
@@ -159,17 +143,21 @@ let busquedaEnCurso: Promise<ResultadoBusqueda> | null = null;
 
 /** Estado para la pantalla: si hay una búsqueda corriendo y cuándo terminó la última. */
 export async function estadoBusqueda() {
-  const r = await leer<ResultadoBusqueda>(ARCHIVO_RESULTADO);
+  const r = await leer<ResultadoBusqueda>(CLAVE_RESULTADO);
   return { enCurso: busquedaEnCurso !== null, actualizado: r?.actualizado ?? null };
 }
 
 /** Solo una búsqueda a la vez (la API no permite consultas simultáneas). */
 export function buscarComprasCoquimbo(): Promise<ResultadoBusqueda> {
-  busquedaEnCurso ??= ejecutarBusqueda().finally(() => (busquedaEnCurso = null));
+  busquedaEnCurso ??= ejecutarBusqueda().finally(async () => {
+    busquedaEnCurso = null;
+    await confirmar().catch(() => null); // sube a la nube lo avanzado, aunque la búsqueda haya fallado a medias
+  });
   return busquedaEnCurso;
 }
 
 async function ejecutarBusqueda(): Promise<ResultadoBusqueda> {
+  await refrescar();
   const { listado } = await activasMunicipios();
   // Primero las que cierran antes (son las más urgentes de revisar).
   const abiertas = listado
@@ -183,7 +171,7 @@ async function ejecutarBusqueda(): Promise<ResultadoBusqueda> {
   let fallosSeguidos = 0;
 
   for (const c of abiertas) {
-    let d = await leer<DetalleApi>(nombreDetalle(c.CodigoExterno));
+    let d = await leer<DetalleApi>(claveDetalle(c.CodigoExterno));
     if (!d) {
       if (nuevos >= MAX_DETALLES_POR_BUSQUEDA) {
         pendientes++;
@@ -215,23 +203,17 @@ async function ejecutarBusqueda(): Promise<ResultadoBusqueda> {
     pendientes,
     revisadas: [...revisadas],
   };
-  await guardar(ARCHIVO_RESULTADO, resultado);
+  await guardar(CLAVE_RESULTADO, resultado);
   return resultado;
 }
 
 /** Compras reales del rubro ya revisadas (desde caché, sin gastar consultas). */
 export async function comprasRealesGuardadas(rubro: Rubro): Promise<{ resultado: ResultadoBusqueda | null; compras: Compra[] }> {
-  const resultado = await leer<ResultadoBusqueda>(ARCHIVO_RESULTADO);
+  const resultado = await leer<ResultadoBusqueda>(CLAVE_RESULTADO);
   if (!resultado) return { resultado: null, compras: [] };
   const compras: Compra[] = [];
-  let archivos: string[] = [];
-  try {
-    archivos = await readdir(CACHE_DETALLES);
-  } catch {
-    archivos = [];
-  }
-  for (const archivo of archivos) {
-    const d = await leer<DetalleApi>(path.join(CACHE_DETALLES, archivo));
+  for (const clave of await claves("detalles/")) {
+    const d = await leer<DetalleApi>(clave);
     if (!d) continue;
     const c = mapearDetalle(d, "api");
     const abierta = c.fechaCierre && diasHasta(c.fechaCierre) >= 0;

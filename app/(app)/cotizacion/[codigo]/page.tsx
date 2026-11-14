@@ -33,7 +33,7 @@ export default async function Cotizacion({ params }: PageProps<"/cotizacion/[cod
     <main className="pb-28">
       <TituloGrande
         titulo="Cotización"
-        subtitulo={`Para ${nombreCorto(a.compra.organismo, a.compra.comuna).replace(/^La Muni/, "la Muni")}`}
+        subtitulo={`Para ${nombreCorto(a.compra.organismo, a.compra.comuna).replace(/^La Municipalidad/, "la Municipalidad")}`}
         volver={{ href: `/compra/${encodeURIComponent(a.compra.codigo)}`, texto: "Compra" }}
       />
       <div className="mt-4 space-y-6 px-4 lg:mt-8">

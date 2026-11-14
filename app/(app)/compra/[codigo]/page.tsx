@@ -215,7 +215,7 @@ function MasDatos({ a }: { a: Analisis }) {
     ["Código", c.codigo],
   ];
   if (c.fechaPublicacion) filas.push(["Publicada", fechaLarga(c.fechaPublicacion)]);
-  if (c.montoEstimado) filas.push(["Presupuesto total de la muni", clp(c.montoEstimado)]);
+  if (c.montoEstimado) filas.push(["Presupuesto total de la municipalidad", clp(c.montoEstimado)]);
   return (
     <details className="group">
       <summary className="flex min-h-11 cursor-pointer list-none items-center justify-between px-1 [&::-webkit-details-marker]:hidden">

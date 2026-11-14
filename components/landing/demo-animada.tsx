@@ -1,13 +1,13 @@
 "use client";
 
-import { Check, FileText, PaintRoller, Radar, ShieldCheck, TriangleAlert, Wrench } from "lucide-react";
+import { Check, FileText, PaintRoller, Pause, Play, Radar, ShieldCheck, TriangleAlert, Wrench } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
 import { cn } from "@/lib/utils";
 
 // La portada actúa lo que hace la app, en bucle:
-// 0 Detecta → 1 Cruza → 2 Calcula → 3 Cotiza.
-const PASOS = ["Detecta", "Cruza", "Calcula", "Cotiza"] as const;
-const DURACION = [2800, 2600, 2400, 2800];
+// 0 Busca → 1 Compara → 2 Calcula → 3 Cotiza. Se puede pausar y saltar a un paso.
+const PASOS = ["Busca", "Compara", "Calcula", "Cotiza"] as const;
+const DURACION = [2800, 2600, 4000, 2800]; // "Calcula" (el monto) es el momento clave: dura más
 const PRODUCTOS = ["Pintura látex", "Esmalte", "Rodillos", "Brochas", "Diluyente"];
 const MONTO = 2_095_500;
 
@@ -18,7 +18,15 @@ export function DemoAnimada() {
   const [paso, setPaso] = useState(0);
   const [visible, setVisible] = useState(true);
   const [quieto, setQuieto] = useState(false);
+  const [pausado, setPausado] = useState(false);
   const [monto, setMonto] = useState(0);
+
+  // Saltar a un paso: lo deja quieto ahí para poder leerlo.
+  const irA = (i: number) => {
+    setPaso(i);
+    setMonto(i >= 2 ? MONTO : 0);
+    setPausado(true);
+  };
 
   // "Reducir movimiento": se queda en la escena que mejor explica (Calcula).
   useEffect(() => {
@@ -41,7 +49,10 @@ export function DemoAnimada() {
     if (!el) return;
     const obs = new IntersectionObserver(([e]) => setVisible(e.isIntersecting && !document.hidden), { threshold: 0.2 });
     obs.observe(el);
-    const alCambiar = () => setVisible(!document.hidden);
+    const alCambiar = () => {
+      const r = el.getBoundingClientRect();
+      setVisible(!document.hidden && r.bottom > 0 && r.top < window.innerHeight);
+    };
     document.addEventListener("visibilitychange", alCambiar);
     return () => {
       obs.disconnect();
@@ -51,14 +62,14 @@ export function DemoAnimada() {
 
   // Avance de escenas.
   useEffect(() => {
-    if (quieto || !visible) return;
+    if (quieto || !visible || pausado) return;
     const t = setTimeout(() => {
       const siguiente = (paso + 1) % PASOS.length;
       if (siguiente === 0) setMonto(0); // vuelve a empezar: el monto parte de cero
       setPaso(siguiente);
     }, DURACION[paso]);
     return () => clearTimeout(t);
-  }, [paso, visible, quieto]);
+  }, [paso, visible, quieto, pausado]);
 
   // El monto "sube" en la escena Calcula.
   useEffect(() => {
@@ -75,7 +86,7 @@ export function DemoAnimada() {
   }, [paso, quieto]);
 
   return (
-    <div ref={raiz} className="relative mx-auto w-full max-w-[460px] lg:mr-0" aria-label="Demostración animada de la app">
+    <section ref={raiz} className="relative mx-auto w-full max-w-[460px] lg:mr-0" aria-label="Demostración de la app">
       <div className="overflow-hidden rounded-[30px] bg-card shadow-[0_2px_4px_rgb(0_0_0/0.04),0_40px_80px_-30px_rgb(0_0_0/0.3)]">
         <div className="relative h-[372px]">
           <EscenaDetecta activa={paso === 0} />
@@ -83,31 +94,61 @@ export function DemoAnimada() {
           <EscenaCotiza activa={paso === 3} />
         </div>
 
-        {/* Pasos */}
-        <ol className="grid grid-cols-4 gap-2 border-t border-separator px-5 py-4">
-          {PASOS.map((p, i) => (
-            <li key={p}>
-              <span className="block h-1 overflow-hidden rounded-full bg-fill-strong">
-                <span
-                  key={`${i}-${paso}`}
-                  className={cn("block h-full rounded-full bg-tint", i < paso && "w-full", i > paso && "w-0", i === paso && (quieto ? "w-full" : "demo-progreso"))}
-                  style={i === paso && !quieto ? { animationDuration: `${DURACION[i]}ms`, animationPlayState: visible ? "running" : "paused" } : undefined}
-                />
-              </span>
-              <span className={cn("mt-1.5 block text-caption font-semibold transition-colors", i === paso ? "text-label" : "text-label-3")}>{p}</span>
-            </li>
-          ))}
-        </ol>
+        {/* Pasos: se pueden tocar. Pausa a la derecha (WCAG 2.2.2). */}
+        <div className="flex items-center gap-2 border-t border-separator py-1.5 pl-3 pr-2">
+          <ol className="grid flex-1 grid-cols-4 gap-1">
+            {PASOS.map((p, i) => (
+              <li key={p}>
+                <button
+                  type="button"
+                  onClick={() => irA(i)}
+                  aria-current={i === paso ? "step" : undefined}
+                  className="flex min-h-11 w-full flex-col justify-center rounded-xl px-2 text-left transition-colors duration-200 hover:bg-fill"
+                >
+                  <span className="block h-1 w-full overflow-hidden rounded-full bg-fill-strong">
+                    <span
+                      key={`${i}-${paso}-${pausado}`}
+                      className={cn(
+                        "block h-full rounded-full bg-tint",
+                        i < paso && "w-full",
+                        i > paso && "w-0",
+                        i === paso && (quieto || pausado ? "w-full" : "demo-progreso"),
+                      )}
+                      style={
+                        i === paso && !quieto && !pausado
+                          ? { animationDuration: `${DURACION[i]}ms`, animationPlayState: visible ? "running" : "paused" }
+                          : undefined
+                      }
+                    />
+                  </span>
+                  <span className={cn("mt-1.5 block text-footnote font-semibold transition-colors", i === paso ? "text-label" : "text-label-2")}>
+                    {p}
+                  </span>
+                </button>
+              </li>
+            ))}
+          </ol>
+          {!quieto && (
+            <button
+              type="button"
+              onClick={() => setPausado((v) => !v)}
+              aria-label={pausado ? "Reanudar la demostración" : "Pausar la demostración"}
+              className="grid size-11 shrink-0 place-items-center rounded-full bg-fill text-label transition-colors duration-200 hover:bg-fill-strong"
+            >
+              {pausado ? <Play className="size-4 fill-current" aria-hidden /> : <Pause className="size-4 fill-current" aria-hidden />}
+            </button>
+          )}
+        </div>
       </div>
 
       {/* Tarjeta flotante: documentos */}
-      <div className="vidrio-liquido absolute -right-3 -top-5 hidden items-center gap-2 rounded-full px-3.5 py-2 text-footnote font-semibold sm:flex">
+      <div aria-hidden className="vidrio-liquido absolute -right-3 -top-5 hidden items-center gap-2 rounded-full px-3.5 py-2 text-footnote font-semibold sm:flex">
         <span className="grid size-5 place-items-center rounded-full bg-ok text-white">
           <ShieldCheck className="size-3" strokeWidth={3} aria-hidden />
         </span>
         Documentos al día
       </div>
-    </div>
+    </section>
   );
 }
 
@@ -179,7 +220,7 @@ function EscenaCruce({ activa, calcula, monto }: { activa: boolean; calcula: boo
   return (
     <Escena activa={activa}>
       <div className="flex items-center justify-between gap-3">
-        <p className="text-subhead font-semibold text-label-2">{calcula ? "Calculando…" : "Cruzando con tu inventario…"}</p>
+        <p className="text-subhead font-semibold text-label-2">{calcula ? "¿Te conviene postular?" : "Comparando con tus productos…"}</p>
         <span
           className={cn(
             "inline-flex items-center gap-1.5 rounded-full bg-ok-soft px-2.5 py-1 text-subhead font-semibold text-ok-ink transition-all duration-500",
@@ -190,7 +231,7 @@ function EscenaCruce({ activa, calcula, monto }: { activa: boolean; calcula: boo
           Muy buena
         </span>
       </div>
-      <p className="mt-3 text-title-2 font-bold leading-tight">La Muni de La Serena necesita 120 galones de pintura</p>
+      <p className="mt-3 text-title-2 font-semibold leading-snug">La Municipalidad de La Serena necesita 120 galones de pintura</p>
 
       <ul className="mt-4 flex flex-wrap gap-1.5">
         {PRODUCTOS.map((p, i) => (
@@ -213,20 +254,25 @@ function EscenaCruce({ activa, calcula, monto }: { activa: boolean; calcula: boo
         ))}
       </ul>
 
-      <div
-        className={cn(
-          "mt-5 grid grid-cols-[1fr_auto] items-end gap-4 rounded-2xl bg-fill px-4 py-4 transition-all duration-500",
-          calcula ? "translate-y-0 opacity-100" : "translate-y-3 opacity-0",
-        )}
-      >
+      {/* Siempre visible: en "Compara" ya dice cuánto tienes; en "Calcula" aparece el monto. */}
+      <div className="mt-5 grid grid-cols-[1fr_auto] items-end gap-4 rounded-2xl bg-fill px-4 py-4">
         <div>
           <p className="text-footnote text-label-2">Podrías vender</p>
-          <p className="text-[1.75rem] font-bold leading-tight tracking-[-0.03em] num">{clp(monto)}</p>
-          <p className="text-footnote text-label-2">10% más barato que el Estado</p>
+          <p
+            className={cn(
+              "text-[1.75rem] font-semibold leading-tight tracking-[-0.02em] num transition-colors duration-300",
+              !calcula && "text-label-3",
+            )}
+          >
+            {calcula ? clp(monto) : "—"}
+          </p>
+          <p className={cn("text-footnote text-label-2 transition-opacity duration-300", calcula ? "opacity-100" : "opacity-0")}>
+            10% menos de lo que suele pagar la municipalidad
+          </p>
         </div>
         <div className="text-right">
           <p className="text-footnote text-label-2">Tienes</p>
-          <p className="text-title-3 font-bold num">5 de 5</p>
+          <p className="text-title-3 font-semibold num">5 de 5</p>
         </div>
       </div>
     </Escena>
@@ -243,11 +289,11 @@ function EscenaCotiza({ activa }: { activa: boolean }) {
     <Escena activa={activa}>
       <div className={cn("rounded-2xl border border-separator p-4 transition-transform duration-700", activa ? "rotate-0" : "rotate-[-2deg]")}>
         <div className="flex items-center justify-between">
-          <p className="flex items-center gap-2 text-headline font-bold">
+          <p className="flex items-center gap-2 text-headline font-semibold">
             <FileText className="size-5 text-tint" aria-hidden />
             Cotización
           </p>
-          <span className="text-footnote text-label-2">La Muni de La Serena</span>
+          <span className="text-footnote text-label-2">La Municipalidad de La Serena</span>
         </div>
         <ul className="mt-3 divide-y divide-separator">
           {lineas.map(([p, c, t], i) => (
@@ -266,7 +312,7 @@ function EscenaCotiza({ activa }: { activa: boolean }) {
         </ul>
         <div className="mt-2 flex items-baseline justify-between border-t border-separator pt-3">
           <span className="text-subhead text-label-2">Total con IVA</span>
-          <span className="text-title-3 font-bold num">$2.493.645</span>
+          <span className="text-title-3 font-semibold num">$2.493.645</span>
         </div>
       </div>
       <div
@@ -281,7 +327,7 @@ function EscenaCotiza({ activa }: { activa: boolean }) {
           </span>
           Lista para enviar
         </span>
-        <span className="rounded-full bg-card px-2.5 py-1 text-caption font-bold text-label-2">PDF</span>
+        <span className="rounded-full bg-card px-2.5 py-1 text-caption font-semibold text-label-2">PDF</span>
       </div>
     </Escena>
   );

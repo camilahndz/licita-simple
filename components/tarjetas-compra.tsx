@@ -38,22 +38,17 @@ export function TarjetaDestacada({ a, bloqueo }: { a: Analisis; bloqueo: string 
       href={href(a)}
       className="pressable group block overflow-hidden rounded-card bg-card shadow-[var(--card-shadow)] transition-shadow duration-300 hover:shadow-[0_2px_4px_rgb(0_0_0/0.04),0_18px_40px_-18px_rgb(0_0_0/0.25)]"
     >
-      <div className="relative h-28 overflow-hidden sm:h-40 lg:h-44">
-        <Foto
-          src={foto.src}
-          alt={foto.alt}
-          prioridad
-          className="absolute inset-0 size-full transition-transform duration-700 ease-[var(--ease-ios)] group-hover:scale-[1.03]"
-        />
+      <div className="relative h-24 overflow-hidden">
+        <Foto src={foto.src} alt={foto.alt} prioridad className="absolute inset-0 size-full" />
         <div className="absolute inset-0 bg-[linear-gradient(to_bottom,rgb(0_0_0/0.32),transparent_55%)]" />
-        <div className="absolute inset-x-4 top-4 flex flex-wrap gap-2">
+        <div className="absolute inset-x-4 top-3 flex flex-wrap gap-2">
           <EtiquetaChip etiqueta={a.etiqueta} sobreFoto />
           <Semaforo dias={a.diasAlCierre} sobreFoto />
         </div>
       </div>
 
       <div className="p-5 lg:p-6">
-        <h2 className="text-title-2 font-bold lg:text-title-1">
+        <h2 className="text-title-2 font-semibold lg:text-title-1">
           {quien} necesita {queNecesita(a)}
         </h2>
         <p className="mt-1 text-callout text-label-2">Cierra {cuandoCierra(a.compra.fechaCierre)}</p>
@@ -61,14 +56,14 @@ export function TarjetaDestacada({ a, bloqueo }: { a: Analisis; bloqueo: string 
         <div className="mt-5 grid grid-cols-[1fr_auto] items-end gap-4 rounded-2xl bg-fill px-4 py-4">
           <div>
             <p className="text-footnote text-label-2">Podrías vender</p>
-            <p className="text-[2rem] font-bold leading-tight tracking-[-0.03em] num">{clpCorto(a.miTotal)}</p>
+            <p className="text-[2rem] font-semibold leading-tight tracking-[-0.02em] num">{clpCorto(a.miTotal)}</p>
             <p className="text-footnote text-label-2">
               sin IVA{a.criterios[1].ok !== null && ` · ${a.criterios[1].texto}`}
             </p>
           </div>
           <div className="text-right">
             <p className="text-footnote text-label-2">Tienes</p>
-            <p className="text-title-2 font-bold leading-tight num">
+            <p className="text-title-2 font-semibold leading-tight num">
               {a.cubiertos} de {a.total}
             </p>
             <p className="text-footnote text-label-2">productos</p>

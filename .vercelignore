@@ -1,0 +1,13 @@
+# Lo que NO se sube a Vercel al publicar con `vercel deploy`
+# Claves: viven en las variables de entorno del proyecto en Vercel, nunca en archivos subidos
+.env
+.env.*
+# Carpetas de trabajo que no son parte de la app
+.claude
+.impeccable
+Entrega Hito 2
+capturas-fase3
+notas-estilo-apple.md
+.next
+node_modules
+tsconfig.tsbuildinfo

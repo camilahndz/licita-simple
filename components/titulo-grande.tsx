@@ -51,7 +51,7 @@ export function TituloGrande({
           </Link>
         )}
         <span className="text-headline font-semibold">{titulo}</span>
-        {ejemplo && <span className="text-caption font-medium text-warn-ink">Datos de ejemplo</span>}
+        {ejemplo && <span className="text-caption font-medium text-label-2">Datos de ejemplo</span>}
       </div>
 
       <header className="px-5 pt-[calc(var(--safe-top)+14px)] lg:px-4 lg:pt-10">
@@ -66,14 +66,14 @@ export function TituloGrande({
           )}
           {derecha}
         </div>
-        <h1 ref={ref} className="mt-1 text-large-title font-bold lg:text-[2.5rem] lg:leading-tight">
+        <h1 ref={ref} className="mt-1 text-large-title font-semibold lg:text-[2.5rem] lg:leading-tight">
           {titulo}
         </h1>
         {(subtitulo || ejemplo) && (
           <div className="mt-1 flex flex-wrap items-center gap-x-3 gap-y-2 text-body text-label-2">
             {subtitulo}
             {ejemplo && (
-              <span className="inline-flex items-center gap-1.5 rounded-full bg-warn-soft px-2.5 py-1 text-footnote font-semibold text-warn-ink">
+              <span className="inline-flex items-center gap-1.5 rounded-full bg-gray-soft px-2.5 py-1 text-footnote font-medium text-label-2">
                 <FlaskConical className="size-3.5" strokeWidth={2.2} aria-hidden />
                 Estás viendo datos de ejemplo
               </span>

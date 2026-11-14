@@ -60,6 +60,7 @@ export default async function Hoy({ searchParams }: PageProps<"/hoy">) {
           <Seccion titulo="Otras muy buenas" lista={muyBuenas} />
           <Seccion titulo="Buenas" nota="Les falta algo para ser muy buenas." lista={buenas} />
           <Seccion titulo="Con calma" nota="Tienes pocos de los productos que piden." lista={calma} />
+          {datos.analisis.length > 0 && <ComoOrdenamos />}
           {!datos.analisis.length && datos.fueraDeComunas > 0 && (
             <div className="rounded-card bg-card p-5 text-center">
               <p className="text-headline font-semibold">No hay compras en tus comunas</p>
@@ -94,22 +95,22 @@ export default async function Hoy({ searchParams }: PageProps<"/hoy">) {
 /** Una sola instrucción: qué hacer primero hoy. */
 function Resumen({ analisis, urgentes, destacada }: { analisis: Analisis[]; urgentes: Analisis[]; destacada: Analisis | null }) {
   if (!analisis.length) return null;
-  const quien = (a: Analisis) => nombreCorto(a.compra.organismo, a.compra.comuna).replace(/^La Muni/, "la Muni");
+  const quien = (a: Analisis) => nombreCorto(a.compra.organismo, a.compra.comuna).replace(/^La Municipalidad/, "la Municipalidad");
   // Lo urgente va primero solo si tienes la mayor parte de lo que piden.
   const urgente = urgentes.find((a) => a.cobertura >= 0.8) ?? null;
   const cuando = (a: Analisis) => (a.diasAlCierre <= 0 ? "cierra hoy" : "cierra mañana");
-  const tienes = (a: Analisis) => (a.cubiertos === a.total ? "tienes todo" : `tienes ${a.cubiertos} de ${a.total}`);
   let frase: string;
-  if (urgente && destacada) frase = `Primero ${quien(urgente)}: ${cuando(urgente)} y ${tienes(urgente)}. Después, ${quien(destacada)}.`;
-  else if (urgente) frase = `Primero ${quien(urgente)}: ${cuando(urgente)} y ${tienes(urgente)}.`;
+  if (urgente) frase = `Empieza por ${quien(urgente)}: ${cuando(urgente)}.`;
   else if (destacada) frase = `Empieza por ${quien(destacada)}: ${destacada.etiqueta === "muy_buena" ? "es tu mejor compra de hoy" : "es la que más te conviene"}.`;
   else frase = `Hoy hay ${analisis.length} compras de tu rubro.`;
+  return <p className="px-1 text-title-3 text-label-2">{frase}</p>;
+}
+
+/** Al final de la lista: cómo se decide "Muy buena", "Buena" y "Con calma". */
+function ComoOrdenamos() {
   return (
-    <div className="px-1">
-      <p className="text-title-3 font-semibold tracking-[-0.015em] lg:text-title-2">
-        {frase.charAt(0).toUpperCase() + frase.slice(1)}
-      </p>
-      <details className="group mt-1">
+    <div className="px-1 pt-2">
+      <details className="group">
         <summary className="inline-flex min-h-8 cursor-pointer list-none items-center gap-1 text-subhead font-semibold text-tint [&::-webkit-details-marker]:hidden">
           ¿Cómo las ordenamos?
           <ChevronRight className="size-4 transition-transform duration-200 group-open:rotate-90" strokeWidth={2.6} aria-hidden />
@@ -135,13 +136,9 @@ function Seccion({ titulo, nota, lista }: { titulo: string; nota?: string; lista
   if (!lista.length) return null;
   return (
     <section className="pt-2">
-      <div className="flex items-baseline justify-between px-1">
-        <h2 className="text-title-3 font-bold">{titulo}</h2>
-        <span className="text-subhead text-label-2 num">{lista.length}</span>
-      </div>
+      <CabeceraLista titulo={titulo} cantidad={lista.length} />
       {nota && <p className="px-1 text-subhead text-label-2">{nota}</p>}
-      <p className="mt-3 pr-11 text-right text-caption font-medium text-label-2">Podrías vender</p>
-      <div className="group-list mt-1">
+      <div className="group-list mt-3">
         {lista.map((a) => (
           <FilaCompra key={a.compra.codigo} a={a} />
         ))}
@@ -150,16 +147,25 @@ function Seccion({ titulo, nota, lista }: { titulo: string; nota?: string; lista
   );
 }
 
+/** Título de la lista y, alineado con los montos, qué significan. */
+function CabeceraLista({ titulo, cantidad }: { titulo: string; cantidad?: number }) {
+  return (
+    <div className="flex items-baseline justify-between gap-3 pl-1 pr-11">
+      <h2 className="text-title-3 font-semibold">
+        {titulo}
+        {cantidad !== undefined && <span className="ml-2 font-normal text-label-2 num">{cantidad}</span>}
+      </h2>
+      <span className="shrink-0 text-caption text-label-2">Podrías vender</span>
+    </div>
+  );
+}
+
 function Urgentes({ lista, className }: { lista: Analisis[]; className?: string }) {
   if (!lista.length) return null;
   return (
     <section className={className} aria-label="Cierran hoy o mañana">
-      <h2 className="flex items-center gap-2 px-1 text-title-3 font-bold">
-        <span className={cn("size-2.5 rounded-full", lista.some((a) => a.diasAlCierre <= 0) ? "bg-bad" : "bg-warn")} aria-hidden />
-        Cierran hoy o mañana
-      </h2>
-      <p className="mt-2 pr-11 text-right text-caption font-medium text-label-2">Podrías vender</p>
-      <div className="group-list mt-1">
+      <CabeceraLista titulo="Cierran hoy o mañana" />
+      <div className="group-list mt-3">
         {lista.map((a) => (
           <FilaCompra key={a.compra.codigo} a={a} />
         ))}
@@ -186,18 +192,18 @@ function FranjaDocumento({ doc, className }: { doc: Documento; className?: strin
 
 function EstadoDocumentos({ habil, vencido }: { habil: boolean; vencido: Documento | null }) {
   return (
-    <section className={cn("rounded-card p-5", habil ? "bg-ok-soft" : "bg-bad-soft")}>
+    <section className="rounded-card bg-card p-5 shadow-[var(--card-shadow)]">
       <div className="flex items-center gap-3">
         {habil ? (
-          <CheckCircle2 className="size-7 text-ok-ink" strokeWidth={2.2} aria-hidden />
+          <CheckCircle2 className="size-6 shrink-0 text-ok" strokeWidth={2.2} aria-hidden />
         ) : (
-          <AlertTriangle className="size-7 text-bad-ink" strokeWidth={2.2} aria-hidden />
+          <AlertTriangle className="size-6 shrink-0 text-bad" strokeWidth={2.2} aria-hidden />
         )}
-        <p className={cn("text-headline font-bold", habil ? "text-ok-ink" : "text-bad-ink")}>
+        <p className="text-headline font-semibold">
           {habil ? "Puedes postular" : "Todavía no puedes postular"}
         </p>
       </div>
-      <p className="mt-2 text-subhead text-label">
+      <p className="mt-1.5 text-subhead text-label-2">
         {vencido
           ? `Tu ${vencido.nombre_corto} ${textoDias(vencido.diasRestantes).toLowerCase()}.`
           : "Tus papeles están al día."}
@@ -205,8 +211,8 @@ function EstadoDocumentos({ habil, vencido }: { habil: boolean; vencido: Documen
       <Link
         href={vencido ? `/documentos#${vencido.id}` : "/documentos"}
         className={cn(
-          "mt-4 inline-flex min-h-10 items-center rounded-full px-4 text-subhead font-semibold transition-opacity hover:opacity-90",
-          habil ? "bg-card text-ok-ink" : "bg-bad text-white",
+          "mt-4 inline-flex min-h-11 items-center rounded-full px-5 text-subhead font-medium transition-colors duration-200",
+          habil ? "bg-fill text-tint hover:bg-fill-strong" : "bg-tint text-white hover:bg-[color-mix(in_srgb,var(--tint)_86%,black)]",
         )}
       >
         {vencido ? "Renovar" : "Ver documentos"}

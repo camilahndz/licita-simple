@@ -84,9 +84,9 @@ export function organismoLegible(organismo: string) {
   return base.replace(/^I\s+(?=Municipalidad)/, "I. ");
 }
 
-/** "I. Municipalidad de Ovalle" -> "La Muni de Ovalle" */
+/** "I. Municipalidad de Ovalle" -> "La Municipalidad de Ovalle" */
 export function nombreCorto(organismo: string, comuna: string) {
-  if (/municipalidad/i.test(organismo) && comuna) return `La Muni de ${comuna}`;
+  if (/municipalidad/i.test(organismo) && comuna) return `La Municipalidad de ${comuna}`;
   const limpio = organismo.replace(/\s+/g, " ").trim();
   const titulo = limpio.toLowerCase().replace(/(^|\s)\S/g, (c) => c.toUpperCase());
   return titulo.length > 42 ? titulo.slice(0, 40) + "…" : titulo;
