@@ -8,7 +8,7 @@ web
 
 ## Stack
 
-Next.js 16 (App Router) + TypeScript + Tailwind 4 + shadcn/ui. Llamadas a Mercado Público solo desde el servidor (`app/api/...` y `lib/` con `server-only`).
+Next.js 16 (App Router) + TypeScript + Tailwind 4 + shadcn/ui. Supabase (cuentas con correo y base de datos), bot de Telegram, GitHub Actions (búsqueda cada 6 horas), PostHog (medición de uso), Vercel (hosting). Llamadas a Mercado Público, Telegram y Supabase con clave de servidor solo desde el servidor (`app/api/...` y `lib/` con `server-only`).
 
 ## Users
 
@@ -26,13 +26,16 @@ Las plataformas de alertas existentes (Gánala Fácil, Licitados, Vendify, Licit
 
 - Plazo mediano de 10 días en licitaciones; 1 día hábil en Compra Ágil.
 - Rubro = prefijos de código ONU (ferretería: 27, 30, 31; librería: 44, 141115; aseo: 47, 141117, 531316). Ver `lib/rubros.ts`.
-- Inicio de sesión simulado (sin contraseña) y perfil en cookie: es un prototipo.
+- Inicio de sesión con correo (enlace sin contraseña) y perfil en Supabase. "Probar sin cuenta" mantiene la demo con cookie.
 - API Mercado Público: 10.000 consultas/día, sin consultas simultáneas, el listado no trae región ni productos.
 - Proyecto universitario (Organización Digital, foco Desarrollo). Presentación en vivo que no puede fallar: modo demo obligatorio.
 
 ## Capabilities and Constraints
 
-- Pantallas 1–3 funcionales (Lo de hoy, Detalle, Mis documentos); 4–5 maquetadas (Cotización, Mi ferretería).
+- Funcionan: Lo de hoy, Detalle, Mis documentos (fechas propias con cuenta), Cotización (PDF, bloqueado si hay un documento vencido) y Mi negocio (rubro, comunas, Telegram).
+- Búsqueda automática cada 6 horas y avisos por Telegram sin duplicados (compras Muy buenas nuevas, cierre en 2 días, documentos a 30 días o vencidos).
+- Medición de 5 acciones clave en PostHog.
+- La lista de precios subida en Mi negocio todavía es solo vista previa.
 - Compra Ágil: adaptador vacío, API en beta.
 - Todo dato inventado se marca en pantalla con "Dato de ejemplo".
 
