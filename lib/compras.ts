@@ -6,14 +6,20 @@ import { cargarComprasDemo, cargarListaPrecios, cargarPreciosReferencia } from "
 import { mapearDetalle } from "./mapeo";
 import { comprasRealesGuardadas, detalle, hayTicket } from "./mercadopublico";
 import { perfilActual } from "./perfil";
+import { usuarioActual } from "./supabase/servidor";
 import { LISTA_RUBROS, type Rubro } from "./rubros";
 import type { Analisis, Compra } from "./tipos";
 
 export type Vista = "ejemplo" | "vivo";
 
-/** Modo elegido por la presentadora (cookie "vista"). Sin cookie: ejemplo. */
+/**
+ * Modo elegido con el selector (cookie "vista"). Sin cookie: "vivo" si entró con su cuenta
+ * (ve compras reales) y "ejemplo" si no (la demo de la presentación no cambia).
+ */
 export async function vistaGuardada(): Promise<Vista> {
-  return (await cookies()).get("vista")?.value === "vivo" ? "vivo" : "ejemplo";
+  const elegida = (await cookies()).get("vista")?.value;
+  if (elegida === "vivo" || elegida === "ejemplo") return elegida;
+  return (await usuarioActual().catch(() => null)) ? "vivo" : "ejemplo";
 }
 
 export interface ComprasDelDia {

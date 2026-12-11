@@ -7,6 +7,7 @@ import {
   mensajeDocumento,
   mensajeNuevaCompra,
   mensajeRecordatorio,
+  mensajeResumen,
 } from "./avisos";
 import { cargarListaPrecios, cargarPreciosReferencia, catalogoDocumentos, combinarDocumentos, type DocCatalogo } from "./datos";
 import { comprasRealesGuardadas } from "./mercadopublico";
@@ -73,15 +74,34 @@ async function porCadaConectado(d: Dependencias, tarea: (p: PerfilAviso) => Prom
   return enviados;
 }
 
-/** Compras "Muy buena" nuevas → aviso el mismo día (KR1.1). Devuelve cuántos mensajes salieron. */
+/** Con más compras nuevas que esto en una corrida, se manda un solo resumen en vez de un mensaje por compra. */
+export const LIMITE_AVISOS_SUELTOS = 5;
+
+/** Compras reales nuevas (cualquier etiqueta) → aviso el mismo día. Devuelve cuántos mensajes salieron. */
 export async function enviarAvisosNuevas(d: Dependencias = dependenciasReales()): Promise<number> {
   return porCadaConectado(d, async (p) => {
     const ya = new Set((await d.base.avisosDe(p.user_id, ["nueva"])).map((a) => a.clave));
-    let n = 0;
-    for (const a of comprasParaAvisar(await d.analisisParaPerfil(p), ya)) {
-      if (await avisarUnaVez(d, p, a.compra.codigo, "nueva", mensajeNuevaCompra(a, d.appUrl))) n++;
+    const candidatas = comprasParaAvisar(await d.analisisParaPerfil(p), ya);
+    if (candidatas.length <= LIMITE_AVISOS_SUELTOS) {
+      let n = 0;
+      for (const a of candidatas) {
+        if (await avisarUnaVez(d, p, a.compra.codigo, "nueva", mensajeNuevaCompra(a, d.appUrl))) n++;
+      }
+      return n;
     }
-    return n;
+    // Resumen: se registran todas antes de enviar; si Telegram falla, se borran todas para reintentar.
+    const nuevas: Analisis[] = [];
+    for (const a of candidatas) if (await d.base.registrarAviso(p.user_id, a.compra.codigo, "nueva")) nuevas.push(a);
+    if (nuevas.length === 0) return 0;
+    const texto =
+      nuevas.length === 1 // otra corrida alcanzó a avisar el resto
+        ? mensajeNuevaCompra(nuevas[0], d.appUrl)
+        : mensajeResumen(nuevas.slice(0, LIMITE_AVISOS_SUELTOS), nuevas.length, d.appUrl);
+    const r = await d.enviar(p.telegram_chat_id!, texto);
+    if (r.ok) return 1;
+    console.error(`[avisos] Telegram rechazó el resumen de ${nuevas.length} compras a ${p.user_id}: ${r.error}`);
+    await Promise.all(nuevas.map((a) => d.base.borrarAviso(p.user_id, a.compra.codigo, "nueva").catch(() => undefined)));
+    return 0;
   });
 }
 

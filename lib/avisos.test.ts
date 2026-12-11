@@ -5,14 +5,16 @@ import {
   documentosParaAvisar,
   mensajeDocumento,
   mensajeNuevaCompra,
+  mensajePrueba,
   mensajeRecordatorio,
+  mensajeResumen,
 } from "./avisos";
 import { clpCorto } from "./formato";
 import type { Analisis, Etiqueta } from "./tipos";
 
 const URL = "https://licita-simple.vercel.app";
 
-function analisisDePrueba(p: { codigo: string; etiqueta?: Etiqueta; diasAlCierre?: number; monto?: number | null; comuna?: string }): Analisis {
+function analisisDePrueba(p: { codigo: string; etiqueta?: Etiqueta; diasAlCierre?: number; monto?: number | null; comuna?: string; porQue?: string }): Analisis {
   return {
     compra: {
       codigo: p.codigo,
@@ -41,21 +43,22 @@ function analisisDePrueba(p: { codigo: string; etiqueta?: Etiqueta; diasAlCierre
     diasAlCierre: p.diasAlCierre ?? 5,
     etiqueta: p.etiqueta ?? "muy_buena",
     criterios: [],
-    porQue: "",
+    porQue: p.porQue ?? "",
   };
 }
 
 const codigos = (a: Analisis[]) => a.map((x) => x.compra.codigo);
 
 describe("comprasParaAvisar", () => {
-  it("solo las Muy buena abiertas que no se avisaron antes", () => {
+  it("todas las abiertas que no se avisaron antes, sin importar la etiqueta, las más convenientes primero", () => {
     const lista = [
-      analisisDePrueba({ codigo: "A" }),
+      analisisDePrueba({ codigo: "E", etiqueta: "con_calma" }),
       analisisDePrueba({ codigo: "B", etiqueta: "buena" }),
+      analisisDePrueba({ codigo: "A" }),
       analisisDePrueba({ codigo: "C" }),
       analisisDePrueba({ codigo: "D", diasAlCierre: -1 }),
     ];
-    expect(codigos(comprasParaAvisar(lista, new Set(["C"])))).toEqual(["A"]);
+    expect(codigos(comprasParaAvisar(lista, new Set(["C"])))).toEqual(["A", "B", "E"]);
   });
 });
 
@@ -68,6 +71,10 @@ describe("comprasParaRecordar", () => {
       analisisDePrueba({ codigo: "D", etiqueta: "buena", diasAlCierre: 2 }),
     ];
     expect(codigos(comprasParaRecordar(lista, new Set(["A", "B", "C"]), new Set(["C"])))).toEqual(["A"]);
+  });
+  it("no recuerda las Con calma", () => {
+    const lista = [analisisDePrueba({ codigo: "F", etiqueta: "con_calma", diasAlCierre: 2 })];
+    expect(comprasParaRecordar(lista, new Set(["F"]), new Set())).toEqual([]);
   });
 });
 
@@ -117,5 +124,32 @@ describe("mensajes", () => {
     const m = mensajeDocumento("certificado F30", "doc_30", 25, URL);
     expect(m).toContain("25 días");
     expect(m).toContain(`${URL}/documentos`);
+  });
+  it("nueva compra trae el motivo de la etiqueta", () => {
+    const m = mensajeNuevaCompra(analisisDePrueba({ codigo: "X", etiqueta: "con_calma", porQue: "Tienes pocos de los productos que piden." }), URL);
+    expect(m).toContain("Tienes pocos de los productos que piden.");
+    expect(m).toContain("Con calma");
+  });
+  it("nueva compra sin motivo no deja líneas vacías", () => {
+    expect(mensajeNuevaCompra(analisisDePrueba({ codigo: "X" }), URL)).not.toContain("\n\n");
+  });
+  it("resumen trae el total, las 5 compras con enlace y cuántas faltan", () => {
+    const top = ["P1", "P2", "P3", "P4", "P5"].map((codigo) => analisisDePrueba({ codigo }));
+    const m = mensajeResumen(top, 8, URL);
+    expect(m).toContain("8 compras nuevas");
+    for (const c of top) expect(m).toContain(`${URL}/compra/${c.compra.codigo}`);
+    expect(m.toLowerCase()).toContain("y 3 más");
+    expect(m).toContain(`${URL}/hoy`);
+  });
+  it("prueba con compra real usa el formato del aviso", () => {
+    const a = analisisDePrueba({ codigo: "R9", porQue: "Tienes lo que piden." });
+    const m = mensajePrueba(a, URL);
+    expect(m.startsWith("Mensaje de prueba")).toBe(true);
+    expect(m).toContain(mensajeNuevaCompra(a, URL));
+  });
+  it("prueba sin compras abiertas lo explica", () => {
+    const m = mensajePrueba(null, URL);
+    expect(m.toLowerCase()).toContain("no hay compras");
+    expect(m).not.toContain("undefined");
   });
 });

@@ -2,24 +2,27 @@
 // ni envían nada, así se pueden probar solas. Los mensajes van en texto plano
 // (sin Markdown) para que un nombre con caracteres raros no rompa el envío.
 
-import { NOMBRE_ETIQUETA } from "./analisis";
+import { NOMBRE_ETIQUETA, ordenarPorConveniencia } from "./analisis";
 import { estadoDocumento } from "./estado-documento";
 import { clpCorto } from "./formato";
 import type { Analisis } from "./tipos";
 
 export type TipoAvisoDoc = "doc_30" | "doc_vencido";
 
-/** Compras "Muy buena" todavía abiertas que este usuario no ha recibido. */
+/** Compras todavía abiertas que este usuario no ha recibido, de cualquier etiqueta, las más convenientes primero. */
 export function comprasParaAvisar(analisis: Analisis[], yaAvisadas: Set<string>): Analisis[] {
-  return analisis.filter((a) => a.etiqueta === "muy_buena" && a.diasAlCierre >= 0 && !yaAvisadas.has(a.compra.codigo));
+  return ordenarPorConveniencia(analisis.filter((a) => a.diasAlCierre >= 0 && !yaAvisadas.has(a.compra.codigo)));
 }
 
 /**
  * Compras ya avisadas como nuevas que cierran en 2 días y que no se han recordado.
- * No se mira la etiqueta actual: a 2 días ninguna compra es "Muy buena" (la regla pide 3 días o más).
+ * A 2 días ninguna compra es "Muy buena" (la regla pide 3 días o más), así que basta con
+ * dejar fuera las "Con calma": recordarlas sería ruido.
  */
 export function comprasParaRecordar(analisis: Analisis[], yaAvisadas: Set<string>, yaRecordadas: Set<string>): Analisis[] {
-  return analisis.filter((a) => a.diasAlCierre === 2 && yaAvisadas.has(a.compra.codigo) && !yaRecordadas.has(a.compra.codigo));
+  return analisis.filter(
+    (a) => a.diasAlCierre === 2 && a.etiqueta !== "con_calma" && yaAvisadas.has(a.compra.codigo) && !yaRecordadas.has(a.compra.codigo),
+  );
 }
 
 /** Documentos que necesitan aviso. La clave del set es "id:tipo". Sin fecha, no se avisa. */
@@ -51,12 +54,41 @@ const enlaceCompra = (codigo: string, appUrl: string) => `${appUrl}/compra/${enc
 export function mensajeNuevaCompra(a: Analisis, appUrl: string): string {
   const c = a.compra;
   return [
-    `Compra ${NOMBRE_ETIQUETA[a.etiqueta]} en ${c.comuna}`,
+    `Nueva compra en ${c.comuna}: ${NOMBRE_ETIQUETA[a.etiqueta]}`,
+    a.porQue.trim(),
     `${c.nombre} (${c.organismo})`,
     textoMonto(c.montoEstimado),
     textoCierre(a.diasAlCierre),
     `Ver la compra: ${enlaceCompra(c.codigo, appUrl)}`,
-  ].join("\n");
+  ]
+    .filter(Boolean)
+    .join("\n");
+}
+
+/** Un solo mensaje cuando en una búsqueda aparecen muchas compras nuevas. */
+export function mensajeResumen(top: Analisis[], total: number, appUrl: string): string {
+  const lineas = top.map(
+    (a, i) => `${i + 1}. ${NOMBRE_ETIQUETA[a.etiqueta]} en ${a.compra.comuna}: ${a.compra.nombre}\n${enlaceCompra(a.compra.codigo, appUrl)}`,
+  );
+  const resto = total - top.length;
+  return [
+    `Encontramos ${plural(total, "compra nueva", "compras nuevas")} para tu negocio. Estas son las que más te convienen:`,
+    ...lineas,
+    resto > 0 ? `Y ${resto} más en la app: ${appUrl}/hoy` : `Verlas todas en la app: ${appUrl}/hoy`,
+  ].join("\n\n");
+}
+
+/** Mensaje de prueba: la compra real más conveniente de hoy, con el formato de un aviso. */
+export function mensajePrueba(a: Analisis | null, appUrl: string): string {
+  if (!a) {
+    return [
+      "Mensaje de prueba de Licita Simple.",
+      "Hoy no hay compras abiertas de tu rubro en tus comunas.",
+      "Buscamos de nuevo cada 6 horas y, cuando aparezca una, te llega un aviso como este.",
+      `Mientras tanto, revisa la app: ${appUrl}/hoy`,
+    ].join("\n");
+  }
+  return `Mensaje de prueba: así te llega un aviso real.\n\n${mensajeNuevaCompra(a, appUrl)}`;
 }
 
 export function mensajeRecordatorio(a: Analisis, appUrl: string): string {
