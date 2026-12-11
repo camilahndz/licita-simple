@@ -73,9 +73,9 @@ Una sola decisión ("¿armo la cotización?"). Orden: título + cierre → **tar
 Reglas de texto: cada idea una vez; señales de ≤6 palabras; nada de explicaciones del sistema en pantalla; una falta de datos se marca con "—" gris, nunca con ✓.
 
 ## Pantallas públicas (modo Persuade)
-- **Landing `/`** escrita desde el dueño de una ferretería: encabezado (nombre en texto, "Cómo funciona", "Preguntas", enlace "Entrar") → **inicio** ("Encuentra compras de municipalidades y arma tu cotización en minutos.", bajada que dice para quién y el aviso por Telegram, **un solo botón** "Ver las compras de hoy"; a la derecha `VistaProducto`: la compra abierta + el aviso de Telegram que llega encima, animados una vez con Motion) → **Cómo funciona** (título a la izquierda, 4 pasos como lista con líneas finas, sin tarjetas) → **Preguntas frecuentes** (lista con líneas finas) → pie con © y fuente de datos. Sin cierre repetido, sin fotos de stock, sin sellos.
-- **Tipografía de la portada**: `.titulo-portada` clamp(40→56 px), 600; `.titulo-seccion` clamp(32→56 px), 600.
-- **Excepción de color:** `.portada` cambia `--label` a **#1D1D1F** en modo claro.
+- **Landing `/`** — estilo **A "Sobrio y claro"** (elegido por Camila, 2026-12-11; referencias Stripe/Fintoc): fondo blanco y gris #F7F8FA alternados, texto azul marino #0B1B2B, acento #0B5CD6, letra **Geist** solo en la portada, botón rectangular (radio 8 px), siempre en modo claro (variables sobrescritas en `.portada`).
+- Orden: encabezado con línea inferior (marca "LS" + nombre, "Cómo funciona", "Preguntas", "Entrar" como botón con borde) → **inicio** (título "Encuentra compras de municipalidades y arma tu cotización en minutos.", bajada para quién + Telegram, **un solo botón** "Ver las compras de hoy", línea "Datos de Mercado Público, actualizados cada 6 horas"; a la derecha **captura real de la app** `public/portada/app-hoy.png` en una ventana de navegador, entrada con Motion) → **Cómo funciona** (lista de 4 pasos con líneas finas) → **Preguntas** → pie.
+- Para rehacer la captura: `/hoy` a 1280×800, escala 2, sin sellos de ejemplo y con la franja de foto en color sólido.
 - **Entrar `/entrar`:** panel azul de marca (computador) + botón único "Entrar a la demo" y aviso de prototipo.
 - **Empezar `/empezar`:** 3 pasos con barra de progreso; rubros como tarjetas seleccionables con ícono de color; comunas como píldoras.
 - Momento de autor de la portada: solo la demostración. El título no se anima y no hay animaciones de fondo (se eliminaron `.revela` y el mapa radar).

@@ -353,25 +353,30 @@
 }
 /* Portada pública (estilo apple.com): texto #1D1D1F en modo claro y una escala propia de títulos.
    Medido en apple.com/cl (ver notas-estilo-apple.md). Solo afecta a la portada, no a la app. */
+/* Portada: estilo sobrio y claro (opción A elegida por Camila). Siempre clara, también en modo oscuro. */
 .portada {
+  color-scheme: light;
+  --bg-grouped: #ffffff;
+  --bg-card: #f7f8fa;
+  --label: #0b1b2b;
+  --label-2: #536170;
+  --label-3: #7a8796;
+  --separator: #e6e9ee;
+  --tint: #0b5cd6;
   color: var(--label);
-}
-@media (prefers-color-scheme: light) {
-  .portada {
-    --label: #1d1d1f;
-  }
+  background: var(--bg-grouped);
 }
 .titulo-portada {
-  font-size: clamp(2.5rem, 4.6vw, 3.5rem); /* máx. 56 px: el título queda en 3-4 líneas en computador */
+  font-size: clamp(2.5rem, 4.4vw, 3.25rem);
   font-weight: 600;
-  line-height: 1.05;
-  letter-spacing: -0.02em;
+  line-height: 1.08;
+  letter-spacing: -0.03em;
 }
 .titulo-seccion {
-  font-size: clamp(2rem, 4.4vw, 3.5rem);
+  font-size: clamp(2rem, 3.6vw, 2.75rem);
   font-weight: 600;
-  line-height: 1.07;
-  letter-spacing: -0.012em;
+  line-height: 1.08;
+  letter-spacing: -0.025em;
 }
 
 @media (prefers-reduced-motion: reduce) {
