@@ -33,7 +33,7 @@ Las plataformas de alertas existentes (Gánala Fácil, Licitados, Vendify, Licit
 ## Capabilities and Constraints
 
 - Funcionan: Lo de hoy, Detalle, Mis documentos (fechas propias con cuenta), Cotización (PDF, bloqueado si hay un documento vencido) y Mi negocio (rubro, comunas, Telegram).
-- Búsqueda automática cada 6 horas y avisos por Telegram sin duplicados (compras Muy buenas nuevas, cierre en 2 días, documentos a 30 días o vencidos).
+- Búsqueda automática cada 6 horas y avisos por Telegram sin duplicados (toda compra real nueva del rubro con su etiqueta, o un resumen si son más de 5; cierre en 2 días para Muy buena y Buena; documentos a 30 días o vencidos). El mensaje de prueba muestra la compra real más conveniente. Con cuenta, la web abre en "En vivo".
 - Medición de 5 acciones clave en PostHog.
 - La lista de precios subida en Mi negocio todavía es solo vista previa.
 - Compra Ágil: adaptador vacío, API en beta.

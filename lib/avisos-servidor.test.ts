@@ -72,10 +72,42 @@ describe("enviarAvisosNuevas", () => {
   it("avisa una vez a cada conectado y no repite en la corrida siguiente", async () => {
     const { base } = baseFalsa([ana, beto]);
     const { d, enviados } = deps(base, [analisis("A"), analisis("B", "buena")]);
-    expect(await enviarAvisosNuevas(d)).toBe(2);
-    expect(enviados.map((e) => e.chatId).sort()).toEqual([1, 2]);
+    expect(await enviarAvisosNuevas(d)).toBe(4);
+    expect(enviados.map((e) => e.chatId).sort()).toEqual([1, 1, 2, 2]);
     expect(enviados[0].texto).toContain("/compra/A");
+    expect(enviados[1].texto).toContain("/compra/B");
     expect(await enviarAvisosNuevas(d)).toBe(0);
+  });
+
+  it("con 6 compras nuevas manda un solo resumen y no las repite", async () => {
+    const { base } = baseFalsa([ana]);
+    const compras = ["1", "2", "3", "4", "5", "6"].map((c) => analisis(c, "con_calma"));
+    const { d, enviados } = deps(base, compras);
+    expect(await enviarAvisosNuevas(d)).toBe(1);
+    expect(enviados[0].texto).toContain("6 compras nuevas");
+    expect(await enviarAvisosNuevas(d)).toBe(0);
+  });
+
+  it("si el resumen falla, se reintenta completo en la corrida siguiente", async () => {
+    const { base, avisos } = baseFalsa([ana]);
+    const falla = new Set([1]);
+    const compras = ["1", "2", "3", "4", "5", "6"].map((c) => analisis(c));
+    const { d, enviados } = deps(base, compras, falla);
+    expect(await enviarAvisosNuevas(d)).toBe(0);
+    expect(avisos.size).toBe(0);
+    falla.clear();
+    expect(await enviarAvisosNuevas(d)).toBe(1);
+    expect(enviados[0].texto).toContain("6 compras nuevas");
+  });
+
+  it("el resumen cuenta solo las compras nuevas", async () => {
+    const { base } = baseFalsa([ana]);
+    for (const c of ["v1", "v2", "v3"]) await base.registrarAviso("ana", c, "nueva");
+    const compras = ["v1", "v2", "v3", "1", "2", "3", "4", "5", "6"].map((c) => analisis(c));
+    const { d, enviados } = deps(base, compras);
+    expect(await enviarAvisosNuevas(d)).toBe(1);
+    expect(enviados[0].texto).toContain("6 compras nuevas");
+    expect(enviados[0].texto).not.toContain("/compra/v1");
   });
 
   it("si Telegram falla con uno, el otro igual recibe y el fallido se reintenta después", async () => {
@@ -152,6 +184,13 @@ describe("enviarRecordatoriosYDocumentos", () => {
     const { d, enviados } = deps(base, [analisis("R", "buena", 2), analisis("S", "muy_buena", 3)]);
     expect(await enviarRecordatoriosYDocumentos(d)).toBe(1);
     expect(enviados[0].texto.toLowerCase()).toContain("cierra en 2 días");
+    expect(await enviarRecordatoriosYDocumentos(d)).toBe(0);
+  });
+
+  it("no recuerda una compra Con calma aunque se haya avisado", async () => {
+    const { base } = baseFalsa([ana]);
+    await base.registrarAviso("ana", "K", "nueva");
+    const { d } = deps(base, [analisis("K", "con_calma", 2)]);
     expect(await enviarRecordatoriosYDocumentos(d)).toBe(0);
   });
 
