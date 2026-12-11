@@ -68,9 +68,9 @@ export default async function Inicio() {
       {/* Inicio: una idea, un botón */}
       <section className="mx-auto grid max-w-[1120px] items-center gap-16 px-6 pb-20 pt-12 lg:grid-cols-[1.1fr_1fr] lg:gap-16 lg:pb-32 lg:pt-24">
         <div>
-          <h1 className="titulo-portada max-w-[18ch]">Las municipalidades de Coquimbo compran lo que tú vendes.</h1>
+          <h1 className="titulo-portada max-w-[18ch]">Encuentra compras de municipalidades y arma tu cotización en minutos.</h1>
           <p className="mt-6 max-w-[40ch] text-title-3 text-label-2">
-            Te avisamos cuando publican una compra de tu rubro y te armamos la cotización con tus precios.
+            Para pymes de la Región de Coquimbo. Te avisamos por Telegram cuando publican algo de tu rubro y la cotización sale con tus precios.
           </p>
           <Link
             href={destino}
