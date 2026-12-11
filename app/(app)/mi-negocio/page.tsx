@@ -6,9 +6,7 @@ import { PruebaTelegram } from "@/components/avisos-telegram";
 import { Foto } from "@/components/foto";
 import { DatoEjemplo } from "@/components/marcas";
 import { MedirAlVer } from "@/components/medir-al-ver";
-import { SelectorVista } from "@/components/selector-vista";
 import { TituloGrande } from "@/components/titulo-grande";
-import { vistaGuardada } from "@/lib/compras";
 import { cargarListaPrecios } from "@/lib/datos";
 import { iniciales } from "@/lib/formato";
 import { FOTOS } from "@/lib/imagenes";
@@ -31,7 +29,7 @@ const FOTO_RUBRO = { ferreteria: FOTOS.ferreteria, libreria: FOTOS.oficina, aseo
 export default async function MiNegocio() {
   await connection();
   const perfil = await perfilActual();
-  const [lista, vista, telegram] = await Promise.all([cargarListaPrecios(perfil.datosRubro), vistaGuardada(), estadoTelegram()]);
+  const [lista, telegram] = await Promise.all([cargarListaPrecios(perfil.datosRubro), estadoTelegram()]);
   const foto = FOTO_RUBRO[perfil.rubro];
   const archivo = perfil.datosRubro.archivos.lista.split("/").pop();
 
@@ -123,13 +121,6 @@ export default async function MiNegocio() {
               </div>
               <SubirLista />
             </div>
-          </section>
-
-          <section aria-labelledby="modo" className="lg:hidden">
-            <h2 id="modo" className="mb-3 px-1 text-title-3 font-semibold">
-              Qué muestra la app
-            </h2>
-            <SelectorVista activa={vista} volver="/mi-negocio" />
           </section>
 
           <a

@@ -1,14 +1,16 @@
-import { ArrowRight, ChevronLeft, FlaskConical, Radar } from "lucide-react";
+import { ArrowRight, ChevronLeft, Radar } from "lucide-react";
 import Link from "next/link";
 import { redirect } from "next/navigation";
 import { EntrarCorreo } from "@/components/entrar-correo";
-import { haySesion, perfilGuardado } from "@/lib/perfil";
+import { perfilGuardado } from "@/lib/perfil";
+import { usuarioActual } from "@/lib/supabase/servidor";
 import { supabaseConfigurado } from "@/lib/supabase/config";
 
 export const metadata = { title: "Entrar · Licita Simple" };
 
 export default async function Entrar({ searchParams }: { searchParams: Promise<{ error?: string }> }) {
-  if (await haySesion()) redirect((await perfilGuardado()) ? "/hoy" : "/empezar");
+  // Solo quien ya entró con su correo se salta esta página; quien está en "Probar sin cuenta" puede crear su cuenta.
+  if (await usuarioActual()) redirect((await perfilGuardado()) ? "/hoy" : "/empezar");
   const { error } = await searchParams;
   const conCorreo = supabaseConfigurado();
 
@@ -48,24 +50,20 @@ export default async function Entrar({ searchParams }: { searchParams: Promise<{
 
           {conCorreo && <EntrarCorreo />}
 
-          <a
-            href="/api/sesion?accion=entrar"
-            className={
-              conCorreo
-                ? "group mt-4 flex min-h-[52px] items-center justify-center gap-2 rounded-full bg-fill text-headline font-semibold text-tint transition-[transform,opacity] duration-150 hover:opacity-90 active:scale-[0.98]"
-                : "group mt-10 flex min-h-[52px] items-center justify-center gap-2 rounded-full bg-tint text-headline font-semibold text-white transition-[transform,opacity] duration-150 hover:opacity-90 active:scale-[0.98]"
-            }
-          >
-            Probar sin cuenta
-            <ArrowRight className="size-5 transition-transform duration-200 group-hover:translate-x-0.5" aria-hidden />
-          </a>
-
-          <p className="mt-5 flex items-start gap-2 rounded-2xl bg-fill px-4 py-3 text-subhead text-label-2">
-            <FlaskConical className="mt-0.5 size-4 shrink-0" aria-hidden />
-            {conCorreo
-              ? "Con tu correo guardamos tu negocio y tus documentos, y te avisamos por Telegram. Sin cuenta ves datos de ejemplo."
-              : "Es un prototipo: no te pedimos correo ni contraseña."}
-          </p>
+          {conCorreo ? (
+            <p className="mt-5 text-subhead text-label-2">
+              Guardamos tu negocio y tus documentos, y te avisamos por Telegram cuando aparece una compra de tu rubro.
+            </p>
+          ) : (
+            // Sin Supabase no hay cuentas: la única forma de entrar es la demo.
+            <a
+              href="/api/sesion?accion=entrar"
+              className="group mt-10 flex min-h-[52px] items-center justify-center gap-2 rounded-full bg-tint text-headline font-semibold text-white transition-[transform,opacity] duration-150 hover:opacity-90 active:scale-[0.98]"
+            >
+              Entrar
+              <ArrowRight className="size-5 transition-transform duration-200 group-hover:translate-x-0.5" aria-hidden />
+            </a>
+          )}
         </div>
       </div>
     </main>

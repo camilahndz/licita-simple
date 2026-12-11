@@ -13,13 +13,12 @@ import type { Analisis, Compra } from "./tipos";
 export type Vista = "ejemplo" | "vivo";
 
 /**
- * Modo elegido con el selector (cookie "vista"). Sin cookie: "vivo" si entró con su cuenta
- * (ve compras reales) y "ejemplo" si no (la demo de la presentación no cambia).
+ * Con cuenta, siempre compras reales. Los datos de ejemplo quedan solo para la demo escondida
+ * (enlace /api/sesion?accion=entrar, sin cuenta), por si Mercado Público falla en una presentación.
  */
 export async function vistaGuardada(): Promise<Vista> {
-  const elegida = (await cookies()).get("vista")?.value;
-  if (elegida === "vivo" || elegida === "ejemplo") return elegida;
-  return (await usuarioActual().catch(() => null)) ? "vivo" : "ejemplo";
+  if (await usuarioActual().catch(() => null)) return "vivo";
+  return (await cookies()).get("vista")?.value === "vivo" ? "vivo" : "ejemplo";
 }
 
 export interface ComprasDelDia {
