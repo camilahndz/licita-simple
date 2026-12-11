@@ -11,11 +11,14 @@ jobs:
     steps:
       - name: Tres tandas de búsqueda
         run: |
+          # Si una tanda falla, igual se corren las siguientes; al final el paso queda en rojo.
+          fallos=0
           for t in 1 2 3; do
-            curl -fsS -m 300 -H "Authorization: Bearer ${{ secrets.CRON_SECRET }}" "${{ secrets.APP_URL }}/api/cron/buscar?tanda=$t&origen=github"
+            curl -fsS -m 300 -H "Authorization: Bearer ${{ secrets.CRON_SECRET }}" "${{ secrets.APP_URL }}/api/cron/buscar?tanda=$t&origen=github" || { echo "La tanda $t falló"; fallos=$((fallos+1)); }
             echo
             sleep 20
           done
+          test "$fallos" -eq 0
   recordatorios:
     if: github.event.schedule == '0 12 * * *' || github.event_name == 'workflow_dispatch'
     runs-on: ubuntu-latest

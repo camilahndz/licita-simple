@@ -49,5 +49,9 @@ describe("leerFechaDocumento", () => {
   it("rechaza un documento que no existe", () => expect(leerFechaDocumento({ doc_id: "otro", vence: "2027-01-31" }, ids)).toBeNull());
   it("rechaza una fecha mal escrita", () => expect(leerFechaDocumento({ doc_id: "f30", vence: "31-01-2027" }, ids)).toBeNull());
   it("rechaza una fecha imposible", () => expect(leerFechaDocumento({ doc_id: "f30", vence: "2027-02-31" }, ids)).toBeNull());
+  it("rechaza un año a medio escribir (0002, 0202)", () => {
+    expect(leerFechaDocumento({ doc_id: "f30", vence: "0002-12-10" }, ids)).toBeNull();
+    expect(leerFechaDocumento({ doc_id: "f30", vence: "0202-12-10" }, ids)).toBeNull();
+  });
   it("rechaza un cuerpo vacío", () => expect(leerFechaDocumento(null, ids)).toBeNull());
 });

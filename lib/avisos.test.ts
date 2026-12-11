@@ -60,13 +60,14 @@ describe("comprasParaAvisar", () => {
 });
 
 describe("comprasParaRecordar", () => {
-  it("solo las Muy buena que cierran en 2 días y no se recordaron", () => {
+  it("solo las ya avisadas que cierran en 2 días y no se recordaron, sin importar la etiqueta actual", () => {
     const lista = [
-      analisisDePrueba({ codigo: "A", diasAlCierre: 2 }),
+      analisisDePrueba({ codigo: "A", etiqueta: "buena", diasAlCierre: 2 }),
       analisisDePrueba({ codigo: "B", diasAlCierre: 3 }),
       analisisDePrueba({ codigo: "C", diasAlCierre: 2 }),
+      analisisDePrueba({ codigo: "D", etiqueta: "buena", diasAlCierre: 2 }),
     ];
-    expect(codigos(comprasParaRecordar(lista, new Set(["C"])))).toEqual(["A"]);
+    expect(codigos(comprasParaRecordar(lista, new Set(["A", "B", "C"]), new Set(["C"])))).toEqual(["A"]);
   });
 });
 

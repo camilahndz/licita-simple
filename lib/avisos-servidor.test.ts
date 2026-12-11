@@ -109,6 +109,19 @@ describe("enviarAvisosNuevas", () => {
 });
 
 describe("enviarRecordatoriosYDocumentos", () => {
+  it("recuerda 2 días antes una compra ya avisada, aunque ahora no sea Muy buena (la regla pide 3 días)", async () => {
+    const { base } = baseFalsa([ana]);
+    const compras = [analisis("X-1", "muy_buena", 5)];
+    const { d, enviados } = deps(base, compras);
+    expect(await enviarAvisosNuevas(d)).toBe(1);
+    // Tres días después, analizar() la marca "buena" porque quedan menos de 3 días.
+    compras[0] = analisis("X-1", "buena", 2);
+    compras.push(analisis("Y-2", "buena", 2)); // nunca se avisó: no se recuerda
+    expect(await enviarRecordatoriosYDocumentos(d)).toBe(1);
+    expect(enviados.at(-1)?.texto).toContain("X-1");
+    expect(await enviarRecordatoriosYDocumentos(d)).toBe(0);
+  });
+
   it("avisa el documento a 30 días y el vencido una vez, y no repite", async () => {
     const { base } = baseFalsa([ana], {
       ana: [
@@ -132,9 +145,11 @@ describe("enviarRecordatoriosYDocumentos", () => {
     expect(await enviarRecordatoriosYDocumentos(d)).toBe(1);
   });
 
-  it("recuerda las Muy buena que cierran en 2 días, una sola vez", async () => {
+  it("recuerda las avisadas que cierran en 2 días, una sola vez", async () => {
     const { base } = baseFalsa([ana]);
-    const { d, enviados } = deps(base, [analisis("R", "muy_buena", 2), analisis("S", "muy_buena", 3)]);
+    await base.registrarAviso("ana", "R", "nueva");
+    await base.registrarAviso("ana", "S", "nueva");
+    const { d, enviados } = deps(base, [analisis("R", "buena", 2), analisis("S", "muy_buena", 3)]);
     expect(await enviarRecordatoriosYDocumentos(d)).toBe(1);
     expect(enviados[0].texto.toLowerCase()).toContain("cierra en 2 días");
     expect(await enviarRecordatoriosYDocumentos(d)).toBe(0);

@@ -89,11 +89,12 @@ export async function enviarAvisosNuevas(d: Dependencias = dependenciasReales())
 export async function enviarRecordatoriosYDocumentos(d: Dependencias = dependenciasReales()): Promise<number> {
   const catalogo = await d.catalogo();
   return porCadaConectado(d, async (p) => {
-    const ya = await d.base.avisosDe(p.user_id, ["cierre", "doc_30", "doc_vencido"]);
+    const ya = await d.base.avisosDe(p.user_id, ["nueva", "cierre", "doc_30", "doc_vencido"]);
     let n = 0;
 
+    const avisadas = new Set(ya.filter((a) => a.tipo === "nueva").map((a) => a.clave));
     const recordadas = new Set(ya.filter((a) => a.tipo === "cierre").map((a) => a.clave));
-    for (const a of comprasParaRecordar(await d.analisisParaPerfil(p), recordadas)) {
+    for (const a of comprasParaRecordar(await d.analisisParaPerfil(p), avisadas, recordadas)) {
       if (await avisarUnaVez(d, p, a.compra.codigo, "cierre", mensajeRecordatorio(a, d.appUrl))) n++;
     }
 
@@ -101,7 +102,7 @@ export async function enviarRecordatoriosYDocumentos(d: Dependencias = dependenc
     const docs = combinarDocumentos(catalogo, await d.base.documentosDe(p.user_id), d.hoy);
     const claveDoc = (id: string, vence: string | null) => `${id}|${vence?.slice(0, 10) ?? ""}`;
     const porClave = new Map(docs.map((doc) => [claveDoc(doc.id, doc.vence), doc]));
-    const yaDocs = new Set(ya.filter((a) => a.tipo !== "cierre").map((a) => `${a.clave}:${a.tipo}`));
+    const yaDocs = new Set(ya.filter((a) => a.tipo === "doc_30" || a.tipo === "doc_vencido").map((a) => `${a.clave}:${a.tipo}`));
     const pendientes = documentosParaAvisar(
       docs.map((doc) => ({ id: claveDoc(doc.id, doc.vence), diasRestantes: doc.diasRestantes })),
       yaDocs,

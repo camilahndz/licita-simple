@@ -81,6 +81,7 @@ export function leerFechaDocumento(cuerpo: unknown, idsValidos: string[]): { doc
   if (vence === null) return { doc_id, vence: null };
   if (typeof vence !== "string" || !/^\d{4}-\d{2}-\d{2}$/.test(vence)) return null;
   const [y, m, d] = vence.split("-").map(Number);
+  if (y < 2000 || y > 2100) return null; // año a medio escribir (0002, 0202) o absurdo
   const f = new Date(Date.UTC(y, m - 1, d));
   if (f.getUTCFullYear() !== y || f.getUTCMonth() !== m - 1 || f.getUTCDate() !== d) return null; // 31 de febrero, etc.
   return { doc_id, vence };

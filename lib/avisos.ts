@@ -14,9 +14,12 @@ export function comprasParaAvisar(analisis: Analisis[], yaAvisadas: Set<string>)
   return analisis.filter((a) => a.etiqueta === "muy_buena" && a.diasAlCierre >= 0 && !yaAvisadas.has(a.compra.codigo));
 }
 
-/** Compras "Muy buena" que cierran en 2 días y que no se han recordado. */
-export function comprasParaRecordar(analisis: Analisis[], yaRecordadas: Set<string>): Analisis[] {
-  return analisis.filter((a) => a.etiqueta === "muy_buena" && a.diasAlCierre === 2 && !yaRecordadas.has(a.compra.codigo));
+/**
+ * Compras ya avisadas como nuevas que cierran en 2 días y que no se han recordado.
+ * No se mira la etiqueta actual: a 2 días ninguna compra es "Muy buena" (la regla pide 3 días o más).
+ */
+export function comprasParaRecordar(analisis: Analisis[], yaAvisadas: Set<string>, yaRecordadas: Set<string>): Analisis[] {
+  return analisis.filter((a) => a.diasAlCierre === 2 && yaAvisadas.has(a.compra.codigo) && !yaRecordadas.has(a.compra.codigo));
 }
 
 /** Documentos que necesitan aviso. La clave del set es "id:tipo". Sin fecha, no se avisa. */
