@@ -5,6 +5,7 @@ import { Comunas, IconoPlanilla, SubirLista } from "@/components/ajustes-negocio
 import { PruebaTelegram } from "@/components/avisos-telegram";
 import { Foto } from "@/components/foto";
 import { DatoEjemplo } from "@/components/marcas";
+import { MedirAlVer } from "@/components/medir-al-ver";
 import { SelectorVista } from "@/components/selector-vista";
 import { TituloGrande } from "@/components/titulo-grande";
 import { vistaGuardada } from "@/lib/compras";
@@ -77,6 +78,7 @@ export default async function MiNegocio() {
                       </div>
                     </div>
                     <PruebaTelegram />
+                    <MedirAlVer evento="telegram_conectado" unaVez />
                   </>
                 ) : (
                   <div className="flex items-start gap-3.5 px-4 py-4">

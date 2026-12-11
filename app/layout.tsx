@@ -1,6 +1,7 @@
 import type { Metadata, Viewport } from "next";
 import { Inter } from "next/font/google";
 import "./globals.css";
+import { PosthogProveedor } from "@/components/posthog-proveedor";
 
 // Inter reemplaza a San Francisco en equipos que no son Apple (Windows, Android).
 // En iPhone y Mac se usa la letra del sistema.
@@ -25,7 +26,9 @@ export const viewport: Viewport = {
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html lang="es-CL" className={`h-full ${inter.variable}`}>
-      <body className="min-h-full">{children}</body>
+      <body className="min-h-full">
+        <PosthogProveedor>{children}</PosthogProveedor>
+      </body>
     </html>
   );
 }

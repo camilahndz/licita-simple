@@ -1,5 +1,6 @@
 "use client";
 
+import { medir } from "@/lib/medir";
 import { Download, Loader2, Lock } from "lucide-react";
 import Link from "next/link";
 import { useMemo, useState } from "react";
@@ -62,6 +63,7 @@ export function EditorCotizacion({
       a.href = url;
       a.download = `cotizacion-${cabecera.codigo}.pdf`;
       a.click();
+      medir("cotizacion_descargada", { codigo: cabecera.codigo, productos: datos.lineas.length });
       setTimeout(() => URL.revokeObjectURL(url), 2000);
     } finally {
       setGenerando(false);

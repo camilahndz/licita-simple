@@ -1,5 +1,6 @@
 "use client";
 
+import { medir } from "@/lib/medir";
 import { Loader2, RefreshCw } from "lucide-react";
 import { useRouter } from "next/navigation";
 import { useCallback, useEffect, useRef, useState } from "react";
@@ -107,6 +108,7 @@ export function BuscarAhora({ texto = "Buscar compras nuevas" }: { texto?: strin
     setInicio(ahora);
     setAvance(null);
     setError(null);
+    medir("busqueda_manual");
     seguir(ahora);
   }
 

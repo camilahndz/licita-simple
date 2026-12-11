@@ -2,6 +2,7 @@
 
 import { useRouter } from "next/navigation";
 import { useState, useTransition } from "react";
+import { medir } from "@/lib/medir";
 
 // Campo para anotar cuándo vence un documento. Guarda al cambiar la fecha y refresca el semáforo.
 export function FechaDocumento({ docId, nombre, vence }: { docId: string; nombre: string; vence: string | null }) {
@@ -23,6 +24,7 @@ export function FechaDocumento({ docId, nombre, vence }: { docId: string; nombre
       setError(j?.error ?? "No pudimos guardar. Intenta de nuevo.");
       return;
     }
+    medir("documento_actualizado", { doc_id: docId, con_fecha: nuevo ? 1 : 0 });
     iniciar(() => router.refresh());
   }
 

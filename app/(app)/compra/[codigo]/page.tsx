@@ -3,6 +3,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Foto } from "@/components/foto";
 import { DatoEjemplo, EtiquetaChip } from "@/components/marcas";
+import { MedirAlVer } from "@/components/medir-al-ver";
 import { queNecesita } from "@/lib/analisis";
 import { unaCompra } from "@/lib/compras";
 import { cargarDocumentos, resumenHabilidad } from "@/lib/datos";
@@ -49,6 +50,7 @@ export default async function DetalleCompra({ params }: PageProps<"/compra/[codi
 
   return (
     <main className="pb-36 lg:pb-12">
+      <MedirAlVer evento="compra_abierta" props={{ codigo: c.codigo, etiqueta: a.etiqueta }} />
       <Link href="/hoy" className="hidden min-h-11 items-center px-3 pt-8 text-body text-tint hover:opacity-80 lg:flex">
         <ChevronLeft className="size-6" strokeWidth={2.4} aria-hidden />
         Lo de hoy
