@@ -1,4 +1,4 @@
-import { Check, ChevronRight, Lock, X } from "lucide-react";
+import { ChevronRight, Lock } from "lucide-react";
 import Link from "next/link";
 import { queNecesita, REGLA } from "@/lib/analisis";
 import { cuandoCierra } from "@/lib/fechas";
@@ -58,7 +58,7 @@ export function TarjetaDestacada({ a, bloqueo }: { a: Analisis; bloqueo: string 
             <p className="text-footnote text-label-2">Podrías vender</p>
             <p className="text-[2rem] font-semibold leading-tight tracking-[-0.02em] num">{clpCorto(a.miTotal)}</p>
             <p className="text-footnote text-label-2">
-              sin IVA{a.criterios[1].ok !== null && ` · ${a.criterios[1].texto}`}
+              sin IVA
             </p>
           </div>
           <div className="text-right">
@@ -70,7 +70,6 @@ export function TarjetaDestacada({ a, bloqueo }: { a: Analisis; bloqueo: string 
           </div>
         </div>
 
-        <Cruce a={a} />
 
         {bloqueo && (
           <p className="mt-3 flex items-start gap-2 rounded-xl bg-bad-soft px-3 py-2.5 text-subhead font-medium text-bad-ink lg:hidden">
@@ -79,49 +78,12 @@ export function TarjetaDestacada({ a, bloqueo }: { a: Analisis; bloqueo: string 
           </p>
         )}
 
-        <div className="mt-4 flex items-center gap-3">
-          {a.compra.fuente === "demo" && <DatoEjemplo />}
-          <span className="ml-auto flex min-h-11 items-center gap-0.5 text-callout font-semibold text-tint">
-            Ver detalle
-            <ChevronRight className="size-4 transition-transform duration-200 group-hover:translate-x-0.5" strokeWidth={2.6} aria-hidden />
-          </span>
-        </div>
+        {a.compra.fuente === "demo" && <DatoEjemplo className="mt-4" />}
       </div>
     </Link>
   );
 }
 
-/** El cruce a la vista: qué productos de la compra tienes (✓) y cuáles no. */
-function Cruce({ a }: { a: Analisis }) {
-  const MAX = 6;
-  const ordenadas = [...a.lineas].sort((x, y) => Number(x.estado === "no_cubre") - Number(y.estado === "no_cubre"));
-  const visibles = ordenadas.slice(0, MAX);
-  const extra = ordenadas.length - visibles.length;
-  return (
-    <ul className="mt-3 flex flex-wrap gap-1.5" aria-label={`Tienes ${a.cubiertos} de ${a.total} productos`}>
-      {visibles.map((l, i) => {
-        const tiene = l.estado !== "no_cubre";
-        return (
-          <li
-            key={l.item.correlativo}
-            style={{ "--i": i } as React.CSSProperties}
-            className={cn(
-              "marcar inline-flex items-center gap-1 rounded-full px-2.5 py-1 text-footnote font-medium",
-              tiene ? "bg-ok-soft text-ok-ink" : "bg-gray-soft text-label-2",
-            )}
-          >
-            {tiene ? <Check className="size-3.5" strokeWidth={3} aria-hidden /> : <X className="size-3.5" strokeWidth={2.6} aria-hidden />}
-            <span className={tiene ? "" : "line-through decoration-label-3"}>{l.item.nombreProducto || l.item.descripcion}</span>
-            <span className="sr-only">{tiene ? "(lo tienes)" : "(no lo tienes)"}</span>
-          </li>
-        );
-      })}
-      {extra > 0 && <li className="inline-flex items-center rounded-full bg-gray-soft px-2.5 py-1 text-footnote font-medium text-label-2">+{extra} más</li>}
-    </ul>
-  );
-}
-
-/** Fila de lista: ícono de categoría, quién y qué pide, y el monto a la derecha. */
 export function FilaCompra({ a }: { a: Analisis }) {
   const c = colorDias(a.diasAlCierre);
   const cierre = a.diasAlCierre <= 0 ? "Cierra hoy" : a.diasAlCierre === 1 ? "Cierra mañana" : `${a.diasAlCierre} días`;
@@ -138,18 +100,14 @@ export function FilaCompra({ a }: { a: Analisis }) {
           {a.cubiertos > 0 && <p className="shrink-0 text-headline font-semibold num">{clpCorto(a.miTotal)}</p>}
         </div>
         <p className="line-clamp-2 text-subhead text-label-2">Necesita {queNecesita(a)}</p>
-        <p className="mt-0.5 flex flex-wrap items-center gap-x-2 text-footnote text-label-2 num">
+        <p className="mt-0.5 flex flex-wrap items-center gap-x-3 text-footnote text-label-2 num">
           <span className={cn("inline-flex items-center gap-1.5 whitespace-nowrap font-semibold", c.texto)}>
             <span className={cn("size-2 rounded-full", c.punto)} aria-hidden />
             {cierre}
           </span>
-          <span aria-hidden>·</span>
           <span className="whitespace-nowrap">{a.cubiertos > 0 ? `Tienes ${a.cubiertos} de ${a.total}` : "No tienes estos productos"}</span>
           {motivo(a) && (
-            <>
-              <span aria-hidden>·</span>
-              <span className="whitespace-nowrap font-medium text-warn-ink">{motivo(a)}</span>
-            </>
+            <span className="whitespace-nowrap font-medium text-warn-ink">{motivo(a)}</span>
           )}
         </p>
       </div>

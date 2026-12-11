@@ -1,6 +1,6 @@
 "use client";
 
-import { FileCheck2, LogOut, Radar, Store, Sun } from "lucide-react";
+import { FileCheck2, LogOut, Store, Sun } from "lucide-react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { cn } from "@/lib/utils";
@@ -19,12 +19,9 @@ export function BarraLateral({ habil, negocio }: { habil: boolean; negocio: stri
   return (
     <aside className="no-print sticky top-0 hidden h-dvh w-[296px] shrink-0 p-3 lg:block">
       <div className="vidrio-liquido flex h-full flex-col rounded-[28px] px-4 py-6">
-      <div className="flex items-center gap-3 px-2">
-        <span className="grid size-10 place-items-center rounded-[11px] bg-tint text-white">
-          <Radar className="size-6" strokeWidth={2.2} aria-hidden />
-        </span>
+      <div className="px-3.5">
         <div className="leading-tight">
-          <p className="text-headline font-bold tracking-[-0.02em]">Licita Simple</p>
+          <p className="text-headline font-semibold tracking-[-0.01em]">Licita Simple</p>
           <p className="truncate text-footnote text-label-2">{negocio}</p>
         </div>
       </div>
@@ -39,15 +36,15 @@ export function BarraLateral({ habil, negocio }: { habil: boolean; negocio: stri
                   href={href}
                   aria-current={activo ? "page" : undefined}
                   className={cn(
-                    "flex min-h-11 items-center gap-3 rounded-full px-3.5 text-body font-medium transition-[background-color,color,box-shadow] duration-200",
-                    activo ? "pastilla-vidrio text-white" : "text-label hover:bg-[var(--hover-vidrio)]",
+                    "flex min-h-11 items-center gap-3 rounded-xl px-3.5 text-body transition-[background-color,color,box-shadow] duration-200",
+                    activo ? "bg-fill font-semibold text-label" : "text-label hover:bg-[var(--hover-vidrio)]",
                   )}
                 >
-                  <Icono className={cn("size-5", activo ? "text-white" : "text-tint")} strokeWidth={2} aria-hidden />
+                  <Icono className={cn("size-5", activo ? "text-tint" : "text-label-2")} strokeWidth={2} aria-hidden />
                   <span className="flex-1">{label}</span>
                   {href === "/documentos" && !habil && (
                     <span
-                      className={cn("size-2.5 rounded-full", activo ? "bg-white" : "bg-bad")}
+                      className={cn("size-2.5 rounded-full", "bg-bad")}
                       aria-label="Tienes un documento vencido"
                     />
                   )}

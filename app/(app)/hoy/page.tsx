@@ -94,10 +94,9 @@ function Resumen({ analisis, urgentes, destacada }: { analisis: Analisis[]; urge
   // Lo urgente va primero solo si tienes la mayor parte de lo que piden.
   const urgente = urgentes.find((a) => a.cobertura >= 0.8) ?? null;
   const cuando = (a: Analisis) => (a.diasAlCierre <= 0 ? "cierra hoy" : "cierra mañana");
-  let frase: string;
-  if (urgente) frase = `Empieza por ${quien(urgente)}: ${cuando(urgente)}.`;
-  else if (destacada) frase = `Empieza por ${quien(destacada)}: ${destacada.etiqueta === "muy_buena" ? "es tu mejor compra de hoy" : "es la que más te conviene"}.`;
-  else frase = `Hoy hay ${analisis.length} compras de tu rubro.`;
+  // Si no hay urgencia, la tarjeta destacada ya dice por dónde empezar: no se repite.
+  if (!urgente && destacada) return null;
+  const frase = urgente ? `Empieza por ${quien(urgente)}: ${cuando(urgente)}.` : `Hoy hay ${analisis.length} compras de tu rubro.`;
   return <p className="px-1 text-title-3 text-label-2">{frase}</p>;
 }
 

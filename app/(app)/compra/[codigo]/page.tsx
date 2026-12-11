@@ -4,6 +4,7 @@ import { notFound } from "next/navigation";
 import { Foto } from "@/components/foto";
 import { DatoEjemplo, EtiquetaChip } from "@/components/marcas";
 import { MedirAlVer } from "@/components/medir-al-ver";
+import { BarraCrece } from "@/components/movimiento";
 import { queNecesita } from "@/lib/analisis";
 import { unaCompra } from "@/lib/compras";
 import { cargarDocumentos, resumenHabilidad } from "@/lib/datos";
@@ -76,7 +77,7 @@ export default async function DetalleCompra({ params }: PageProps<"/compra/[codi
             {nombreCorto(c.organismo, c.comuna)} necesita {queNecesita(a)}
           </h1>
           <p className="mt-1.5 text-body text-label-2">
-            {cierre} · <span className="font-medium">{textoDias(a.diasAlCierre).toLowerCase()}</span>
+            {cierre}, <span className="font-medium">{textoDias(a.diasAlCierre).toLowerCase()}</span>
           </p>
         </header>
 
@@ -148,7 +149,7 @@ function Barra({ texto, monto, ancho, color }: { texto: string; monto: number; a
     <div className="grid grid-cols-[56px_1fr_auto] items-center gap-3">
       <span className="text-footnote text-label-2">{texto}</span>
       <span className="h-2 overflow-hidden rounded-full bg-fill">
-        <span className={cn("crecer block h-full rounded-full", color)} style={{ width: `${Math.max(ancho * 100, 4)}%` }} />
+        <BarraCrece ancho={ancho} className={cn("rounded-full", color)} />
       </span>
       <span className="text-subhead font-semibold num">{clpCorto(monto)}</span>
     </div>
@@ -175,7 +176,7 @@ function Productos({ a }: { a: Analisis }) {
         </span>
       </div>
       <ul className="group-list mt-3">
-        {lineas.map((l, i) => {
+        {lineas.map((l) => {
           const e = ESTADO[l.estado];
           return (
             <li key={l.item.correlativo} className="flex items-start gap-3 px-4 py-3.5">
@@ -185,11 +186,10 @@ function Productos({ a }: { a: Analisis }) {
                 </p>
                 <p className="text-subhead text-label-2 num">
                   {numero(l.item.cantidad)} {unidadPlural(l.item.unidad, l.item.cantidad)}
-                  {l.producto && l.estado !== "cubre" && ` · ${l.producto.nombre}`}
+                  {l.producto && l.estado !== "cubre" && `, ofreces ${l.producto.nombre}`}
                 </p>
                 <span
-                  style={{ "--i": i } as React.CSSProperties}
-                  className={cn("marcar mt-1.5 inline-flex rounded-full px-2 py-0.5 text-caption font-semibold", e.clase)}
+                  className={cn("mt-1.5 inline-flex rounded-full px-2 py-0.5 text-caption font-semibold", e.clase)}
                 >
                   {e.texto}
                 </span>

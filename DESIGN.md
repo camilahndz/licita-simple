@@ -45,10 +45,17 @@ Vidrio: `.vidrio-liquido` (Liquid Glass de iOS 26 / macOS Tahoe: translúcido + 
 - Switch estilo iOS: 51×31 px, verde al activarse.
 
 ## Movimiento
-- Momento de autor: **el cruce** en el detalle — barras de precio crecen (`.crecer`) y los ✓ aparecen fila a fila (`.marcar`, 45 ms por fila, tope 12).
-- Continuidad: fundido corto al navegar (`app/template.tsx`, `.entrada`, 320 ms).
-- Respuesta: presión táctil `.pressable`, hover sutil en computador, chevrons que se desplazan 2 px.
-- `prefers-reduced-motion`: solo fundidos, sin desplazamientos ni pulsos.
+- Todo movimiento nuevo usa **Motion** (`motion/react`, motion.dev) desde `components/movimiento.tsx`, con `MotionConfig reducedMotion="user"`. Nada de keyframes hechos a mano.
+- Continuidad: fundido de opacidad al navegar (`app/template.tsx` con `FundidoPantalla`, 250 ms; sin transform para no romper lo `fixed`).
+- Detalle de compra: barras Tú vs Estado crecen una vez al verse (`BarraCrece`).
+- Respuesta: presión táctil `.pressable`, hover sutil en computador.
+
+## Reglas anti "hecho con IA"
+- Sin puntos "·" como separador: usar comas, saltos de línea o espacio.
+- Un solo botón principal por pantalla; el resto son enlaces.
+- Sin dato repetido en la misma vista (p. ej. "Tienes 5 de 5" y además los 5 chips).
+- Sin íconos genéricos como logo; el nombre en texto basta.
+- Sin animaciones decorativas en bucle; una entrada al cargar y listo.
 
 ## Portada "Lo de hoy"
 Orden: (celular) franja de documento vencido → **una línea gris** que dice por dónde empezar ("Empieza por la Municipalidad de X: cierra hoy.", sin repetir lo que dice la lista) → **Cierran hoy o mañana** → una tarjeta destacada (foto en franja angosta de 96 px sin zoom, **"Podrías vender $X"** y "Tienes N de M") → listas con ícono de categoría y monto a la derecha → "¿Cómo las ordenamos?" al final.
@@ -66,11 +73,9 @@ Una sola decisión ("¿armo la cotización?"). Orden: título + cierre → **tar
 Reglas de texto: cada idea una vez; señales de ≤6 palabras; nada de explicaciones del sistema en pantalla; una falta de datos se marca con "—" gris, nunca con ✓.
 
 ## Pantallas públicas (modo Persuade)
-- **Landing `/`** (estilo apple.com, medido en `notas-estilo-apple.md`): una idea por sección. Orden: encabezado (logo, 3 enlaces, botón chico desde `sm`) → **inicio** (título literal "Busca compras municipales y arma tu cotización.", bajada "Para pymes de la Región de Coquimbo…", botón principal, enlace azul "Cómo funciona ›", línea de datos oficiales; a la derecha la demostración) → **Cómo funciona** (título "Tu próxima venta ya está publicada." + 3 pasos Busca/Compara/Cotiza con fragmentos reales de la app) → **Para tu negocio** (3 fotos por rubro, sin zoom) → **Preguntas frecuentes** (desplegables) → **cierre claro y centrado** → pie. Fondos alternados `--bg-grouped` / `--bg-card`; sin franjas oscuras, sin eyebrow sobre los títulos, sin fotos decorativas ni logos de clientes (no hay clientes reales).
-- **Demostración** (`components/landing/demo-animada.tsx`): actúa el proceso en bucle — Busca (llegan compras, se descartan las de otro rubro) → Compara (✓ producto a producto) → Calcula (sube el monto, "¿Te conviene postular?" + "Muy buena"; dura 4 s, el resto ~2,7 s) → Cotiza ("Lista para enviar"). Pasos tocables (saltar a uno la deja en pausa), **botón de pausa** de 44 px (WCAG 2.2.2), se pausa fuera de pantalla y con "reducir movimiento" queda fija en Calcula. La caja "Podrías vender" está siempre visible (muestra "—" antes de calcular) para que no quede hueco.
-- **Botón principal único:** "Ver las compras de hoy" en encabezado, inicio y cierre (lleva a `/entrar` o a `/hoy` si hay sesión). Píldora `--tint`, texto blanco peso 500, sin flecha; al pasar el mouse se oscurece (no crece). Secundario: enlace `--tint` con chevron, sin subrayado.
-- **Tipografía de la portada** (`app/globals.css`): `.titulo-portada` clamp(44→64 px, 3 líneas en computador), peso 600, interlineado 1,05, tracking −0,02em; `.titulo-seccion` clamp(32→56 px), 600, 1,07, −0,012em (un solo tamaño para todos los h2). Solo pesos 600 y 400/500; nada de 700. Aire entre secciones 64 px (celular) / 112 px (computador).
-- **Excepción de color:** `.portada` cambia `--label` a **#1D1D1F** en modo claro (como apple.com). Solo en la portada; la app sigue con #000. En modo oscuro no cambia.
+- **Landing `/`** escrita desde el dueño de una ferretería: encabezado (nombre en texto, "Cómo funciona", "Preguntas", enlace "Entrar") → **inicio** ("Las municipalidades de Coquimbo compran lo que tú vendes.", una bajada, **un solo botón** "Ver las compras de hoy"; a la derecha `VistaProducto`: la compra abierta + el aviso de Telegram que llega encima, animados una vez con Motion) → **Cómo funciona** (título a la izquierda, 4 pasos como lista con líneas finas, sin tarjetas) → **Preguntas frecuentes** (lista con líneas finas) → pie con © y fuente de datos. Sin cierre repetido, sin fotos de stock, sin sellos.
+- **Tipografía de la portada**: `.titulo-portada` clamp(40→56 px), 600; `.titulo-seccion` clamp(32→56 px), 600.
+- **Excepción de color:** `.portada` cambia `--label` a **#1D1D1F** en modo claro.
 - **Entrar `/entrar`:** panel azul de marca (computador) + botón único "Entrar a la demo" y aviso de prototipo.
 - **Empezar `/empezar`:** 3 pasos con barra de progreso; rubros como tarjetas seleccionables con ícono de color; comunas como píldoras.
 - Momento de autor de la portada: solo la demostración. El título no se anima y no hay animaciones de fondo (se eliminaron `.revela` y el mapa radar).

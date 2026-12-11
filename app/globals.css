@@ -333,24 +333,13 @@
 
 /* ============================================================
    Movimiento (mínimo y con sentido)
-   - entrada: continuidad al cambiar de pantalla
-   - crecer / marcar: el cruce en el detalle (barras de precio y ✓ fila a fila)
+   - entrada: aparición de pasos en Empezar y Entrar
+   - el resto usa Motion (components/movimiento.tsx)
    ============================================================ */
 @keyframes entrada {
   from {
     opacity: 0;
     transform: translateY(6px);
-  }
-}
-@keyframes crecer {
-  from {
-    transform: scaleX(0);
-  }
-}
-@keyframes marcar {
-  from {
-    opacity: 0;
-    transform: scale(0.4);
   }
 }
 @keyframes aparecer {
@@ -373,7 +362,7 @@
   }
 }
 .titulo-portada {
-  font-size: clamp(2.75rem, 5.4vw, 4rem); /* título de 6 palabras: máx. 64 px para quedar en 3 líneas */
+  font-size: clamp(2.5rem, 4.6vw, 3.5rem); /* máx. 56 px: el título queda en 3-4 líneas en computador */
   font-weight: 600;
   line-height: 1.05;
   letter-spacing: -0.02em;
@@ -385,75 +374,14 @@
   letter-spacing: -0.012em;
 }
 
-/* Landing: demostración animada */
-.demo-progreso {
-  width: 0;
-  animation: demo-progreso linear forwards;
-}
-@keyframes demo-progreso {
-  to {
-    width: 100%;
-  }
-}
-.demo-llega {
-  animation: demo-llega 520ms cubic-bezier(0.16, 1, 0.3, 1) backwards;
-}
-@keyframes demo-llega {
-  from {
-    opacity: 0;
-    transform: translateX(24px);
-  }
-}
-.demo-descarta {
-  animation:
-    demo-llega 520ms cubic-bezier(0.16, 1, 0.3, 1) backwards,
-    demo-descarta 400ms ease 1300ms forwards;
-}
-@keyframes demo-descarta {
-  to {
-    opacity: 0.38;
-    filter: grayscale(1);
-  }
-}
-.demo-elegida {
-  animation:
-    demo-llega 520ms cubic-bezier(0.16, 1, 0.3, 1) backwards,
-    demo-elegida 400ms ease 1400ms forwards;
-}
-@keyframes demo-elegida {
-  to {
-    background: var(--tint-soft);
-    box-shadow: 0 0 0 2px var(--tint);
-  }
-}
-.demo-etiqueta {
-  animation: aparecer 300ms ease backwards;
-}
-
-.crecer {
-  transform-origin: left center;
-  animation: crecer 850ms cubic-bezier(0.16, 1, 0.3, 1) 180ms both;
-}
-.marcar {
-  animation: marcar 380ms cubic-bezier(0.16, 1, 0.3, 1) both;
-  animation-delay: calc(250ms + min(var(--i, 0), 12) * 45ms);
-}
-
 @media (prefers-reduced-motion: reduce) {
   .pressable,
   .pressable:active {
     transition: none;
     transform: none;
   }
-  .entrada,
-  .marcar {
+  .entrada {
     animation-name: aparecer;
-  }
-  .crecer,
-  .demo-llega,
-  .demo-descarta,
-  .demo-elegida {
-    animation: none;
   }
   .animate-pulse {
     animation: none;

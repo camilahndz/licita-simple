@@ -54,7 +54,7 @@ export function CotizacionPdf({ d }: { d: DatosPdf }) {
         <View style={s.top}>
           <View>
             <Text style={s.h1}>Cotización</Text>
-            <Text style={s.muted}>Borrador · {d.fecha}</Text>
+            <Text style={s.muted}>Borrador, {d.fecha}</Text>
             {d.esEjemplo && <Text style={s.sello}>DATOS DE EJEMPLO — no usar para postular</Text>}
           </View>
           <View style={{ alignItems: "flex-end" }}>

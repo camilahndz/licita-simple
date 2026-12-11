@@ -106,7 +106,7 @@ export function EditorCotizacion({
                   <div className="min-w-0">
                     <p className="text-headline font-semibold">{l.nombre}</p>
                     <p className="text-subhead text-label-2 num">
-                      {numero(l.cantidad)} {unidadPlural(l.unidad, l.cantidad)} · {l.detalle}
+                      {numero(l.cantidad)} {unidadPlural(l.unidad, l.cantidad)}, {l.detalle}
                     </p>
                   </div>
                   <Switch
