@@ -1,11 +1,9 @@
 "use client";
 
-import { FileCheck2, FlaskConical, LogOut, Radar, Store, Sun } from "lucide-react";
+import { FileCheck2, LogOut, Radar, Store, Sun } from "lucide-react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import type { Vista } from "@/lib/compras";
 import { cn } from "@/lib/utils";
-import { SelectorVista } from "./selector-vista";
 
 const SECCIONES = [
   { href: "/hoy", label: "Lo de hoy", Icono: Sun },
@@ -14,7 +12,7 @@ const SECCIONES = [
 ];
 
 /** Barra lateral para computador (como la de las apps de Apple en Mac y iPad). En celular se usa la barra de pestañas. */
-export function BarraLateral({ vista, habil, negocio }: { vista: Vista; habil: boolean; negocio: string }) {
+export function BarraLateral({ habil, negocio }: { habil: boolean; negocio: string }) {
   const path = usePathname();
   const enCompra = path.startsWith("/compra/") || path.startsWith("/cotizacion/");
 
@@ -61,13 +59,7 @@ export function BarraLateral({ vista, habil, negocio }: { vista: Vista; habil: b
       </nav>
 
       <div className="mt-auto space-y-3 px-1">
-        <p className="px-1 text-footnote font-medium text-label-2">Qué muestra la app</p>
-        <SelectorVista activa={vista} volver={path} compacto />
-        <div className="flex items-center justify-between gap-2 px-1">
-          <p className="flex items-center gap-1.5 text-footnote text-label-2">
-            <FlaskConical className="size-3.5 shrink-0" aria-hidden />
-            Prototipo
-          </p>
+        <div className="flex items-center justify-end gap-2 px-1">
           <a href="/api/sesion?accion=salir" className="flex min-h-9 items-center gap-1 text-footnote font-semibold text-tint hover:opacity-80">
             <LogOut className="size-3.5" aria-hidden />
             Salir

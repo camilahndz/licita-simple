@@ -76,7 +76,6 @@ export default async function Hoy({ searchParams }: PageProps<"/hoy">) {
               </Link>
             </div>
           )}
-          {enVivo && datos.fueraDeComunas > 0 && !datos.analisis.length && <VerEjemplo />}
         </div>
 
         <aside className="hidden space-y-6 lg:sticky lg:top-8 lg:block">
@@ -265,18 +264,6 @@ const fechaBusqueda = (iso: string) =>
 
 const textoBoton = (r: ComprasDelDia["resumenBusqueda"]) => (!r ? "Buscar compras ahora" : r.pendientes > 0 ? "Seguir buscando" : "Buscar compras nuevas");
 
-function VerEjemplo() {
-  return (
-    <form action="/api/vista" method="post" className="flex justify-center">
-      <input type="hidden" name="ver" value="ejemplo" />
-      <input type="hidden" name="volver" value="/hoy" />
-      <button type="submit" className="min-h-11 text-callout font-semibold text-tint">
-        Mientras tanto, ver compras de ejemplo
-      </button>
-    </form>
-  );
-}
-
 /** En vivo y sin compras de tu rubro: dice qué se revisó, qué falta y qué hacer. */
 function EstadoEnVivo({ datos, rubro }: { datos: ComprasDelDia; rubro: string }) {
   const r = datos.resumenBusqueda;
@@ -305,9 +292,6 @@ function EstadoEnVivo({ datos, rubro }: { datos: ComprasDelDia; rubro: string })
           <BuscarAhora texto={textoBoton(r)} />
         </div>
       )}
-      <div className="mt-3 flex max-w-sm justify-center">
-        <VerEjemplo />
-      </div>
     </section>
   );
 }
