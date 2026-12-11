@@ -1,5 +1,6 @@
 import { connection } from "next/server";
-import { Check, Clock, MapPin, X } from "lucide-react";
+import { CalendarPlus, Check, Clock, MapPin, X } from "lucide-react";
+import { FechaDocumento } from "@/components/fecha-documento";
 import { DatoEjemplo } from "@/components/marcas";
 import { TituloGrande } from "@/components/titulo-grande";
 import { cargarDocumentos, resumenHabilidad } from "@/lib/datos";
@@ -14,9 +15,11 @@ const ESTADO = {
   vigente: { texto: "Al día", Icono: Check, circulo: "bg-ok text-white", chip: "bg-ok-soft text-ok-ink" },
   por_vencer: { texto: "Por vencer", Icono: Clock, circulo: "bg-warn text-white", chip: "bg-warn-soft text-warn-ink" },
   vencido: { texto: "Vencido", Icono: X, circulo: "bg-bad text-white", chip: "bg-bad-soft text-bad-ink" },
+  sin_fecha: { texto: "Falta la fecha", Icono: CalendarPlus, circulo: "bg-fill-strong text-label-2", chip: "bg-fill text-label-2" },
 } as const;
 
 function frase(d: Documento) {
+  if (d.vence === null || d.diasRestantes === null) return "Anota cuándo vence y te avisamos 30 días antes.";
   if (d.estado === "vencido") return `Venció el ${fechaLarga(d.vence)}, hace ${-d.diasRestantes} ${d.diasRestantes === -1 ? "día" : "días"}.`;
   if (d.diasRestantes === 0) return "Vence hoy.";
   return `Vence el ${fechaLarga(d.vence)}. Quedan ${d.diasRestantes} ${d.diasRestantes === 1 ? "día" : "días"}.`;
@@ -24,14 +27,16 @@ function frase(d: Documento) {
 
 export default async function Documentos() {
   await connection(); // se calcula en cada visita: las fechas dependen de hoy
-  const [{ documentos }, perfil] = await Promise.all([cargarDocumentos(), perfilActual()]);
-  const { habil, vencidos, porVencer } = resumenHabilidad(documentos);
-  const orden = { vencido: 0, por_vencer: 1, vigente: 2 };
-  const lista = [...documentos].sort((a, b) => orden[a.estado] - orden[b.estado] || a.diasRestantes - b.diasRestantes);
+  const [{ documentos, conCuenta }, perfil] = await Promise.all([cargarDocumentos(), perfilActual()]);
+  const { habil, vencidos, porVencer, sinFecha } = resumenHabilidad(documentos);
+  const orden = { vencido: 0, por_vencer: 1, sin_fecha: 2, vigente: 3 };
+  const lista = [...documentos].sort(
+    (a, b) => orden[a.estado] - orden[b.estado] || (a.diasRestantes ?? 0) - (b.diasRestantes ?? 0),
+  );
 
   return (
     <main>
-      <TituloGrande titulo="Mis documentos" subtitulo={perfil.negocio} ejemplo />
+      <TituloGrande titulo="Mis documentos" subtitulo={perfil.negocio} ejemplo={!conCuenta} />
 
       <div className="mt-5 space-y-6 px-4 lg:mt-8 lg:grid lg:grid-cols-[360px_minmax(0,1fr)] lg:items-start lg:gap-8 lg:space-y-0">
         <div className="space-y-6 lg:sticky lg:top-8">
@@ -55,7 +60,9 @@ export default async function Documentos() {
             {habil
               ? porVencer.length
                 ? `Tus papeles están al día, pero ${porVencer.length === 1 ? "uno vence pronto" : `${porVencer.length} vencen pronto`}.`
-                : "Todos tus papeles están al día."
+                : sinFecha.length
+                  ? `Te ${sinFecha.length === 1 ? "falta anotar la fecha de 1 documento" : `faltan las fechas de ${sinFecha.length} documentos`}.`
+                  : "Todos tus papeles están al día."
               : `Renueva tu ${vencidos.map((d) => d.nombre_corto).join(" y ")} y quedas al día.`}
           </p>
           {!habil && (
@@ -76,7 +83,7 @@ export default async function Documentos() {
             <h2 id="lista-docs" className="text-title-3 font-semibold">
               Registro de Proveedores
             </h2>
-            <DatoEjemplo />
+            {!conCuenta && <DatoEjemplo />}
           </div>
           <ul className="group-list">
             {lista.map((d) => {
@@ -96,7 +103,8 @@ export default async function Documentos() {
                         {frase(d)}
                       </p>
                       <p className="mt-2 text-subhead text-label-2">{d.para_que_sirve}</p>
-                      {d.estado !== "vigente" && (
+                      {conCuenta && <FechaDocumento docId={d.id} nombre={d.nombre_corto} vence={d.vence} />}
+                      {(d.estado === "vencido" || d.estado === "por_vencer") && (
                         <p className="mt-2 flex items-start gap-1.5 text-subhead text-label">
                           <MapPin className="mt-0.5 size-4 shrink-0 text-tint" aria-hidden />
                           <span>Se renueva en: {d.donde_se_renueva}</span>

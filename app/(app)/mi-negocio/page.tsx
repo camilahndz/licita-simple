@@ -1,7 +1,8 @@
-import { ChevronRight, LogOut } from "lucide-react";
+import { BellRing, CheckCircle2, ChevronRight, LogOut, Send } from "lucide-react";
 import Link from "next/link";
 import { connection } from "next/server";
 import { Comunas, IconoPlanilla, SubirLista } from "@/components/ajustes-negocio";
+import { PruebaTelegram } from "@/components/avisos-telegram";
 import { Foto } from "@/components/foto";
 import { DatoEjemplo } from "@/components/marcas";
 import { SelectorVista } from "@/components/selector-vista";
@@ -11,6 +12,16 @@ import { cargarListaPrecios } from "@/lib/datos";
 import { iniciales } from "@/lib/formato";
 import { FOTOS } from "@/lib/imagenes";
 import { perfilActual } from "@/lib/perfil";
+import { supabaseConfigurado } from "@/lib/supabase/config";
+import { clienteServidor, usuarioActual } from "@/lib/supabase/servidor";
+
+/** Estado de Telegram: sin cuenta (demo), conectado o por conectar. */
+async function estadoTelegram(): Promise<"demo" | "conectado" | "por_conectar"> {
+  const usuario = await usuarioActual();
+  if (!usuario) return "demo";
+  const { data } = await (await clienteServidor()).from("perfiles").select("telegram_chat_id").eq("user_id", usuario.id).maybeSingle();
+  return data?.telegram_chat_id ? "conectado" : "por_conectar";
+}
 
 export const metadata = { title: "Mi negocio · Licita Simple" };
 
@@ -19,7 +30,7 @@ const FOTO_RUBRO = { ferreteria: FOTOS.ferreteria, libreria: FOTOS.oficina, aseo
 export default async function MiNegocio() {
   await connection();
   const perfil = await perfilActual();
-  const [lista, vista] = await Promise.all([cargarListaPrecios(perfil.datosRubro), vistaGuardada()]);
+  const [lista, vista, telegram] = await Promise.all([cargarListaPrecios(perfil.datosRubro), vistaGuardada(), estadoTelegram()]);
   const foto = FOTO_RUBRO[perfil.rubro];
   const archivo = perfil.datosRubro.archivos.lista.split("/").pop();
 
@@ -47,6 +58,53 @@ export default async function MiNegocio() {
               <ChevronRight className="size-5 text-label-3" aria-hidden />
             </Link>
           </section>
+
+          {supabaseConfigurado() && (
+            <section aria-labelledby="avisos">
+              <h2 id="avisos" className="mb-2 px-1 text-title-3 font-semibold">
+                Avisos al celular
+              </h2>
+              <div className="group-list">
+                {telegram === "conectado" ? (
+                  <>
+                    <div className="flex items-start gap-3.5 px-4 py-4">
+                      <CheckCircle2 className="mt-0.5 size-6 shrink-0 text-ok" aria-hidden />
+                      <div>
+                        <p className="text-headline font-semibold">Telegram conectado</p>
+                        <p className="text-subhead text-label-2">
+                          Te avisamos el mismo día de cada compra Muy buena, 2 días antes de que cierre y 30 días antes de que venza un documento.
+                        </p>
+                      </div>
+                    </div>
+                    <PruebaTelegram />
+                  </>
+                ) : (
+                  <div className="flex items-start gap-3.5 px-4 py-4">
+                    <BellRing className="mt-0.5 size-6 shrink-0 text-tint" aria-hidden />
+                    <div className="min-w-0 flex-1">
+                      <p className="text-headline font-semibold">Recibe avisos en Telegram</p>
+                      <p className="text-subhead text-label-2">
+                        Te mandamos un mensaje cuando aparece una compra que te conviene, para que no se te pase.
+                      </p>
+                      {telegram === "por_conectar" ? (
+                        <a
+                          href="/api/telegram/conectar"
+                          className="mt-3 inline-flex min-h-11 items-center gap-2 rounded-full bg-tint px-5 text-headline font-semibold text-white hover:opacity-90"
+                        >
+                          <Send className="size-4" aria-hidden />
+                          Conectar Telegram
+                        </a>
+                      ) : (
+                        <a href="/entrar" className="mt-2 inline-flex min-h-11 items-center text-body font-medium text-tint">
+                          Entra con tu correo para activarlos
+                        </a>
+                      )}
+                    </div>
+                  </div>
+                )}
+              </div>
+            </section>
+          )}
 
           <section aria-labelledby="lista">
             <h2 id="lista" className="mb-2 px-1 text-title-3 font-semibold">
@@ -77,7 +135,7 @@ export default async function MiNegocio() {
             className="flex min-h-12 items-center justify-center gap-2 rounded-group bg-card text-body font-medium text-bad-ink lg:hidden"
           >
             <LogOut className="size-4" aria-hidden />
-            Salir de la demo
+            {telegram === "demo" ? "Salir de la demo" : "Cerrar sesión"}
           </a>
         </div>
 

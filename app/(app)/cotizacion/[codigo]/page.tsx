@@ -5,6 +5,7 @@ import { TituloGrande } from "@/components/titulo-grande";
 import { unaCompra } from "@/lib/compras";
 import { perfilActual } from "@/lib/perfil";
 import { cargarDocumentos } from "@/lib/datos";
+import { cotizacionBloqueada } from "@/lib/estado-documento";
 import { fechaLarga, fechaLocalEnDias } from "@/lib/fechas";
 import { nombreCorto } from "@/lib/mapeo";
 
@@ -28,6 +29,7 @@ export default async function Cotizacion({ params }: PageProps<"/cotizacion/[cod
     }));
 
   const faltan = a.total - a.cubiertos;
+  const vencido = cotizacionBloqueada(docs.documentos) ? docs.documentos.find((d) => d.estado === "vencido") : undefined;
 
   return (
     <main className="pb-28">
@@ -46,7 +48,17 @@ export default async function Cotizacion({ params }: PageProps<"/cotizacion/[cod
             </span>
           )}
         </div>
+        {vencido && (
+          <p className="rounded-2xl bg-bad-soft px-4 py-3 text-callout text-bad-ink" role="alert">
+            Tu {vencido.nombre_corto} está vencido. Con un documento vencido la municipalidad no acepta tu oferta, así que
+            no armamos el PDF hasta que lo renueves.{" "}
+            <a href="/documentos" className="font-semibold underline">
+              Ir a Mis documentos
+            </a>
+          </p>
+        )}
         <EditorCotizacion
+          bloqueo={vencido ? { nombreCorto: vencido.nombre_corto } : null}
           lineas={lineas}
           cabecera={{
             proveedor: perfil.negocio,

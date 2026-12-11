@@ -201,7 +201,7 @@ function EstadoDocumentos({ habil, vencido }: { habil: boolean; vencido: Documen
       </div>
       <p className="mt-1.5 text-subhead text-label-2">
         {vencido
-          ? `Tu ${vencido.nombre_corto} ${textoDias(vencido.diasRestantes).toLowerCase()}.`
+          ? `Tu ${vencido.nombre_corto} ${textoDias(vencido.diasRestantes ?? 0).toLowerCase()}.`
           : "Tus papeles están al día."}
       </p>
       <Link

@@ -83,7 +83,7 @@ export interface Documento {
   nombre_corto: string; // "certificado F30"
   para_que_sirve: string;
   donde_se_renueva: string;
-  vence: string; // ISO
-  diasRestantes: number;
-  estado: "vigente" | "por_vencer" | "vencido";
+  vence: string | null; // ISO; null = falta la fecha
+  diasRestantes: number | null;
+  estado: "vigente" | "por_vencer" | "vencido" | "sin_fecha";
 }

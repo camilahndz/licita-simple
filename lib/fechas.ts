@@ -3,9 +3,9 @@
 
 const TZ = "America/Santiago";
 
-function partesHoy(): { y: number; m: number; d: number } {
+function partesHoy(hoy: Date = new Date()): { y: number; m: number; d: number } {
   const f = new Intl.DateTimeFormat("en-CA", { timeZone: TZ, year: "numeric", month: "2-digit", day: "2-digit" });
-  const [y, m, d] = f.format(new Date()).split("-").map(Number);
+  const [y, m, d] = f.format(hoy).split("-").map(Number);
   return { y, m, d };
 }
 
@@ -19,8 +19,8 @@ export function fechaLocalEnDias(n: number, hora = "15:00") {
 }
 
 /** Días de calendario desde hoy hasta la fecha (0 = hoy, negativo = ya pasó). */
-export function diasHasta(fechaLocal: string) {
-  const { y, m, d } = partesHoy();
+export function diasHasta(fechaLocal: string, hoy: Date = new Date()) {
+  const { y, m, d } = partesHoy(hoy);
   const [fy, fm, fd] = fechaLocal.slice(0, 10).split("-").map(Number);
   return Math.round((Date.UTC(fy, fm - 1, fd) - Date.UTC(y, m - 1, d)) / 86_400_000);
 }

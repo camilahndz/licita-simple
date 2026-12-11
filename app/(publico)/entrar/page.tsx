@@ -1,12 +1,16 @@
 import { ArrowRight, ChevronLeft, FlaskConical, Radar } from "lucide-react";
 import Link from "next/link";
 import { redirect } from "next/navigation";
+import { EntrarCorreo } from "@/components/entrar-correo";
 import { haySesion, perfilGuardado } from "@/lib/perfil";
+import { supabaseConfigurado } from "@/lib/supabase/config";
 
 export const metadata = { title: "Entrar · Licita Simple" };
 
-export default async function Entrar() {
+export default async function Entrar({ searchParams }: { searchParams: Promise<{ error?: string }> }) {
   if (await haySesion()) redirect((await perfilGuardado()) ? "/hoy" : "/empezar");
+  const { error } = await searchParams;
+  const conCorreo = supabaseConfigurado();
 
   return (
     <main className="grid min-h-dvh lg:grid-cols-[1.1fr_1fr]">
@@ -36,17 +40,31 @@ export default async function Entrar() {
           <h1 className="mt-6 text-large-title font-bold">Entra a Licita Simple</h1>
           <p className="mt-2 text-body text-label-2">Mira las compras de hoy de tu rubro y arma tu primera cotización.</p>
 
+          {error === "enlace" && (
+            <p className="mt-6 rounded-2xl bg-bad-soft px-4 py-3 text-subhead text-bad-ink" role="alert">
+              El enlace ya no sirve (vence a la hora o ya se usó). Pide uno nuevo.
+            </p>
+          )}
+
+          {conCorreo && <EntrarCorreo />}
+
           <a
             href="/api/sesion?accion=entrar"
-            className="group mt-10 flex min-h-[52px] items-center justify-center gap-2 rounded-full bg-tint text-headline font-semibold text-white transition-[transform,opacity] duration-150 hover:opacity-90 active:scale-[0.98]"
+            className={
+              conCorreo
+                ? "group mt-4 flex min-h-[52px] items-center justify-center gap-2 rounded-full bg-fill text-headline font-semibold text-tint transition-[transform,opacity] duration-150 hover:opacity-90 active:scale-[0.98]"
+                : "group mt-10 flex min-h-[52px] items-center justify-center gap-2 rounded-full bg-tint text-headline font-semibold text-white transition-[transform,opacity] duration-150 hover:opacity-90 active:scale-[0.98]"
+            }
           >
-            Entrar a la demo
+            Probar sin cuenta
             <ArrowRight className="size-5 transition-transform duration-200 group-hover:translate-x-0.5" aria-hidden />
           </a>
 
           <p className="mt-5 flex items-start gap-2 rounded-2xl bg-fill px-4 py-3 text-subhead text-label-2">
             <FlaskConical className="mt-0.5 size-4 shrink-0" aria-hidden />
-            Es un prototipo: no te pedimos correo ni contraseña.
+            {conCorreo
+              ? "Con tu correo guardamos tu negocio y tus documentos, y te avisamos por Telegram. Sin cuenta ves datos de ejemplo."
+              : "Es un prototipo: no te pedimos correo ni contraseña."}
           </p>
         </div>
       </div>

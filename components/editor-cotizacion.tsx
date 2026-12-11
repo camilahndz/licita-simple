@@ -1,6 +1,7 @@
 "use client";
 
-import { Download, Loader2 } from "lucide-react";
+import { Download, Loader2, Lock } from "lucide-react";
+import Link from "next/link";
 import { useMemo, useState } from "react";
 import { Input } from "@/components/ui/input";
 import { Switch } from "@/components/ui/switch";
@@ -22,9 +23,12 @@ export interface LineaEditable {
 export function EditorCotizacion({
   lineas: iniciales,
   cabecera,
+  bloqueo = null,
 }: {
   lineas: LineaEditable[];
   cabecera: Omit<DatosPdf, "lineas" | "validezDias" | "entregaDias" | "notas">;
+  /** Documento vencido que impide cotizar (SMART c del anteproyecto). null = se puede descargar. */
+  bloqueo?: { nombreCorto: string } | null;
 }) {
   const [lineas, setLineas] = useState(iniciales.map((l) => ({ ...l, incluir: true })));
   const [validez, setValidez] = useState(30);
@@ -39,6 +43,7 @@ export function EditorCotizacion({
     setLineas((ls) => ls.map((l) => (l.id === id ? { ...l, ...cambio } : l)));
 
   async function descargar() {
+    if (bloqueo) return;
     setGenerando(true);
     try {
       const [{ pdf }, { CotizacionPdf }] = await Promise.all([import("@react-pdf/renderer"), import("./cotizacion-pdf")]);
@@ -63,7 +68,15 @@ export function EditorCotizacion({
     }
   }
 
-  const boton = (
+  const boton = bloqueo ? (
+    <Link
+      href="/documentos"
+      className="flex min-h-[52px] w-full items-center justify-center gap-2 rounded-full bg-bad-soft px-4 text-headline font-semibold text-bad-ink transition-opacity duration-150 hover:opacity-90"
+    >
+      <Lock className="size-5 shrink-0" aria-hidden />
+      Renueva el {bloqueo.nombreCorto} antes de cotizar
+    </Link>
+  ) : (
     <button
       type="button"
       onClick={descargar}

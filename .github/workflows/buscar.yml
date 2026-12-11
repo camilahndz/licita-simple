@@ -1,0 +1,23 @@
+name: Buscar compras
+on:
+  schedule:
+    - cron: "0 */6 * * *"   # cada 6 horas (UTC)
+    - cron: "0 12 * * *"    # 09:00 Chile, recordatorios y documentos
+  workflow_dispatch: {}
+jobs:
+  buscar:
+    if: github.event.schedule != '0 12 * * *'
+    runs-on: ubuntu-latest
+    steps:
+      - name: Tres tandas de búsqueda
+        run: |
+          for t in 1 2 3; do
+            curl -fsS -m 300 -H "Authorization: Bearer ${{ secrets.CRON_SECRET }}" "${{ secrets.APP_URL }}/api/cron/buscar?tanda=$t&origen=github"
+            echo
+            sleep 20
+          done
+  recordatorios:
+    if: github.event.schedule == '0 12 * * *' || github.event_name == 'workflow_dispatch'
+    runs-on: ubuntu-latest
+    steps:
+      - run: curl -fsS -m 300 -H "Authorization: Bearer ${{ secrets.CRON_SECRET }}" "${{ secrets.APP_URL }}/api/cron/recordatorios"

@@ -2,8 +2,10 @@ import "server-only";
 import { readFile } from "node:fs/promises";
 import path from "node:path";
 import Papa from "papaparse";
+import { estadoDocumento } from "./estado-documento";
 import { diasHasta, fechaLocalEnDias } from "./fechas";
 import { mapearDetalle, type DetalleApi } from "./mapeo";
+import { clienteServidor, usuarioActual } from "./supabase/servidor";
 import { RUBROS, type Rubro } from "./rubros";
 import type { Compra, Documento, PrecioReferencia, Producto } from "./tipos";
 
@@ -44,24 +46,73 @@ export async function cargarComprasDemo(rubro: Rubro = RUBROS.ferreteria): Promi
   );
 }
 
-const POR_VENCER_DIAS = 15;
+/** Lo fijo de cada documento (qué es y dónde se renueva), sin fechas. */
+export type DocCatalogo = Omit<Documento, "vence" | "diasRestantes" | "estado">;
 
-export async function cargarDocumentos(): Promise<{ proveedor: { razon_social: string; rut: string }; documentos: Documento[] }> {
-  const j = await leerJson<{
-    proveedor: { razon_social: string; rut: string };
-    documentos: (Omit<Documento, "vence" | "diasRestantes" | "estado"> & { vence_en_dias: number })[];
-  }>("documentos_demo.json");
+type DocDemo = DocCatalogo & { vence_en_dias: number };
+type ArchivoDocumentos = { proveedor: { razon_social: string; rut: string }; documentos: DocDemo[] };
+
+/** Catálogo de documentos (los mismos id que la tabla "documentos" de Supabase). */
+export async function catalogoDocumentos(): Promise<DocCatalogo[]> {
+  const j = await leerJson<ArchivoDocumentos>("documentos_demo.json");
+  return j.documentos.map(({ vence_en_dias: _, ...d }) => d);
+}
+
+/** Junta el catálogo con las fechas que cargó el usuario. Sin fecha → "sin_fecha". Función pura. */
+export function combinarDocumentos(
+  catalogo: DocCatalogo[],
+  fechas: { doc_id: string; vence: string | null }[],
+  hoy: Date = new Date(),
+): Documento[] {
+  const porId = new Map(fechas.map((f) => [f.doc_id, f.vence]));
+  return catalogo.map((d) => {
+    const fecha = porId.get(d.id) || null;
+    const vence = fecha ? `${fecha.slice(0, 10)}T23:59:00` : null;
+    const diasRestantes = vence ? diasHasta(vence, hoy) : null;
+    return { ...d, vence, diasRestantes, estado: estadoDocumento(diasRestantes) };
+  });
+}
+
+/** Valida lo que manda la pantalla al guardar una fecha. null si algo no cuadra. */
+export function leerFechaDocumento(cuerpo: unknown, idsValidos: string[]): { doc_id: string; vence: string | null } | null {
+  if (!cuerpo || typeof cuerpo !== "object") return null;
+  const { doc_id, vence } = cuerpo as { doc_id?: unknown; vence?: unknown };
+  if (typeof doc_id !== "string" || !idsValidos.includes(doc_id)) return null;
+  if (vence === null) return { doc_id, vence: null };
+  if (typeof vence !== "string" || !/^\d{4}-\d{2}-\d{2}$/.test(vence)) return null;
+  const [y, m, d] = vence.split("-").map(Number);
+  const f = new Date(Date.UTC(y, m - 1, d));
+  if (f.getUTCFullYear() !== y || f.getUTCMonth() !== m - 1 || f.getUTCDate() !== d) return null; // 31 de febrero, etc.
+  return { doc_id, vence };
+}
+
+/**
+ * Documentos para mostrar. Con cuenta: las fechas guardadas por el usuario en Supabase.
+ * Sin cuenta (demo): fechas de ejemplo calculadas desde hoy.
+ */
+export async function cargarDocumentos(): Promise<{
+  proveedor: { razon_social: string; rut: string };
+  documentos: Documento[];
+  conCuenta: boolean;
+}> {
+  const j = await leerJson<ArchivoDocumentos>("documentos_demo.json");
+  const usuario = await usuarioActual();
+  if (usuario) {
+    const { data } = await (await clienteServidor()).from("documentos").select("doc_id, vence").eq("user_id", usuario.id);
+    const catalogo = j.documentos.map(({ vence_en_dias: _, ...d }) => d);
+    return { proveedor: j.proveedor, documentos: combinarDocumentos(catalogo, data ?? []), conCuenta: true };
+  }
   const documentos = j.documentos.map(({ vence_en_dias, ...d }) => {
     const vence = fechaLocalEnDias(vence_en_dias, "23:59");
     const diasRestantes = diasHasta(vence);
-    const estado: Documento["estado"] = diasRestantes < 0 ? "vencido" : diasRestantes <= POR_VENCER_DIAS ? "por_vencer" : "vigente";
-    return { ...d, vence, diasRestantes, estado };
+    return { ...d, vence, diasRestantes, estado: estadoDocumento(diasRestantes) };
   });
-  return { proveedor: j.proveedor, documentos };
+  return { proveedor: j.proveedor, documentos, conCuenta: false };
 }
 
 export function resumenHabilidad(documentos: Documento[]) {
   const vencidos = documentos.filter((d) => d.estado === "vencido");
   const porVencer = documentos.filter((d) => d.estado === "por_vencer");
-  return { habil: vencidos.length === 0, vencidos, porVencer };
+  const sinFecha = documentos.filter((d) => d.estado === "sin_fecha");
+  return { habil: vencidos.length === 0, vencidos, porVencer, sinFecha };
 }

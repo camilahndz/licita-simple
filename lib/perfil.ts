@@ -1,9 +1,11 @@
 import "server-only";
 import { cookies } from "next/headers";
 import { esRubro, RUBROS, TODAS_LAS_COMUNAS, type Rubro, type RubroId } from "./rubros";
+import { clienteServidor, usuarioActual } from "./supabase/servidor";
 
-// Sesión y perfil de la demo. No hay contraseñas: es un prototipo.
-// "sesion" = entró a la demo; "perfil" = negocio, rubro y comunas elegidos en "Empezar".
+// Sesión y perfil. Dos caminos:
+// - Con cuenta (enlace al correo de Supabase): el perfil vive en la tabla "perfiles".
+// - "Probar sin cuenta": cookie "sesion=demo" y el perfil en la cookie "perfil", como siempre.
 
 export interface Perfil {
   negocio: string;
@@ -32,12 +34,32 @@ export function leerPerfil(valor: string | undefined): Perfil | null {
 }
 
 export async function haySesion() {
-  return (await cookies()).get(COOKIE_SESION)?.value === "demo";
+  if ((await cookies()).get(COOKIE_SESION)?.value === "demo") return true;
+  return (await usuarioActual()) !== null;
 }
 
 /** Perfil guardado, o null si todavía no pasa por "Empezar". */
-export async function perfilGuardado() {
+export async function perfilGuardado(): Promise<Perfil | null> {
+  const usuario = await usuarioActual();
+  if (usuario) {
+    const { data } = await (await clienteServidor())
+      .from("perfiles")
+      .select("negocio, rubro, comunas")
+      .eq("user_id", usuario.id)
+      .maybeSingle();
+    return data ? leerPerfil(JSON.stringify(data)) : null;
+  }
   return leerPerfil((await cookies()).get(COOKIE_PERFIL)?.value);
+}
+
+/** Guarda el perfil en Supabase si hay cuenta. Devuelve false si no hay usuario o falló. */
+export async function guardarPerfilUsuario(perfil: Perfil): Promise<boolean> {
+  const usuario = await usuarioActual();
+  if (!usuario) return false;
+  const { error } = await (await clienteServidor())
+    .from("perfiles")
+    .upsert({ user_id: usuario.id, negocio: perfil.negocio, rubro: perfil.rubro, comunas: perfil.comunas }, { onConflict: "user_id" });
+  return !error;
 }
 
 /** Perfil para mostrar: el guardado o el de ejemplo (ferretería). */
