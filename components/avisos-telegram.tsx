@@ -19,7 +19,7 @@ export function PruebaTelegram() {
         type="button"
         onClick={probar}
         disabled={estado.tipo === "enviando"}
-        className="min-h-11 rounded-full bg-fill px-4 text-body font-medium text-tint transition-opacity hover:opacity-80 disabled:opacity-50"
+        className="min-h-11 rounded-lg bg-fill px-4 text-body font-medium text-tint transition-opacity hover:opacity-80 disabled:opacity-50"
       >
         {estado.tipo === "enviando" ? "Enviando…" : "Enviarme un mensaje de prueba"}
       </button>

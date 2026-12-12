@@ -63,7 +63,7 @@ export function EntrarCorreo() {
       <button
         type="submit"
         disabled={estado.tipo === "enviando"}
-        className="flex min-h-[52px] items-center justify-center gap-2 rounded-full bg-tint text-headline font-semibold text-white transition-[transform,opacity] duration-150 hover:opacity-90 active:scale-[0.98] disabled:opacity-60"
+        className="flex min-h-[52px] items-center justify-center gap-2 rounded-xl bg-tint text-headline font-semibold text-white transition-[transform,opacity] duration-150 hover:opacity-90 active:scale-[0.98] disabled:opacity-60"
       >
         <Mail className="size-5" aria-hidden />
         {estado.tipo === "enviando" ? "Enviando enlace…" : "Entrar con mi correo"}

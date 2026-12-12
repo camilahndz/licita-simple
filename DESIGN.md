@@ -1,6 +1,6 @@
 # Design system — Licita Simple
 
-Estilo: Apple (iOS 26 en celular; iPadOS/macOS en computador), fijado por la usuaria. Modo: Operate. Es web: funciona en celular y en computador. Fuente de verdad de los tokens: `app/globals.css`.
+Estilo: **sobrio y claro** (opción A, elegido por Camila 2026-12-11; antes era estilo Apple). Letra Geist en toda la app, azul marino #0B1B2B + azul de acción #0B5CD6, bordes finos de 1 px en vez de sombras, radios 16/14/10 px, botones principales rectangulares redondeados (no píldora), barra lateral plana con borde. Los tokens nuevos están en `app/globals.css`; la tabla de abajo es la paleta anterior y queda como referencia histórica. Modo: Operate. Es web: funciona en celular y en computador. Fuente de verdad de los tokens: `app/globals.css`.
 
 ## Principios
 - Se siente nativa de iPhone: fondo agrupado, listas insetas, título grande que colapsa, barra de pestañas flotante de vidrio.

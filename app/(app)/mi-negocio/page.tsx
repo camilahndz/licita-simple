@@ -89,7 +89,7 @@ export default async function MiNegocio() {
                       {telegram === "por_conectar" ? (
                         <a
                           href="/api/telegram/conectar"
-                          className="mt-3 inline-flex min-h-11 items-center gap-2 rounded-full bg-tint px-5 text-headline font-semibold text-white hover:opacity-90"
+                          className="mt-3 inline-flex min-h-11 items-center gap-2 rounded-lg bg-tint px-5 text-headline font-semibold text-white hover:opacity-90"
                         >
                           <Send className="size-4" aria-hidden />
                           Conectar Telegram

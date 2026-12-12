@@ -1,4 +1,4 @@
-import { ChevronRight, Lock } from "lucide-react";
+import { ChevronRight } from "lucide-react";
 import Link from "next/link";
 import { queNecesita, REGLA } from "@/lib/analisis";
 import { cuandoCierra } from "@/lib/fechas";
@@ -30,7 +30,7 @@ const href = (a: Analisis) => `/compra/${encodeURIComponent(a.compra.codigo)}`;
  * La mejor compra del día. Lo primero que se lee es la decisión:
  * quién compra, cuánto podrías vender y cuánto de lo pedido tienes.
  */
-export function TarjetaDestacada({ a, bloqueo }: { a: Analisis; bloqueo: string | null }) {
+export function TarjetaDestacada({ a }: { a: Analisis }) {
   const foto = fotoDe(a.compra);
   const quien = nombreCorto(a.compra.organismo, a.compra.comuna);
   return (
@@ -69,14 +69,6 @@ export function TarjetaDestacada({ a, bloqueo }: { a: Analisis; bloqueo: string 
             <p className="text-footnote text-label-2">productos</p>
           </div>
         </div>
-
-
-        {bloqueo && (
-          <p className="mt-3 flex items-start gap-2 rounded-xl bg-bad-soft px-3 py-2.5 text-subhead font-medium text-bad-ink lg:hidden">
-            <Lock className="mt-0.5 size-4 shrink-0" strokeWidth={2.4} aria-hidden />
-            {bloqueo}
-          </p>
-        )}
 
         {a.compra.fuente === "demo" && <DatoEjemplo className="mt-4" />}
       </div>

@@ -73,7 +73,7 @@ export function EditorCotizacion({
   const boton = bloqueo ? (
     <Link
       href="/documentos"
-      className="flex min-h-[52px] w-full items-center justify-center gap-2 rounded-full bg-bad-soft px-4 text-headline font-semibold text-bad-ink transition-opacity duration-150 hover:opacity-90"
+      className="flex min-h-[52px] w-full items-center justify-center gap-2 rounded-xl bg-bad-soft px-4 text-headline font-semibold text-bad-ink transition-opacity duration-150 hover:opacity-90"
     >
       <Lock className="size-5 shrink-0" aria-hidden />
       Renueva el {bloqueo.nombreCorto} antes de cotizar
@@ -83,7 +83,7 @@ export function EditorCotizacion({
       type="button"
       onClick={descargar}
       disabled={generando || neto === 0}
-      className="flex min-h-[52px] w-full items-center justify-center gap-2 rounded-full bg-tint text-headline font-semibold text-white transition-[transform,opacity] duration-150 hover:opacity-90 active:scale-[0.98] disabled:opacity-50"
+      className="flex min-h-[52px] w-full items-center justify-center gap-2 rounded-xl bg-tint text-headline font-semibold text-white transition-[transform,opacity] duration-150 hover:opacity-90 active:scale-[0.98] disabled:opacity-50"
     >
       {generando ? <Loader2 className="size-5 animate-spin" aria-hidden /> : <Download className="size-5" aria-hidden />}
       {generando ? "Preparando PDF…" : "Descargar en PDF"}

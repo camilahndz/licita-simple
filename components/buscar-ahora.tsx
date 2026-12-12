@@ -115,7 +115,7 @@ export function BuscarAhora({ texto = "Buscar compras nuevas" }: { texto?: strin
   const buscando = inicio !== null;
   return (
     <div>
-      <Button onClick={buscar} disabled={buscando} className="h-12 w-full rounded-full text-headline font-semibold">
+      <Button onClick={buscar} disabled={buscando} className="h-12 w-full rounded-xl text-headline font-semibold">
         {buscando ? <Loader2 className="size-5 animate-spin" aria-hidden /> : <RefreshCw className="size-5" aria-hidden />}
         {buscando ? (avance ? `Revisando… ${avance.revisadas} de ${avance.total}` : "Revisando compras…") : texto}
       </Button>

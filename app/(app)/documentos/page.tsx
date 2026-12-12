@@ -68,7 +68,7 @@ export default async function Documentos() {
           {!habil && (
             <a
               href={`#${vencidos[0].id}`}
-              className="mt-4 inline-flex min-h-11 items-center rounded-full bg-bad px-5 text-headline font-semibold text-white"
+              className="mt-4 inline-flex min-h-11 items-center rounded-lg bg-bad px-5 text-headline font-semibold text-white"
             >
               Cómo renovarlo
             </a>

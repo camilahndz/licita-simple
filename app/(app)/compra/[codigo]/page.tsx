@@ -32,7 +32,7 @@ export default async function DetalleCompra({ params }: PageProps<"/compra/[codi
       <Link
         href={`/cotizacion/${encodeURIComponent(c.codigo)}`}
         className={cn(
-          "flex min-h-[52px] items-center justify-center gap-2 rounded-full bg-tint px-6 text-headline font-semibold text-white transition-[transform,opacity] duration-150 hover:opacity-90 active:scale-[0.98]",
+          "flex min-h-[52px] items-center justify-center gap-2 rounded-xl bg-tint px-6 text-headline font-semibold text-white transition-[transform,opacity] duration-150 hover:opacity-90 active:scale-[0.98]",
           a.cubiertos === 0 && "pointer-events-none opacity-40",
         )}
         aria-disabled={a.cubiertos === 0}

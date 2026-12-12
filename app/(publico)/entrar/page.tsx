@@ -58,7 +58,7 @@ export default async function Entrar({ searchParams }: { searchParams: Promise<{
             // Sin Supabase no hay cuentas: la única forma de entrar es la demo.
             <a
               href="/api/sesion?accion=entrar"
-              className="group mt-10 flex min-h-[52px] items-center justify-center gap-2 rounded-full bg-tint text-headline font-semibold text-white transition-[transform,opacity] duration-150 hover:opacity-90 active:scale-[0.98]"
+              className="group mt-10 flex min-h-[52px] items-center justify-center gap-2 rounded-xl bg-tint text-headline font-semibold text-white transition-[transform,opacity] duration-150 hover:opacity-90 active:scale-[0.98]"
             >
               Entrar
               <ArrowRight className="size-5 transition-transform duration-200 group-hover:translate-x-0.5" aria-hidden />

@@ -17,9 +17,12 @@ export function BarraLateral({ habil, negocio }: { habil: boolean; negocio: stri
   const enCompra = path.startsWith("/compra/") || path.startsWith("/cotizacion/");
 
   return (
-    <aside className="no-print sticky top-0 hidden h-dvh w-[296px] shrink-0 p-3 lg:block">
-      <div className="vidrio-liquido flex h-full flex-col rounded-[28px] px-4 py-6">
-      <div className="px-3.5">
+    <aside className="no-print sticky top-0 hidden h-dvh w-[264px] shrink-0 border-r border-separator bg-card lg:block">
+      <div className="flex h-full flex-col px-3 py-5">
+      <div className="flex items-center gap-2.5 px-3">
+        <span className="grid size-7 shrink-0 place-items-center rounded-md bg-label text-[11px] font-bold text-grouped" aria-hidden>
+          LS
+        </span>
         <div className="leading-tight">
           <p className="text-headline font-semibold tracking-[-0.01em]">Licita Simple</p>
           <p className="truncate text-footnote text-label-2">{negocio}</p>
@@ -36,8 +39,8 @@ export function BarraLateral({ habil, negocio }: { habil: boolean; negocio: stri
                   href={href}
                   aria-current={activo ? "page" : undefined}
                   className={cn(
-                    "flex min-h-11 items-center gap-3 rounded-xl px-3.5 text-body transition-[background-color,color,box-shadow] duration-200",
-                    activo ? "bg-fill font-semibold text-label" : "text-label hover:bg-[var(--hover-vidrio)]",
+                    "flex min-h-11 items-center gap-3 rounded-lg px-3 text-subhead transition-[background-color,color,box-shadow] duration-200",
+                    activo ? "bg-fill font-semibold text-label" : "text-label-2 hover:bg-fill hover:text-label",
                   )}
                 >
                   <Icono className={cn("size-5", activo ? "text-tint" : "text-label-2")} strokeWidth={2} aria-hidden />

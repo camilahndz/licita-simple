@@ -1,4 +1,4 @@
-import { AlertTriangle, CheckCircle2, ChevronRight, Radar } from "lucide-react";
+import { AlertTriangle, CheckCircle2, ChevronRight } from "lucide-react";
 import Link from "next/link";
 import { BuscarAhora } from "@/components/buscar-ahora";
 import { FilaCompra, TarjetaDestacada } from "@/components/tarjetas-compra";
@@ -31,7 +31,6 @@ export default async function Hoy({ searchParams }: PageProps<"/hoy">) {
   const muyBuenas = lista.filter((a) => a.etiqueta === "muy_buena");
   const buenas = lista.filter((a) => a.etiqueta === "buena");
   const calma = lista.filter((a) => a.etiqueta === "con_calma");
-  const bloqueo = vencido ? `Primero renueva tu ${vencido.nombre_corto}: sin eso no puedes postular.` : null;
   const enVivo = datos.vista === "vivo";
   // En vivo y sin compras de tu rubro: la explicación va al centro (no en la columna lateral).
   const vivoSinCompras = enVivo && !datos.analisis.length && datos.fueraDeComunas === 0;
@@ -60,7 +59,7 @@ export default async function Hoy({ searchParams }: PageProps<"/hoy">) {
           {enVivo && !vivoSinCompras && <PanelEnVivo datos={datos} className="lg:hidden" />}
           {vivoSinCompras && <EstadoEnVivo datos={datos} rubro={perfil.datosRubro.nombre} />}
           <Urgentes lista={urgentes} />
-          {destacada && <TarjetaDestacada a={destacada} bloqueo={bloqueo} />}
+          {destacada && <TarjetaDestacada a={destacada} />}
           <Seccion titulo="Otras muy buenas" lista={muyBuenas} />
           <Seccion titulo="Buenas" nota="Les falta algo para ser muy buenas." lista={buenas} />
           <Seccion titulo="Con calma" nota="Tienes pocos de los productos que piden." lista={calma} />
@@ -205,7 +204,7 @@ function EstadoDocumentos({ habil, vencido }: { habil: boolean; vencido: Documen
       <Link
         href={vencido ? `/documentos#${vencido.id}` : "/documentos"}
         className={cn(
-          "mt-4 inline-flex min-h-11 items-center rounded-full px-5 text-subhead font-medium transition-colors duration-200",
+          "mt-4 inline-flex min-h-11 items-center rounded-lg px-5 text-subhead font-medium transition-colors duration-200",
           habil ? "bg-fill text-tint hover:bg-fill-strong" : "bg-tint text-white hover:bg-[color-mix(in_srgb,var(--tint)_86%,black)]",
         )}
       >
@@ -220,10 +219,7 @@ function PanelEnVivo({ datos, className }: { datos: ComprasDelDia; className?: s
   const cuando = datos.actualizado ? fechaBusqueda(datos.actualizado) : null;
   return (
     <section className={cn("rounded-card bg-card p-5", className)}>
-      <div className="flex items-center gap-3">
-        <span className="grid size-10 shrink-0 place-items-center rounded-[11px] bg-tint text-white">
-          <Radar className="size-[22px]" aria-hidden />
-        </span>
+      <div>
         <div>
           <p className="text-headline font-semibold">Compras reales</p>
           <p className="text-subhead text-label-2">{cuando ? `Buscamos por última vez el ${cuando}` : "Todavía no hemos buscado"}</p>
@@ -277,12 +273,7 @@ function EstadoEnVivo({ datos, rubro }: { datos: ComprasDelDia; rubro: string })
       (r.pendientes > 0 ? ` Faltan ${n(r.pendientes)}: sigue buscando para revisarlas.` : " Cada mañana volvemos a buscar solos.");
   return (
     <section className="rounded-card bg-card p-6 shadow-[var(--card-shadow)] lg:p-8">
-      <div className="flex items-center gap-3">
-        <span className="grid size-10 shrink-0 place-items-center rounded-[11px] bg-tint text-white">
-          <Radar className="size-[22px]" aria-hidden />
-        </span>
-        <h2 className="text-title-3 font-semibold">{titulo}</h2>
-      </div>
+      <h2 className="text-title-3 font-semibold">{titulo}</h2>
       <p className="mt-3 text-body text-label-2">{texto}</p>
       {datos.actualizado && <p className="mt-2 text-subhead text-label-2">Última búsqueda: {fechaBusqueda(datos.actualizado)}.</p>}
       {datos.aviso && <p className="mt-3 text-subhead font-medium text-warn-ink">{datos.aviso}</p>}

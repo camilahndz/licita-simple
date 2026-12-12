@@ -5,44 +5,44 @@
 @custom-variant dark (&:is(.dark *));
 
 /* ============================================================
-   Licita Simple — sistema visual estilo iOS 26
-   Colores semánticos del sistema (como en el iPhone), ajustados
-   para contraste AA en texto. Modo oscuro automático.
+   Licita Simple — sistema visual "sobrio y claro" (opción A)
+   Azul marino + un azul de acción, bordes finos en vez de sombras,
+   radios contenidos. Contraste AA. Modo oscuro automático.
    ============================================================ */
 
 :root {
-  --bg-grouped: #f2f2f7;
+  --bg-grouped: #f7f8fa;
   --bg-card: #ffffff;
-  --bg-fill: #f2f2f7;
-  --bg-fill-strong: #e5e5ea;
+  --bg-fill: #f1f3f6;
+  --bg-fill-strong: #e6e9ee;
 
-  --label: #000000;
-  --label-2: #6c6c70;
-  --label-3: #8e8e93;
-  --separator: rgb(60 60 67 / 0.16);
+  --label: #0b1b2b;
+  --label-2: #536170;
+  --label-3: #7a8796;
+  --separator: #e6e9ee;
 
-  --tint: #0066cc; /* AA sobre blanco y sobre el gris agrupado */
-  --tint-soft: rgb(0 102 204 / 0.1);
+  --tint: #0b5cd6; /* AA sobre blanco y sobre el gris de fondo */
+  --tint-soft: rgb(11 92 214 / 0.09);
 
-  --green: #34c759;
-  --green-ink: #1f7a36;
-  --green-soft: rgb(52 199 89 / 0.14);
-  --orange: #ff9500;
-  --orange-ink: #b25000;
-  --orange-soft: rgb(255 149 0 / 0.14);
-  --red: #ff3b30;
-  --red-ink: #c4000f;
-  --red-soft: rgb(255 59 48 / 0.12);
-  --gray-soft: rgb(120 120 128 / 0.14);
+  --green: #1f9d55;
+  --green-ink: #17753f;
+  --green-soft: rgb(31 157 85 / 0.12);
+  --orange: #f59e0b;
+  --orange-ink: #a75a00;
+  --orange-soft: rgb(245 158 11 / 0.14);
+  --red: #e5484d;
+  --red-ink: #b42318;
+  --red-soft: rgb(229 72 77 / 0.1);
+  --gray-soft: rgb(83 97 112 / 0.1);
 
-  --glass-bg: rgb(255 255 255 / 0.66);
+  --glass-bg: rgb(255 255 255 / 0.8);
   --glass-edge: rgb(255 255 255 / 0.7);
-  --glass-shadow: 0 10px 30px -8px rgb(0 0 0 / 0.18), 0 2px 6px rgb(0 0 0 / 0.06);
-  --card-shadow: 0 1px 2px rgb(0 0 0 / 0.04), 0 8px 24px -12px rgb(0 0 0 / 0.12);
+  --glass-shadow: 0 10px 30px -10px rgb(11 27 43 / 0.2), 0 0 0 1px #e6e9ee;
+  --card-shadow: 0 0 0 1px #e6e9ee, 0 1px 2px rgb(11 27 43 / 0.04);
 
-  --r-card: 26px;
-  --r-group: 20px;
-  --r-thumb: 12px;
+  --r-card: 16px;
+  --r-group: 14px;
+  --r-thumb: 10px;
 
   /* shadcn/ui usa estos nombres: los apuntamos al sistema iOS */
   --background: var(--bg-grouped);
@@ -68,40 +68,40 @@
 
 @media (prefers-color-scheme: dark) {
   :root {
-    --bg-grouped: #000000;
-    --bg-card: #1c1c1e;
-    --bg-fill: #2c2c2e;
-    --bg-fill-strong: #3a3a3c;
+    --bg-grouped: #0b0d10;
+    --bg-card: #15181d;
+    --bg-fill: #1d2127;
+    --bg-fill-strong: #262b33;
 
-    --label: #ffffff;
-    --label-2: #aeaeb2;
-    --label-3: #8e8e93;
-    --separator: rgb(84 84 88 / 0.55);
+    --label: #f2f4f7;
+    --label-2: #9aa5b1;
+    --label-3: #6b7684;
+    --separator: rgb(255 255 255 / 0.08);
 
-    --tint: #0a84ff;
-    --tint-soft: rgb(10 132 255 / 0.18);
+    --tint: #3b82f6;
+    --tint-soft: rgb(59 130 246 / 0.16);
 
-    --green: #30d158;
-    --green-ink: #30d158;
-    --green-soft: rgb(48 209 88 / 0.18);
-    --orange: #ff9f0a;
-    --orange-ink: #ffb340;
-    --orange-soft: rgb(255 159 10 / 0.18);
-    --red: #ff453a;
-    --red-ink: #ff6961;
-    --red-soft: rgb(255 69 58 / 0.18);
-    --gray-soft: rgb(120 120 128 / 0.28);
+    --green: #34c38f;
+    --green-ink: #4ade80;
+    --green-soft: rgb(52 195 143 / 0.16);
+    --orange: #f5a524;
+    --orange-ink: #fbbf24;
+    --orange-soft: rgb(245 165 36 / 0.16);
+    --red: #f2555a;
+    --red-ink: #ff7b7f;
+    --red-soft: rgb(242 85 90 / 0.16);
+    --gray-soft: rgb(154 165 177 / 0.16);
 
-    --glass-bg: rgb(36 36 38 / 0.62);
-    --glass-edge: rgb(255 255 255 / 0.12);
-    --glass-shadow: 0 10px 30px -8px rgb(0 0 0 / 0.6);
-    --card-shadow: none;
+    --glass-bg: rgb(21 24 29 / 0.82);
+    --glass-edge: rgb(255 255 255 / 0.08);
+    --glass-shadow: 0 10px 30px -8px rgb(0 0 0 / 0.6), 0 0 0 1px rgb(255 255 255 / 0.06);
+    --card-shadow: 0 0 0 1px rgb(255 255 255 / 0.06);
   }
 }
 
 @theme inline {
-  /* San Francisco en Apple; Inter (autoalojada) en Windows/Android: la más parecida a SF */
-  --font-sans: -apple-system, BlinkMacSystemFont, "SF Pro Text", var(--font-inter), "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  /* Geist en todos los equipos (misma letra que la portada) */
+  --font-sans: var(--font-geist), "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
   --font-heading: var(--font-sans);
 
   --color-grouped: var(--bg-grouped);

@@ -231,7 +231,7 @@ export function Onboarding({
           <button
             type="button"
             onClick={() => setPaso(paso - 1)}
-            className="flex min-h-[52px] items-center gap-1 rounded-full px-4 text-headline font-medium text-tint hover:bg-tint-soft"
+            className="flex min-h-[52px] items-center gap-1 rounded-xl px-4 text-headline font-medium text-tint hover:bg-tint-soft"
           >
             <ChevronLeft className="size-5" strokeWidth={2.4} aria-hidden />
             Atrás
@@ -241,7 +241,7 @@ export function Onboarding({
           type="button"
           disabled={!puedeSeguir || guardando}
           onClick={() => (paso < PASOS.length - 1 ? setPaso(paso + 1) : terminar())}
-          className="ml-auto flex min-h-[52px] flex-1 items-center justify-center gap-2 rounded-full bg-tint px-6 text-headline font-semibold text-white transition-[transform,opacity] duration-150 hover:opacity-90 active:scale-[0.98] disabled:opacity-40 sm:flex-none sm:px-8"
+          className="ml-auto flex min-h-[52px] flex-1 items-center justify-center gap-2 rounded-xl bg-tint px-6 text-headline font-semibold text-white transition-[transform,opacity] duration-150 hover:opacity-90 active:scale-[0.98] disabled:opacity-40 sm:flex-none sm:px-8"
         >
           {guardando ? <Loader2 className="size-5 animate-spin" aria-hidden /> : null}
           {paso < PASOS.length - 1 ? "Seguir" : "Ver las compras de hoy"}
