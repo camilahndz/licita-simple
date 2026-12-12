@@ -38,7 +38,7 @@ export function CruceAnimado() {
           <p className="text-footnote text-label-2">Podrías vender</p>
           <Odometro valor={total} className="mt-1 block text-[2.25rem] font-semibold tracking-[-0.02em] num" />
         </div>
-        <p className="pb-1 text-subhead text-label-2 num">
+        <p className="whitespace-nowrap pb-1 text-subhead text-label-2 num">
           Tienes {tienes} de {PRODUCTOS.length}
         </p>
       </div>
