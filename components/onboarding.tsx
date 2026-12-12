@@ -1,6 +1,6 @@
 "use client";
 
-import { ArrowRight, Check, ChevronLeft, FileSpreadsheet, Hammer, Loader2, PencilRuler, Radar, SprayCan, type LucideIcon } from "lucide-react";
+import { ArrowRight, Check, ChevronLeft, FileSpreadsheet, Hammer, Loader2, PencilRuler, SprayCan, type LucideIcon } from "lucide-react";
 import { useRouter } from "next/navigation";
 import { useState } from "react";
 import { COMUNAS_POR_PROVINCIA, TODAS_LAS_COMUNAS, type RubroId } from "@/lib/rubros";
@@ -74,10 +74,10 @@ export function Onboarding({
     <main className="mx-auto flex min-h-dvh w-full max-w-[600px] flex-col px-5 pb-10 pt-[calc(var(--safe-top)+20px)]">
       <header className="flex items-center justify-between">
         <span className="flex items-center gap-2.5">
-          <span className="grid size-9 place-items-center rounded-[10px] bg-tint text-white">
-            <Radar className="size-5" strokeWidth={2.4} aria-hidden />
+          <span className="grid size-7 place-items-center rounded-md bg-label text-[11px] font-bold text-grouped" aria-hidden>
+            LS
           </span>
-          <span className="text-headline font-bold tracking-[-0.02em]">Licita Simple</span>
+          <span className="text-headline font-semibold tracking-[-0.01em]">Licita Simple</span>
         </span>
         <span className="text-subhead text-label-2 num">
           Paso {paso + 1} de {PASOS.length}
