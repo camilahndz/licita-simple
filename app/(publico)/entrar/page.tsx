@@ -1,4 +1,6 @@
-import { ArrowRight, ChevronLeft, Radar } from "lucide-react";
+import { ArrowRight, ChevronLeft } from "lucide-react";
+import Image from "next/image";
+import fotoMunicipio from "@/public/portada/municipio.jpg";
 import Link from "next/link";
 import { redirect } from "next/navigation";
 import { EntrarCorreo } from "@/components/entrar-correo";
@@ -16,31 +18,30 @@ export default async function Entrar({ searchParams }: { searchParams: Promise<{
 
   return (
     <main className="grid min-h-dvh lg:grid-cols-[1.1fr_1fr]">
-      {/* Panel de marca: solo en computador */}
-      <div className="relative hidden overflow-hidden bg-tint lg:block">
-        <p className="absolute left-12 top-12 flex items-center gap-2.5 text-headline font-bold text-white">
-          <span className="grid size-9 place-items-center rounded-[10px] bg-white text-tint">
-            <Radar className="size-5" strokeWidth={2.4} aria-hidden />
+      {/* Panel de marca: solo en computador, con la misma foto de la portada */}
+      <div className="relative hidden overflow-hidden lg:block">
+        <Image src={fotoMunicipio} alt="" fill priority sizes="55vw" className="object-cover" />
+        <div className="absolute inset-0 bg-[linear-gradient(to_top,rgb(5_22_50/0.85),rgb(5_22_50/0.35))]" />
+        <p className="absolute left-12 top-12 flex items-center gap-2.5 text-headline font-semibold text-white">
+          <span className="grid size-8 place-items-center rounded-lg bg-white text-[12px] font-bold text-[#0B1B2B]" aria-hidden>
+            LS
           </span>
           Licita Simple
         </p>
-        <p className="absolute bottom-12 left-12 max-w-[16ch] text-[3rem] font-semibold leading-[1.05] tracking-[-0.02em] text-white">
-          Busca compras municipales y arma tu cotización.
+        <p className="absolute bottom-12 left-12 max-w-[18ch] text-[2.75rem] font-semibold leading-[1.08] tracking-[-0.03em] text-white">
+          Encuentra compras de municipalidades y arma tu cotización en minutos.
         </p>
       </div>
 
       <div className="flex flex-col px-6 py-[calc(var(--safe-top)+20px)] lg:px-16">
-        <Link href="/" className="-ml-2 flex min-h-11 w-fit items-center text-body text-tint hover:opacity-80">
-          <ChevronLeft className="size-6" strokeWidth={2.4} aria-hidden />
-          Inicio
+        <Link href="/" className="-ml-2 flex min-h-11 w-fit items-center text-subhead text-label-2 hover:text-label">
+          <ChevronLeft className="size-5" strokeWidth={2.2} aria-hidden />
+          Volver al inicio
         </Link>
 
         <div className="entrada mx-auto flex w-full max-w-[400px] flex-1 flex-col justify-center py-12">
-          <span className="grid size-14 place-items-center rounded-[16px] bg-tint text-white shadow-[0_10px_24px_-10px_var(--tint)]">
-            <Radar className="size-8" strokeWidth={2.2} aria-hidden />
-          </span>
-          <h1 className="mt-6 text-large-title font-bold">Entra a Licita Simple</h1>
-          <p className="mt-2 text-body text-label-2">Mira las compras de hoy de tu rubro y arma tu primera cotización.</p>
+          <h1 className="text-large-title font-semibold tracking-[-0.02em]">Inicia sesión o crea tu cuenta</h1>
+          <p className="mt-2 text-body text-label-2">Escribe tu correo y te mandamos un enlace para entrar. Si es tu primera vez, la cuenta se crea sola.</p>
 
           {error === "enlace" && (
             <p className="mt-6 rounded-2xl bg-bad-soft px-4 py-3 text-subhead text-bad-ink" role="alert">

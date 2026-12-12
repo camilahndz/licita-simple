@@ -5,7 +5,7 @@ import { useState } from "react";
 
 type Estado = { tipo: "listo" } | { tipo: "enviando" } | { tipo: "enviado"; correo: string } | { tipo: "error"; texto: string };
 
-// "Entrar con mi correo": Supabase manda un enlace; al abrirlo se entra sin contraseña.
+// "Enviarme el enlace": Supabase manda un enlace; al abrirlo se entra sin contraseña.
 export function EntrarCorreo() {
   const [correo, setCorreo] = useState("");
   const [estado, setEstado] = useState<Estado>({ tipo: "listo" });
@@ -58,7 +58,7 @@ export function EntrarCorreo() {
         placeholder="nombre@correo.cl"
         value={correo}
         onChange={(e) => setCorreo(e.target.value)}
-        className="min-h-[52px] rounded-2xl border border-separator bg-background px-4 text-body outline-none focus:border-tint"
+        className="min-h-[52px] rounded-xl border border-separator bg-card px-4 text-body outline-none focus:border-tint"
       />
       <button
         type="submit"
@@ -66,7 +66,7 @@ export function EntrarCorreo() {
         className="flex min-h-[52px] items-center justify-center gap-2 rounded-xl bg-tint text-headline font-semibold text-white transition-[transform,opacity] duration-150 hover:opacity-90 active:scale-[0.98] disabled:opacity-60"
       >
         <Mail className="size-5" aria-hidden />
-        {estado.tipo === "enviando" ? "Enviando enlace…" : "Entrar con mi correo"}
+        {estado.tipo === "enviando" ? "Enviando enlace…" : "Enviarme el enlace"}
       </button>
       {estado.tipo === "error" && (
         <p className="text-subhead text-bad-ink" role="alert">

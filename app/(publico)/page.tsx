@@ -14,7 +14,7 @@ import {
 } from "@/components/landing/animados";
 import { CruceAnimado } from "@/components/landing/cruce-animado";
 import { EnlaceRueda } from "@/components/landing/enlace-rueda";
-import { haySesion } from "@/lib/perfil";
+import { haySesion, perfilGuardado } from "@/lib/perfil";
 import capCotizacion from "@/public/portada/app-cotizacion.png";
 import capDocumentos from "@/public/portada/app-documentos.png";
 import capHoy from "@/public/portada/app-hoy.png";
@@ -60,7 +60,18 @@ const PREGUNTAS = [
 ] as const;
 
 export default async function Inicio() {
-  const destino = (await haySesion()) ? "/hoy" : "/entrar";
+  // Con sesión: se ve con qué negocio entraste y los botones llevan a tu panel.
+  // Sin sesión: "Iniciar sesión" arriba y "Crear cuenta gratis" como acción principal.
+  const conSesion = await haySesion();
+  const perfil = conSesion ? await perfilGuardado() : null;
+  const destino = conSesion ? (perfil ? "/hoy" : "/empezar") : "/entrar";
+  const accion = conSesion ? "Ver las compras de hoy" : "Crear cuenta gratis";
+  const iniciales = (perfil?.negocio ?? "")
+    .split(/\s+/)
+    .filter((w) => w.length > 2)
+    .slice(-2)
+    .map((w) => w[0]!.toUpperCase())
+    .join("");
 
   return (
     <ConMovimiento>
@@ -91,9 +102,23 @@ export default async function Inicio() {
                 <EnlaceRueda href="#preguntas" className="hidden px-3 text-white/75 md:inline">
                   Preguntas
                 </EnlaceRueda>
-                <Link href={destino} className="rounded-xl bg-white px-3.5 py-2 font-medium text-[#0B1B2B] transition-colors hover:bg-white/90">
-                  Entrar
-                </Link>
+                {conSesion ? (
+                  <Link
+                    href={destino}
+                    className="flex items-center gap-2 rounded-xl bg-white py-1.5 pl-1.5 pr-3.5 font-medium text-[#0B1B2B] transition-colors hover:bg-white/90"
+                    title={perfil ? `Entraste como ${perfil.negocio}` : "Entraste"}
+                  >
+                    <span className="grid size-7 place-items-center rounded-lg bg-[#0B1B2B] text-[11px] font-bold text-white" aria-hidden>
+                      {iniciales || "TÚ"}
+                    </span>
+                    <span className="hidden max-w-[16ch] truncate sm:inline">{perfil?.negocio ?? "Mi cuenta"}</span>
+                    <span className="sm:hidden">Mi panel</span>
+                  </Link>
+                ) : (
+                  <Link href="/entrar" className="rounded-xl px-3.5 py-2 font-medium text-white transition-colors hover:bg-white/10">
+                    Iniciar sesión
+                  </Link>
+                )}
               </div>
             </nav>
           </header>
@@ -114,9 +139,11 @@ export default async function Inicio() {
                 href={destino}
                 className="mt-8 inline-flex min-h-12 items-center rounded-xl bg-tint px-6 text-headline font-medium text-white shadow-[0_8px_24px_-8px_rgb(11_92_214/0.7)] transition-colors hover:bg-[color-mix(in_srgb,var(--tint)_86%,black)]"
               >
-                Ver las compras de hoy
+                {accion}
               </Link>
-              <p className="mt-4 text-subhead font-medium text-white">Gratis. Datos oficiales de Mercado Público.</p>
+              <p className="mt-4 text-subhead font-medium text-white">
+                {conSesion && perfil ? `Entraste como ${perfil.negocio}.` : "Gratis. Datos oficiales de Mercado Público."}
+              </p>
             </Entrada>
 
             <Entrada retraso={0.4} className="mx-auto mt-14 max-w-[1040px] text-left lg:mt-16">
@@ -256,12 +283,12 @@ export default async function Inicio() {
         <footer className="bg-[#07090C] text-white">
           <div className="mx-auto max-w-[1200px] px-6 pt-20 text-center lg:pt-28">
             <AlVer>
-              <h2 className="titulo-seccion mx-auto max-w-[18ch]">Mira las compras abiertas de hoy para tu rubro.</h2>
+              <h2 className="titulo-seccion mx-auto max-w-[18ch]">{conSesion ? "Mira las compras abiertas de hoy para tu rubro." : "Crea tu cuenta y mira las compras de tu rubro."}</h2>
               <Link
                 href={destino}
                 className="mt-8 inline-flex min-h-12 items-center rounded-xl bg-white px-6 text-headline font-medium text-[#0B1B2B] transition-colors hover:bg-white/90"
               >
-                Ver las compras de hoy
+                {accion}
               </Link>
             </AlVer>
           </div>
