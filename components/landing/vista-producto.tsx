@@ -23,7 +23,7 @@ export function VistaProducto() {
           src={captura}
           alt="Pantalla Lo de hoy de Licita Simple: la mejor compra del día, cuánto podrías vender y tus documentos"
           priority
-          sizes="(min-width: 1024px) 620px, 100vw"
+          sizes="(min-width: 1024px) 1040px, 100vw"
           className="block h-auto w-full"
         />
       </motion.figure>

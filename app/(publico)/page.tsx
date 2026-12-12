@@ -1,5 +1,7 @@
 import { ChevronDown } from "lucide-react";
 import Link from "next/link";
+import { EnlaceRueda } from "@/components/landing/enlace-rueda";
+import { Funciones } from "@/components/landing/funciones";
 import { VistaProducto } from "@/components/landing/vista-producto";
 import { haySesion } from "@/lib/perfil";
 import { Geist } from "next/font/google";
@@ -12,19 +14,6 @@ export const metadata = {
   description:
     "Te avisamos por Telegram cuando una municipalidad de la Región de Coquimbo publica una compra de lo que vendes, y te armamos la cotización con tus precios.",
 };
-
-const PASOS = [
-  ["Nos cuentas qué vendes", "Eliges tu rubro y las comunas donde puedes despachar."],
-  [
-    "Te avisamos cuando hay una compra para ti",
-    "Revisamos Mercado Público cuatro veces al día. Si una municipalidad pide productos que tienes, te llega un mensaje por Telegram.",
-  ],
-  [
-    "Decides con números a la vista",
-    "Ves cuánto podrías vender, qué productos tienes y si tu precio compite con lo que suele pagar la municipalidad.",
-  ],
-  ["Descargas la cotización", "Sale armada con tus precios. La revisas, ajustas lo que quieras y la bajas en PDF."],
-] as const;
 
 const PREGUNTAS = [
   [
@@ -61,12 +50,12 @@ export default async function Inicio() {
           Licita Simple
         </Link>
         <nav aria-label="Secciones" className="flex items-center gap-7 text-subhead">
-          <a href="#como-funciona" className="hidden text-label-2 transition-colors hover:text-label md:inline">
-            Cómo funciona
-          </a>
-          <a href="#preguntas" className="hidden text-label-2 transition-colors hover:text-label md:inline">
+          <EnlaceRueda href="#funciones" className="hidden text-label-2 md:inline">
+            Funciones
+          </EnlaceRueda>
+          <EnlaceRueda href="#preguntas" className="hidden text-label-2 md:inline">
             Preguntas
-          </a>
+          </EnlaceRueda>
           <Link
             href={destino}
             className="flex min-h-10 items-center rounded-lg border border-[#D9DEE4] px-3.5 font-medium text-label transition-colors hover:bg-card"
@@ -77,41 +66,31 @@ export default async function Inicio() {
         </div>
       </header>
 
-      {/* Inicio: una idea, un botón */}
-      <section className="mx-auto grid max-w-[1200px] items-center gap-14 px-6 pb-20 pt-12 lg:grid-cols-[1fr_1.15fr] lg:gap-14 lg:pb-32 lg:pt-20">
-        <div>
-          <h1 className="titulo-portada max-w-[18ch]">Encuentra compras de municipalidades y arma tu cotización en minutos.</h1>
-          <p className="mt-6 max-w-[40ch] text-title-3 text-label-2">
-            Para pymes de la Región de Coquimbo. Te avisamos por Telegram cuando publican algo de tu rubro y la cotización sale con tus precios.
-          </p>
-          <Link
-            href={destino}
-            className="mt-9 inline-flex min-h-12 items-center rounded-lg bg-tint px-6 text-headline font-medium text-white transition-colors duration-200 hover:bg-[color-mix(in_srgb,var(--tint)_86%,black)]"
-          >
-            Ver las compras de hoy
-          </Link>
-          <p className="mt-7 text-subhead text-label-3">Datos de Mercado Público, actualizados cada 6 horas</p>
+      {/* Inicio: centrado, la app real debajo */}
+      <section className="mx-auto max-w-[1200px] px-6 pb-20 pt-14 text-center lg:pb-28 lg:pt-24">
+        <h1 className="titulo-portada mx-auto max-w-[22ch]">Encuentra compras de municipalidades y arma tu cotización en minutos.</h1>
+        <p className="mx-auto mt-6 max-w-[52ch] text-title-3 text-label-2">
+          Para pymes de la Región de Coquimbo. Te avisamos por Telegram cuando publican algo de tu rubro y la cotización sale con tus precios.
+        </p>
+        <Link
+          href={destino}
+          className="mt-9 inline-flex min-h-12 items-center rounded-lg bg-tint px-6 text-headline font-medium text-white transition-colors duration-200 hover:bg-[color-mix(in_srgb,var(--tint)_86%,black)]"
+        >
+          Ver las compras de hoy
+        </Link>
+        <p className="mt-5 text-subhead text-label-3">Datos de Mercado Público, actualizados cada 6 horas</p>
+        <div className="mx-auto mt-14 max-w-[1040px] text-left lg:mt-20">
+          <VistaProducto />
         </div>
-        <VistaProducto />
       </section>
 
-      {/* Cómo funciona: lista simple, sin tarjetas */}
-      <section id="como-funciona" className="scroll-mt-8 bg-card py-20 lg:py-32">
-        <div className="mx-auto grid max-w-[1200px] gap-12 px-6 lg:grid-cols-[1fr_1.3fr] lg:gap-16">
-          <div>
-            <h2 className="titulo-seccion max-w-[14ch]">De la compra publicada a tu cotización.</h2>
-            <p className="mt-5 max-w-[36ch] text-body text-label-2">
-              Pensado para el dueño de una pyme que no tiene tiempo de revisar Mercado Público todos los días.
-            </p>
+      {/* Funciones en pestañas */}
+      <section id="funciones" className="scroll-mt-8 bg-card py-20 lg:py-32">
+        <div className="mx-auto max-w-[1200px] px-6">
+          <h2 className="titulo-seccion mx-auto max-w-[24ch] text-center">Todo lo que necesitas para venderle a tu municipalidad.</h2>
+          <div className="mt-10">
+            <Funciones />
           </div>
-          <ol className="divide-y divide-separator border-y border-separator">
-            {PASOS.map(([titulo, texto]) => (
-              <li key={titulo} className="py-6">
-                <p className="text-headline font-semibold">{titulo}</p>
-                <p className="mt-1.5 max-w-[52ch] text-body text-label-2">{texto}</p>
-              </li>
-            ))}
-          </ol>
         </div>
       </section>
 
